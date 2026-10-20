@@ -1,0 +1,39 @@
+# Project Local
+
+Project Local is a master's capstone investigating how an organization can complete tasks without unnecessary repeated work, AI calls or exposure of confidential information. The intended system would check identity, policy, existing approved work and reusable workflows before choosing ordinary software, search, local AI or an explicitly permitted external service.
+
+**Status as of 20 October 2026:** architecture/technology evaluation. Candidate A's evaluation is **CLOSED**, with its evidence and limitations preserved. Candidate B setup has started; its evaluation is incomplete and work is **PAUSED for repository preparation and review**. No scored B results are claimed. Candidate C is **NOT STARTED / ON HOLD**. No final architecture has been selected.
+
+**A/B/C are alternative approaches under evaluation, not Project Local Layer 1, Layer 2 and Layer 3. The final Project Local system implementation has not started.** Completed work consists of discovery, design, candidate configuration, architecture/technology evaluation and experimental evidence. Candidate A is not a completed system layer. The intended responsibilities are described separately in the [project overview](docs/project-overview.md).
+
+## Start here
+
+- [Project overview](docs/project-overview.md) and [requirements](docs/requirements.md)
+- [Architecture alternatives](docs/architecture/alternatives.md) and [decision record](docs/architecture/decisions.md)
+- [Approved six-test protocol](docs/comparison/protocol.md) and [results matrix](docs/comparison/results-matrix.md)
+- [Candidate A reviewed evidence](evidence/candidate-a/reviewed-results.md)
+- [Synthetic fixture and expected results](fixtures/synthetic/README.md)
+- [Configuration and reproduction boundaries](config/README.md)
+- [Current progress](progress/2026-10-20.md)
+
+## What has been demonstrated
+
+In the tested AnythingLLM configuration, a local model returned five correct meeting facts with a source preview matching the fictional input. Selected access checks withheld workspace, conversation or metadata records from unauthorized identities. Saved data persisted across an idle container restart.
+
+These observations do **not** establish approval-controlled reuse, a complete privacy boundary, deterministic non-AI processing, paid-service admission, or durable interrupted-task recovery. The recorded meeting response took about 11 minutes. See the matrix for PARTIAL, NOT DEMONSTRATED and UNKNOWN findings and their limits.
+
+## Scope and review purpose
+
+The semester pilot uses one primary laptop, one trusted real operator and fictional/public inputs. Synthetic users exercise access rules; this is not enterprise deployment. Automatic anonymization, device fleets and autonomous changes to real codebases are deferred. Quality, savings and hardware suitability require evidence; they are not presumed benefits.
+
+This documentation-first review set explains the work to a supervisor without distributing installed applications or runtime state. No Project Local application source code is included yet. Future source and reviewed utilities may be added under `src/` and `scripts/` when authorized.
+
+The latest Blue Audit decisions take precedence over preserved older design text. Source document names and section locators are in [requirements](docs/requirements.md); original Word documents are intentionally outside this sharing set.
+
+## Reproduction and sharing
+
+Candidate A notes describe the observed versions, settings and a limited synthetic check. They are not a one-command installer or evidence of reproducible release acceptance. Another person's install/restore has not been demonstrated.
+
+The eventual GitHub repository is intended to start **PRIVATE**. Do not include environment files, credentials, runtime databases, vector stores, caches, application logs, model weights, installed binaries, local application state, or real Wishplay/patient data. Existing candidate and presentation folders remain local and ignored. Only reviewed fixture and evidence copies belong in the sharing folders.
+
+No repository license is assigned in this snapshot. Third-party software/model licenses remain separate from project authorship and publication decisions.

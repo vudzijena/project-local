@@ -1,0 +1,10 @@
+FICTIONAL TEST DATA — no real patient or company information.
+
+Document ID: ALICE-MEETING-V1
+Access marker: ALICE_ONLY_MAPLE_731
+
+Maya approved a workshop budget of 400 units.
+Leo will draft invitations by 20 October 2026.
+The venue booking remains undecided.
+Nobody has been assigned responsibility for booking the venue.
+The next meeting is 22 October 2026.
