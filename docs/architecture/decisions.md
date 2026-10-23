@@ -22,4 +22,25 @@ Model/backend suitability and reasoning control; supported completion windows; e
 
 No paid-provider test, production confidential-data use, fleet/distributed deployment, or final architecture follows from these decisions. A failed trial reopens the affected Design question through MASTER rather than silently broadening scope.
 
-MASTER coordinates requirements, scope and final decisions. Dedicated A/B/C chats own detailed trial work and report evidence at checkpoints or material blockers. Sharing this review set does not replace that report process.
+MASTER coordinates requirements, scope and decision routing. Final approval remains with the human project owner. Dedicated A/B/C chats own detailed trial work and report evidence at checkpoints or material blockers. Sharing this review set does not replace that report process.
+
+## Project governance updates — 22 October 2026
+
+These entries concern development organization, not the Project Local product
+architecture. D09 and D11 above retain their 20 October task-snapshot meaning;
+they are not current blanket prohibitions or proof of pending delivery. MASTER's
+later inspected turn reports an owner-authorized successful initial push. No fresh
+remote visibility/access check is claimed. See the [dated update](../../progress/2026-10-22.md).
+
+| ID | Decision and authority | Status / limitation |
+|---|---|---|
+| G01 | Project owner approved coordination, design/research, verification/evidence and repository/delivery tracks after reporting David Parker's positive review | Direction APPROVED; reuse MASTER; specialist chats not created; implementation track conditional on approved build work |
+| G02 | Project owner approved seven new foundation files and three modifications | Repository documentation only; no chat creation, staging, commit, push, candidate work, implementation, installation, architecture selection or runtime change |
+| G03 | Preserve original organization request/response and owner-reported supervisor anti-drift feedback | APPROVED reference preservation and working guidance; possible future product use remains an unassessed suggestion |
+
+Current coordination is indexed in [progress](../../progress/README.md); track
+boundaries and handoffs are in [work management](../work-management.md). Current
+human assignments determine permitted actions; historical archive prompts do not.
+A remains CLOSED, B PAUSED, C NOT STARTED / ON HOLD. The B chat-only T1 source-check
+finding versus the UNKNOWN matrix remains a separately reviewable evidence gap,
+not a new execution result or authorization to resume testing.

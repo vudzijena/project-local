@@ -14,7 +14,9 @@ Project Local is a master's capstone investigating how an organization can compl
 - [Candidate A reviewed evidence](evidence/candidate-a/reviewed-results.md)
 - [Synthetic fixture and expected results](fixtures/synthetic/README.md)
 - [Configuration and reproduction boundaries](config/README.md)
-- [Current progress](progress/2026-10-20.md)
+- [Current progress](progress/README.md)
+- [Work tracks and handoff rules](docs/work-management.md)
+- [Organization audit and feedback provenance](docs/organization/README.md)
 
 ## What has been demonstrated
 
@@ -34,6 +36,6 @@ The latest Blue Audit decisions take precedence over preserved older design text
 
 Candidate A notes describe the observed versions, settings and a limited synthetic check. They are not a one-command installer or evidence of reproducible release acceptance. Another person's install/restore has not been demonstrated.
 
-The eventual GitHub repository is intended to start **PRIVATE**. Do not include environment files, credentials, runtime databases, vector stores, caches, application logs, model weights, installed binaries, local application state, or real Wishplay/patient data. Existing candidate and presentation folders remain local and ignored. Only reviewed fixture and evidence copies belong in the sharing folders.
+The **PRIVATE** GitHub repository already exists, and the initial push is recorded as successful. Remote access and visibility were not freshly reverified during this task. Do not include environment files, credentials, runtime databases, vector stores, caches, application logs, model weights, installed binaries, local application state, or real Wishplay/patient data. Existing candidate and presentation folders remain local and ignored. Only reviewed fixture and evidence copies belong in the sharing folders.
 
 No repository license is assigned in this snapshot. Third-party software/model licenses remain separate from project authorship and publication decisions.
