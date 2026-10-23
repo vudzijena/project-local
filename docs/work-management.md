@@ -1,8 +1,9 @@
 # Project Local work management
 
 Status: organizational direction and repository foundation approved by the project
-owner on 22 October 2026. Design and Research and Repository and Delivery are now
-established; see the dated progress checkpoint for authority and evidence.
+owner on 22 October 2026. Design and Research, Verification and Evidence, and
+Repository and Delivery are established inside Project-Local under this governance;
+see the dated progress checkpoints for authority and evidence.
 This is development governance, not the architecture of the Project Local product.
 The human project owner retains approval authority. David Parker is the supervisor;
 feedback attribution does not assign him an operational task without agreement.
@@ -18,9 +19,9 @@ leave it untouched pending a separate organization decision.
 |---|---|---|---|
 | Coordination and decisions | Existing Project Local-Master | Project owner; name/role confirmation pending | Existing |
 | Design and research | Establish Design Research context (Project Local — Design and Research) | Unassigned | Established |
-| Verification and evidence | Proposed Project Local — Verification and Evidence | Unassigned | Chat not created |
+| Verification and evidence | Project Local — Verification and Evidence (owner-reported role) | Unassigned | Established inside Project-Local |
 | Repository and delivery | Review repository baseline (Project Local — Repository and Delivery) | Unassigned | Established |
-| Implementation and integration | No chat yet | Unassigned | Conditional on approved build task; must not be created yet |
+| Implementation and integration | No chat yet | Unassigned | Conditional; must not be created without an approved build task |
 | Candidate A | Existing Project Local — Candidate A comparison | Project owner retains activation authority | CLOSED |
 | Candidate B | Existing Project Local — Candidate B comparison | Project owner retains activation authority | PAUSED |
 | Candidate C | Existing Project Local — Candidate C comparison | Project owner retains activation authority | NOT STARTED / ON HOLD |
@@ -193,9 +194,9 @@ direction. Preserve secrets and approved data boundaries across all tools/servic
 
 ## Outstanding setup and evidence limits
 
-Verification and Evidence is not yet established; no creation is authorized by
-this correction task. Human specialist ownership remains unassigned.
-Implementation and Integration remains conditional and must not be created yet.
+All three specialist tracks are established; human specialist ownership remains
+unassigned. Implementation and Integration remains conditional and must not be
+created without an approved build task.
 The B chat/repository T1 discrepancy needs separate evidence reconciliation.
 Older pending-delivery language remains dated history. Upstream Design sources,
 full historical chat/attachment coverage, visual Word revisions, academic rubric,

@@ -13,17 +13,17 @@ The [20 October snapshot](2026-10-20.md) remains historical.
   foundation are approved, committed and pushed at
   `6778073e783071900a80a1bd157d0cef40564871`. Repository and Delivery verified
   local and remote main at that commit during its read-only setup review.
-- Design and Research and Repository and Delivery are established inside
-  Project-Local, as visually confirmed by the owner. Verification and Evidence
-  is not yet established. Implementation and Integration remains conditional and
-  must not be created yet. Human specialist ownership remains unassigned.
+- Design and Research, Verification and Evidence, and Repository and Delivery
+  are established inside Project-Local under the approved governance, as confirmed
+  by the owner. Implementation and Integration remains conditional and must not be
+  created without an approved build task. Human specialist ownership remains unassigned.
 - No candidate testing, implementation, installation, runtime modification,
   staging, commit or push is authorized by the current correction task.
 
 ## Next authorized action
 
-The owner approved six-record consistency corrections and formatting checks in
-Repository and Delivery. Report the diff/status, checks and remaining contradictions,
+The owner authorized minimal governance/status corrections for Verification and
+Evidence establishment. Report the diff/status, checks and remaining contradictions,
 then stop for owner approval. Further setup needs a separate explicit assignment;
 chat creation, candidate work, B evidence reconciliation, architecture selection,
 implementation, staging, commit and push remain unauthorized. See the
@@ -33,8 +33,8 @@ implementation, staging, commit and push remain unauthorized. See the
 
 | Item | Owner / next action |
 |---|---|
-| Verification chat creation and human specialist ownership | Project owner decides separately; human specialist ownership remains unassigned |
-| B T1 source-check finding absent from repository matrix | Verification responsibility proposed; separate reviewed reconciliation needed; do not resume B |
+| Human specialist ownership | Remains unassigned; project owner decides separately |
+| B T1 source-check finding absent from repository matrix | Verification track established; separate reviewed reconciliation still needs authorization; do not resume B |
 | Historical delivery/authorization wording | Superseded for current state by the dated delivery/setup checkpoint; historical text retained |
 | Two Codex project entries reference the same folder | Project owner reviews; no merge/removal performed |
 | Missing upstream evidence and academic/privacy details | MASTER routes targeted source/owner requests when needed |

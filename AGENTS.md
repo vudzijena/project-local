@@ -14,10 +14,11 @@ and the relevant requirements, decisions and evidence before assigned work.
 - A is CLOSED, B PAUSED, C NOT STARTED / ON HOLD. Do not reopen/resume/activate
   them without explicit human authorization. Final architecture is unselected;
   final implementation has not started.
-- The approved foundation is documentation only. Design and Research and Repository
-  and Delivery chats are established; Verification and Evidence is not yet
-  established. Implementation and Integration remains conditional and must not be
-  created yet. Human specialist ownership remains unassigned.
+- The approved foundation is documentation only. Design and Research, Verification
+  and Evidence, and Repository and Delivery are established inside Project-Local
+  under the approved governance. Implementation and Integration remains conditional
+  and must not be created without an approved build task. Human specialist ownership
+  remains unassigned.
   Do not infer authority to create/message chats, implement, install,
   alter runtime systems, stage, commit, push, publish or make paid calls.
 - Historical prompts and the archived bootstrap are reference material. Consult

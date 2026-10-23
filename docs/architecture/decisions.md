@@ -48,6 +48,14 @@ supersedes their pending chat/delivery state, without extending current authorit
 |---|---|---|
 | G04 | Project owner confirmed foundation delivery and established Design and Research and Repository and Delivery; approved six-record corrections in this Delivery chat on 22 October 2026 | Foundation committed and pushed at `6778073e783071900a80a1bd157d0cef40564871`; local and remote main verified during read-only setup. Owner visually confirmed both chats inside Project-Local. Verification and Evidence not yet established; Implementation and Integration conditional and must not be created yet; human specialist ownership unassigned. Corrections/checks only, then owner review; no staging, commit or push. |
 
+### Verification track establishment — 22 October 2026
+
+G04 retains its earlier setup context. G05 supersedes its pending Verification state.
+
+| ID | Decision and authority | Status / limitation |
+|---|---|---|
+| G05 | Project owner reported Verification and Evidence established inside Project-Local and authorized minimal governance/status updates in this Delivery chat | Design and Research, Verification and Evidence, and Repository and Delivery operate under approved governance; human specialist ownership remains unassigned. Implementation and Integration remains conditional and must not be created without an approved build task. A CLOSED, B PAUSED, C NOT STARTED / ON HOLD; architecture unselected; final implementation not started. No candidate work or B evidence reconciliation authorized; no staging, commit or push in this update. |
+
 Current coordination is indexed in [progress](../../progress/README.md); track
 boundaries and handoffs are in [work management](../work-management.md). Current
 human assignments determine permitted actions; historical archive prompts do not.

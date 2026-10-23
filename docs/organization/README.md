@@ -25,9 +25,10 @@ The latest Blue Audit remains the Design authority where preserved text conflict
 
 The owner approved the organizational direction and this documentation foundation.
 The foundation was committed and pushed at
-`6778073e783071900a80a1bd157d0cef40564871`. Design and Research and Repository
-and Delivery are established; Verification and Evidence is not yet established.
-Implementation and Integration remains conditional and must not be created yet.
+`6778073e783071900a80a1bd157d0cef40564871`. Design and Research, Verification
+and Evidence, and Repository and Delivery are established inside Project-Local
+under the approved governance. Implementation and Integration remains conditional
+and must not be created without an approved build task.
 Human specialist ownership remains unassigned. See the dated progress checkpoint
 for sources and checks. Candidate A is CLOSED, B PAUSED, C ON HOLD.
 No final architecture or implementation is authorized by saving these records.
