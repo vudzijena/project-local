@@ -68,7 +68,10 @@ this is not a failed execution or proof of impossibility. T2–T6 were unchanged
 that T1 correction. MASTER has since accepted the owner-approved T2 classification,
 as reported by the owner: NOT DEMONSTRATED — documentation/source-only under frozen
 B setup; required eligibility controls and execution evidence not established;
-runtime UNKNOWN. Verification recorded the reconciliation; delivery is pending.
-T3–T6 remain unchanged and B remains PAUSED.
+runtime UNKNOWN. Verification recorded the reconciliation; it was committed and
+pushed as `0e07a0b818b9f8238d2ef29971bc13a22e7d77d2`
+(`Reconcile Candidate B T2 evidence`), with local main and origin/main aligned
+after delivery. Delivery is complete, no longer pending.
+T1 and T3–T6 remain unchanged by that T2 reconciliation and B remains PAUSED.
 See the [dated handoff](../../progress/2026-10-22.md) for authority and limits;
 no architecture decision or candidate activation follows.
