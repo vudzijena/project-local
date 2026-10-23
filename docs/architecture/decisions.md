@@ -59,6 +59,11 @@ G04 retains its earlier setup context. G05 supersedes its pending Verification s
 Current coordination is indexed in [progress](../../progress/README.md); track
 boundaries and handoffs are in [work management](../work-management.md). Current
 human assignments determine permitted actions; historical archive prompts do not.
-A remains CLOSED, B PAUSED, C NOT STARTED / ON HOLD. The B chat-only T1 source-check
-finding versus the UNKNOWN matrix remains a separately reviewable evidence gap,
-not a new execution result or authorization to resume testing.
+A remains CLOSED, B PAUSED, C NOT STARTED / ON HOLD. MASTER has accepted the
+owner-approved B T1 reconciliation, as reported by the owner to Delivery. This
+supersedes the earlier discrepancy references: T1 is NOT DEMONSTRATED, bounded
+Goose v1.55.0 source-check only, with no candidate/tool execution or CSV artifact.
+Runtime behavior, output correctness and actual call counts remain UNKNOWN;
+this is not a failed execution or proof of impossibility. T2–T6 are unchanged.
+See the [dated handoff](../../progress/2026-10-22.md) for authority and limits;
+no architecture decision or candidate activation follows.

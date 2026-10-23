@@ -22,10 +22,11 @@ The [20 October snapshot](2026-10-20.md) remains historical.
 
 ## Next authorized action
 
-The owner authorized minimal governance/status corrections for Verification and
-Evidence establishment. Report the diff/status, checks and remaining contradictions,
+MASTER accepted the owner-approved B T1 reconciliation and routed delivery here,
+as reported by the owner. Inspect Verification's two evidence edits and make only
+minimal current-status/governance updates. Report diff/status and documentation checks,
 then stop for owner approval. Further setup needs a separate explicit assignment;
-chat creation, candidate work, B evidence reconciliation, architecture selection,
+chat creation, candidate work, further evidence changes, architecture selection,
 implementation, staging, commit and push remain unauthorized. See the
 [track mapping](../docs/work-management.md) and dated checkpoint.
 
@@ -34,7 +35,7 @@ implementation, staging, commit and push remain unauthorized. See the
 | Item | Owner / next action |
 |---|---|
 | Human specialist ownership | Remains unassigned; project owner decides separately |
-| B T1 source-check finding absent from repository matrix | Verification track established; separate reviewed reconciliation still needs authorization; do not resume B |
+| B T1 reconciliation | MASTER accepted the owner-approved correction; earlier discrepancy reconciled. NOT DEMONSTRATED is source-check only; runtime behavior, output correctness and actual call counts remain UNKNOWN. B stays PAUSED. |
 | Historical delivery/authorization wording | Superseded for current state by the dated delivery/setup checkpoint; historical text retained |
 | Two Codex project entries reference the same folder | Project owner reviews; no merge/removal performed |
 | Missing upstream evidence and academic/privacy details | MASTER routes targeted source/owner requests when needed |

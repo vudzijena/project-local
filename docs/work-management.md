@@ -197,7 +197,8 @@ direction. Preserve secrets and approved data boundaries across all tools/servic
 All three specialist tracks are established; human specialist ownership remains
 unassigned. Implementation and Integration remains conditional and must not be
 created without an approved build task.
-The B chat/repository T1 discrepancy needs separate evidence reconciliation.
+MASTER accepted the owner-approved B T1 source-check reconciliation; the earlier
+chat/repository discrepancy is reconciled. Runtime evidence gaps remain; B is PAUSED.
 Older pending-delivery language remains dated history. Upstream Design sources,
 full historical chat/attachment coverage, visual Word revisions, academic rubric,
 account-specific privacy controls and independent reproduction remain limited as
