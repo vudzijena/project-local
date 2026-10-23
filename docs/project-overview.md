@@ -31,4 +31,9 @@ The laptop trial uses 16 GB RAM and CPU inference. Larger local work may queue; 
 
 ## Current stage
 
-A's evaluation is CLOSED with partial evidence and important unverified controls; it is not a delivered Project Local layer. B setup has started, its evaluation is incomplete, and its work is PAUSED for repository preparation and review; no scored B results are recorded. C is NOT STARTED / ON HOLD. No final architecture has been selected. No production deployment, distributed devices, automatic anonymization or autonomous changes to real projects are authorized by this review set.
+A, B and C are CLOSED at their approved experimental boundaries. B has source-only
+NOT DEMONSTRATED findings for T1/T2/T6 and untested T3–T5. C has bounded accepted
+T1–T4 evidence; T5 admission is NOT DEMONSTRATED and T6 untested/UNKNOWN. See the
+[results matrix](comparison/results-matrix.md). No final architecture is selected
+or implementation started. No production deployment, distributed devices,
+automatic anonymization or autonomous changes to real projects are authorized.

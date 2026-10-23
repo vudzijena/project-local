@@ -1,7 +1,19 @@
 # Candidate C narrow coordinator
 
-**NOT STARTED / ON HOLD.** No prototype, source implementation, test execution or accepted result is claimed. C is an alternative architecture/technology evaluation, not Project Local's third system layer. Final system implementation has not started and no final architecture is selected.
+**CLOSED at the human-approved experimental boundary — 23 October 2026.**
+T1–T4 are PASS / DEMONSTRATED on their bounded recorded routes. T5 is an untested
+admission gap / NOT DEMONSTRATED, runtime subcontrols UNKNOWN; T6 is untested/UNKNOWN.
+Verification reviewed recorded evidence, not independent reruns or second-person
+reproduction. No further execution or prototype improvement is authorized.
 
-C means deliberately small typed Python intake, ordinary tools, scoped SQLite state and reusable specialists. FastAPI/Pydantic are a proposed baseline, not an approved final stack. DBOS/LangGraph or other additional layers require evidence of a concrete gap. OpenJarvis belongs to B's conditional challenger list, not C.
+See the [historical corrected contract](candidate-c-experiment-contract.md),
+[closure package](../../evidence/candidate-c/experiment-2026-10-23.md),
+[reviewed sharing inventory](../../evidence/candidate-c/sharing-manifest.json), and
+[experimental source/reproduction limits](../../src/candidate-c/README.md).
 
-If separately activated, C must attempt the same [six outcomes](protocol.md), account for actual implementation effort, and demonstrate behavior rather than receive credit for what could be built. Existing Python libraries do not establish permissions, safe reuse, budget admission or recovery by themselves. No final architecture selection follows from this placeholder.
+The experiment used several narrow standard-library Python CLIs and a harness,
+not a unified application. T1 has no SQLite task state; T2/T3 share fixture metadata;
+T4 uses fresh separate state. Strong authentication, broad containment, invalidation,
+admission/recovery, restore and matched economics remain unqualified. No final
+architecture is selected, final implementation started or build track opened.
+Historical FastAPI/Pydantic proposals were not the executed stack or final choice.

@@ -30,7 +30,8 @@ and Evidence, and Repository and Delivery are established inside Project-Local
 under the approved governance. Implementation and Integration remains conditional
 and must not be created without an approved build task.
 Human specialist ownership remains unassigned. See the dated progress checkpoint
-for sources and checks. Candidate A is CLOSED, B PAUSED, C ON HOLD.
+for sources and checks. Candidates A, B and C are CLOSED at approved experimental boundaries;
+see the [23 October closeout](../../progress/2026-10-23.md).
 No final architecture or implementation is authorized by saving these records.
 
 David's suggestion to retain this material for preventing drift is preserved as

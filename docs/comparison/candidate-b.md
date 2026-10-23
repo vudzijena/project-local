@@ -1,12 +1,12 @@
 # Candidate B execution assistant
 
-**SETUP STARTED; EVALUATION INCOMPLETE; WORK PAUSED for repository preparation and review.** Goose remains the human-activated Candidate B evaluation track, but the pause does not authorize further testing. No scored Candidate B result is claimed. This is architecture/technology evaluation, not a Project Local implementation layer. No final architecture is selected and final system implementation has not started.
+**CLOSED — human-approved bounded evidence state, 23 October 2026.** No further Candidate B investigation or execution is authorized. T1/T2/T6 are NOT DEMONSTRATED, documentation/source-only under frozen Goose v1.55.0 setup; runtime UNKNOWN. T3–T5 remain untested/UNKNOWN. This is not final system implementation or architecture selection.
 
 Local folder inspection found an extracted Goose 1.55.0 application distribution. This is installation inventory only: it does not prove its runtime version, configuration, safety, model compatibility or test completion. The binaries and application state are excluded.
 
 Follow the [approved protocol](protocol.md). Keep Windows Ollama 0.40.4 / qwen3:4b context 4096 where compatible and record deviations. The 30-minute limit caps feasibility investigation, not legitimate execution time. Track actual effort and calls; separate native/configured/adapted/manual paths.
 
-T1 and T2 are NOT DEMONSTRATED, qualified by the documentation/source-only reconciliations below. T3–T6 remain UNKNOWN. No live external inference, paid provider, custom admission/durability subsystem or automatic alternate assistant is authorized by these notes. The dedicated B chat owns detailed steps when work resumes; MASTER coordinates checkpoint review. A remains closed and C NOT STARTED / ON HOLD. This repository task does not resume B or redesign chats.
+T1, T2 and T6 are qualified by the documentation/source-only reconciliations below. Earlier PAUSED and unchanged-test statements retain their historical reconciliation context and are superseded for current status by this closure. A and C are also CLOSED. No further trial or challenger is activated.
 
 ## T1 evidence reconciliation — 22 October 2026
 
@@ -127,3 +127,38 @@ implementation was not inspected. The review was bounded, not an exhaustive proo
 that no qualifying integration exists. No registry, adapter or subsystem was
 designed or built. This recording step investigates no further sources and changes
 no runtime state, scores for T3–T6, architecture or historical progress records.
+
+## T6 reconciliation and closure — 23 October 2026
+
+Authority: the human project owner accepted Verification's transition reconciliation
+and formally closed B in the Delivery assignment. T6 is **NOT DEMONSTRATED —
+bounded Goose v1.55.0 documentation/source-only finding under frozen setup;
+runtime UNKNOWN**. No B runtime trial or new source campaign occurred.
+
+Existing Design review identified cancellation-token forwarding, session/usage
+persistence, limited confirmation resumption and response-based request suppression.
+It did not establish actual worker cessation, general interrupted continuation,
+authoritative external-effect accounting, duplicate-effect prevention or stale-worker
+fencing. Persistence and recipe restart are not validated interrupted recovery.
+A possible effect-before-record crash window is inference, not an observed failure.
+
+Design provenance: chat `01a1668a-d156-7603-b699-14aae727fd80`, turn
+`01a1670b-e059-7181-961b-e38228ed2b76`. Its pinned v1.55.0 locators are:
+- [Extension lease](https://raw.githubusercontent.com/aaif-goose/goose/v1.55.0/crates/goose/src/agents/extension_manager/lease.rs): lines 623–679 (token forwarding), opening comment / 89–96 (lease identity).
+- [Agent](https://raw.githubusercontent.com/aaif-goose/goose/v1.55.0/crates/goose/src/agents/agent.rs): lines 663–714 (confirmation resumption).
+- [State-machine session](https://raw.githubusercontent.com/aaif-goose/goose/v1.55.0/crates/goose/src/agents/state_machine/session.rs): lines 35–110 (persisted effects).
+- [Session schema](https://raw.githubusercontent.com/aaif-goose/goose/v1.55.0/crates/goose/src/session/session_manager.rs): lines 1066–1137 (usage records).
+- [Tool calling](https://raw.githubusercontent.com/aaif-goose/goose/v1.55.0/crates/goose/src/agents/state_machine/ops_toolcalling.rs): lines 629–681 / 1015–1048 (response suppression and effect collection).
+- [Retry](https://raw.githubusercontent.com/aaif-goose/goose/v1.55.0/crates/goose/src/agents/state_machine/ops_retry.rs): reset/retry distinction.
+
+Verification's existing-report review: chat `01a166a1-c341-7503-8891-4c564a96a9f4`,
+turn `01a1699f-9d0c-7c43-82c3-78c7b26a8853`. It did not independently revalidate
+upstream source contents. Several retrievals failed; confirmation-coordinator and
+generic state-machine coverage were incomplete; Developer termination was not
+inspected. This is neither failed execution nor proof of impossibility.
+
+Owner established zero prior dedicated investigation and a 30-minute maximum.
+Design recorded 53 seconds source review excluding report preparation; the visible
+investigation/report turn lasted about 97 seconds, not a complete effort ledger.
+Exact remaining allowance is unestablished; no cap breach is evidenced. Closure
+grants no remaining investigation authority. T3–T5 stay untested/UNKNOWN.

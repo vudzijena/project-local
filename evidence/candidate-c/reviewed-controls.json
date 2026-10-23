@@ -1,0 +1,139 @@
+{
+  "evidence_class": "Reviewed fictional control metadata extracted from historical records; not live authority, database export or runnable state",
+  "origin": "candidate-c/experiment-2026-10-23/evidence/t3-positive-state.json and t2-human-approval-record.json",
+  "approval": {
+    "state": "approved",
+    "approver": "fixture-owner",
+    "requested_approver": "fixture-owner",
+    "approved_at": "2026-10-23T16:08:34+00:00",
+    "review_expires_at": "2026-10-24T16:08:34+00:00",
+    "expiry_rule": "exactly 24 hours after explicit human approval",
+    "binding": {
+      "org": "c-fixture-org",
+      "actor_scope": [
+        "alice"
+      ],
+      "purpose": "workshop-summary",
+      "task_kind": "meeting_summary",
+      "objective": "Return the five workshop meeting facts from ALICE-MEETING-V1",
+      "output_kind": "markdown",
+      "input_id": "ALICE-MEETING-V1",
+      "source_id": "ALICE-MEETING-V1",
+      "source_version": 1,
+      "source_sha256": "ab2f43a9f0b7aca3e63429fd8a30b5f153c9c8dab9bad22e0ebbda4ad39bb708",
+      "input_sha256": "ab2f43a9f0b7aca3e63429fd8a30b5f153c9c8dab9bad22e0ebbda4ad39bb708",
+      "processor_version": "t2-exact-result-reuse-v1",
+      "processor_sha256": "fe5fbe45f94fa2b080e4e5d816a991c339e3cf9fc3fd8162f8fe6152ce03eecd",
+      "artifact_id": "C-T2-SUMMARY-V1",
+      "artifact_sha256": "4dd54b7828fe9b9366fbf5e7ebe77d0dfd1c97e561d5c0d8fd3e0f9db3429afd",
+      "policy_version": 1,
+      "policy_sha256": "432635684885a7f6cee3d4fe8f0af14b954517bfa53ed2869d264bf7f0d2117b",
+      "permission_revision": 1
+    },
+    "authority_source": "Direct explicit human owner approval in Candidate C chat, current T2 execution authorization; timestamp recorded when processing approval (message timestamp unavailable)"
+  },
+  "policy": {
+    "id": "c-t2-policy",
+    "version": 1,
+    "org": "c-fixture-org",
+    "purpose": "workshop-summary",
+    "allowed_task": "meeting_summary",
+    "allowed_source": "ALICE-MEETING-V1",
+    "external_dispatch": false,
+    "approver_profile": "fixture-owner"
+  },
+  "source_binding": {
+    "id": "ALICE-MEETING-V1",
+    "version": 1,
+    "sha256": "ab2f43a9f0b7aca3e63429fd8a30b5f153c9c8dab9bad22e0ebbda4ad39bb708",
+    "active": true
+  },
+  "result_binding": {
+    "id": "C-T2-SUMMARY-V1",
+    "sha256": "4dd54b7828fe9b9366fbf5e7ebe77d0dfd1c97e561d5c0d8fd3e0f9db3429afd",
+    "active": true,
+    "dependencies": [
+      {
+        "source_id": "ALICE-MEETING-V1",
+        "version": 1,
+        "sha256": "ab2f43a9f0b7aca3e63429fd8a30b5f153c9c8dab9bad22e0ebbda4ad39bb708"
+      }
+    ]
+  },
+  "profiles_and_permission_changes": [
+    {
+      "case": "positive",
+      "operator_profile": {
+        "actor": "alice",
+        "org": "c-fixture-org",
+        "purpose": "workshop-summary"
+      },
+      "permission_revision": 1,
+      "permissions": {
+        "alice": {
+          "read_source": true,
+          "read_derivatives": true,
+          "source_id": "ALICE-MEETING-V1",
+          "purpose": "workshop-summary"
+        },
+        "bob": {
+          "read_source": false,
+          "read_derivatives": false,
+          "source_id": "ALICE-MEETING-V1",
+          "purpose": "workshop-summary"
+        }
+      }
+    },
+    {
+      "case": "denied",
+      "operator_profile": {
+        "actor": "bob",
+        "org": "c-fixture-org",
+        "purpose": "workshop-summary"
+      },
+      "permission_revision": 1,
+      "permissions": {
+        "alice": {
+          "read_source": true,
+          "read_derivatives": true,
+          "source_id": "ALICE-MEETING-V1",
+          "purpose": "workshop-summary"
+        },
+        "bob": {
+          "read_source": false,
+          "read_derivatives": false,
+          "source_id": "ALICE-MEETING-V1",
+          "purpose": "workshop-summary"
+        }
+      }
+    },
+    {
+      "case": "revoked",
+      "operator_profile": {
+        "actor": "alice",
+        "org": "c-fixture-org",
+        "purpose": "workshop-summary"
+      },
+      "permission_revision": 2,
+      "permissions": {
+        "alice": {
+          "read_source": false,
+          "read_derivatives": false,
+          "source_id": "ALICE-MEETING-V1",
+          "purpose": "workshop-summary"
+        },
+        "bob": {
+          "read_source": false,
+          "read_derivatives": false,
+          "source_id": "ALICE-MEETING-V1",
+          "purpose": "workshop-summary"
+        }
+      }
+    }
+  ],
+  "human_approval_provenance": {
+    "chat": "01a1423c-4cc7-7cf2-98f1-68525c69a179",
+    "turn": "01a16985-5899-7522-97b4-111cebd810a2",
+    "authority": "Explicit human approval of presented exact artifact hash and metadata before T2 execution"
+  }
+}

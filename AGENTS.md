@@ -11,7 +11,7 @@ and the relevant requirements, decisions and evidence before assigned work.
   authority. Latest Blue Audit decisions supersede conflicting preserved Design.
 - Separate system responsibilities, candidate experiments and work-management
   tracks. A/B/C are alternatives, never implementation layers.
-- A is CLOSED, B PAUSED, C NOT STARTED / ON HOLD. Do not reopen/resume/activate
+- A, B and C are CLOSED at their approved experimental boundaries. Do not reopen/resume/activate
   them without explicit human authorization. Final architecture is unselected;
   final implementation has not started.
 - The approved foundation is documentation only. Design and Research, Verification

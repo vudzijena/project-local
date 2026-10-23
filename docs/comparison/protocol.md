@@ -1,6 +1,12 @@
 # Approved bounded comparison protocol
 
-This protocol records the approved six labels and the subsequent human timing clarification. These are architecture/technology evaluations, not Project Local implementation layers. A stays CLOSED. B setup has started, evaluation is incomplete, and work is PAUSED for repository preparation and review; no scored B results are claimed. C is NOT STARTED / ON HOLD. No final architecture has been selected and final system implementation has not started. This file is a plan, not evidence that a test was executed.
+This protocol records the approved six labels and human timing clarification.
+A/B/C are architecture/technology evaluations, not system layers; all are now
+CLOSED. The trial specification below is preserved. C's owner-approved limited
+coverage executed T1–T4 only; T5/T6 remain gaps, not waived gates. See the
+[C contract](candidate-c-experiment-contract.md) and [matrix](results-matrix.md).
+No final architecture is selected or final implementation started. This protocol
+is a plan, not proof of execution or authority for further candidate work.
 
 ## Shared trials
 

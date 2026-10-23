@@ -14,3 +14,7 @@
 *.pdf binary
 *.docx binary
 *.pptx binary
+
+# Preserve reviewed C fixture/artifact bytes used by recorded SHA-256 identities.
+evidence/candidate-c/fixtures/* -text
+evidence/candidate-c/artifacts/* -text

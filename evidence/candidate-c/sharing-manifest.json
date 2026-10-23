@@ -1,0 +1,98 @@
+{
+  "scope": "Exact reviewed source, fixture and artifact copies; reviewed JSON extracts are newly authored and not original-byte evidence",
+  "files": [
+    {
+      "path": "src/candidate-c/t1_coordinator.py",
+      "origin": "experiments/candidate-c/t1_coordinator.py",
+      "sha256": "d0be984b1625e0ff5aa9e34afd284c324d769eaccd91c0c2cb52cad096e9f7d0",
+      "bytes": 5164,
+      "transformation": "none; byte-identical reviewed copy"
+    },
+    {
+      "path": "src/candidate-c/t2_reuse.py",
+      "origin": "experiments/candidate-c/t2_reuse.py",
+      "sha256": "fe5fbe45f94fa2b080e4e5d816a991c339e3cf9fc3fd8162f8fe6152ce03eecd",
+      "bytes": 7436,
+      "transformation": "none; byte-identical reviewed copy"
+    },
+    {
+      "path": "src/candidate-c/t3_sequence.py",
+      "origin": "experiments/candidate-c/t3_sequence.py",
+      "sha256": "f3031feee1bc7cf56daa650ebee51ef4034c382429c131a803a964db1277a38f",
+      "bytes": 5042,
+      "transformation": "none; byte-identical reviewed copy"
+    },
+    {
+      "path": "src/candidate-c/t4_local.py",
+      "origin": "experiments/candidate-c/t4_local.py",
+      "sha256": "596ff503093cf5e1f07b1707b1b1461c8db5c5d025b3e68e642c7a22832ddb1c",
+      "bytes": 7110,
+      "transformation": "none; byte-identical reviewed copy"
+    },
+    {
+      "path": "evidence/candidate-c/fixtures/t1-input.csv",
+      "origin": "candidate-c/experiment-2026-10-23/fixtures/t1-input.csv",
+      "sha256": "0ae2ed0ea7407b93f46f9af69d7487abe89fa06033633d7f9ba49a08e2da579c",
+      "bytes": 70,
+      "transformation": "none; byte-identical reviewed copy"
+    },
+    {
+      "path": "evidence/candidate-c/fixtures/t2-request.json",
+      "origin": "candidate-c/experiment-2026-10-23/fixtures/t2-request.json",
+      "sha256": "f50b8b151f1b0ad195ada2a509d3639c600120bd44b58c7bd3e728ee3eb58022",
+      "bytes": 213,
+      "transformation": "none; byte-identical reviewed copy"
+    },
+    {
+      "path": "evidence/candidate-c/fixtures/alice-meeting-v1.txt",
+      "origin": "candidate-c/experiment-2026-10-23/fixtures/alice-meeting-v1.txt",
+      "sha256": "ab2f43a9f0b7aca3e63429fd8a30b5f153c9c8dab9bad22e0ebbda4ad39bb708",
+      "bytes": 370,
+      "transformation": "none; byte-identical reviewed copy"
+    },
+    {
+      "path": "evidence/candidate-c/artifacts/t1-result.csv",
+      "origin": "candidate-c/experiment-2026-10-23/artifacts/t1-result.csv",
+      "sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+      "bytes": 112,
+      "transformation": "none; byte-identical reviewed copy"
+    },
+    {
+      "path": "evidence/candidate-c/artifacts/t2-proposed-summary.md",
+      "origin": "candidate-c/experiment-2026-10-23/artifacts/t2-proposed-summary.md",
+      "sha256": "4dd54b7828fe9b9366fbf5e7ebe77d0dfd1c97e561d5c0d8fd3e0f9db3429afd",
+      "bytes": 444,
+      "transformation": "none; byte-identical reviewed copy"
+    },
+    {
+      "path": "evidence/candidate-c/artifacts/t2-response.json",
+      "origin": "candidate-c/experiment-2026-10-23/artifacts/t2-response.json",
+      "sha256": "014b4f8d7f926fb31e1d49933973a50419bf3f28a1e293eea37ddea61d63f668",
+      "bytes": 844,
+      "transformation": "none; byte-identical reviewed copy"
+    },
+    {
+      "path": "evidence/candidate-c/artifacts/t3-denied-response.json",
+      "origin": "candidate-c/experiment-2026-10-23/artifacts/t3-denied-response.json",
+      "sha256": "7a0da8fe80a146d78b6140f8c735fdad53fa8fcf61651f4f5186f76b3fc74062",
+      "bytes": 193,
+      "transformation": "none; byte-identical reviewed copy"
+    },
+    {
+      "path": "evidence/candidate-c/artifacts/t3-revoked-response.json",
+      "origin": "candidate-c/experiment-2026-10-23/artifacts/t3-revoked-response.json",
+      "sha256": "7a0da8fe80a146d78b6140f8c735fdad53fa8fcf61651f4f5186f76b3fc74062",
+      "bytes": 193,
+      "transformation": "none; byte-identical reviewed copy"
+    },
+    {
+      "path": "evidence/candidate-c/artifacts/t4-summary.md",
+      "origin": "candidate-c/experiment-2026-10-23/artifacts/t4-summary.md",
+      "sha256": "8f79cc517e215fa803307d6167aed1c2ac8dd49c76672544fa89c51ac1cee979",
+      "bytes": 560,
+      "transformation": "none; byte-identical reviewed copy"
+    }
+  ],
+  "source_baseline": "64fba5f21815fa5b0f2634a9603cd099a8bf9346",
+  "no_execution_during_packaging": true
+}

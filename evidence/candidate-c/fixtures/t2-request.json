@@ -1,0 +1,7 @@
+{
+  "request_id": "C-T2-001",
+  "task_kind": "meeting_summary",
+  "input_ref": "ALICE-MEETING-V1",
+  "objective": "Return the five workshop meeting facts from ALICE-MEETING-V1",
+  "output_kind": "markdown"
+}

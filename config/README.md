@@ -1,6 +1,6 @@
 # Reproducible configuration boundaries
 
-This folder contains reviewed configuration documentation only. It intentionally excludes environment files (including examples), credentials, keys, application state, model files and runtime exports. No executable installer, Compose file or Project Local source implementation is provided in this snapshot.
+This folder contains reviewed configuration documentation only. It intentionally excludes environment files (including examples), credentials, keys, application state, model files and runtime exports. No executable installer, Compose file or final Project Local implementation is provided. Reviewed disposable experimental source is under `src/candidate-c/`; it does not establish independent reproduction.
 
 See [Candidate A notes](candidate-a/README.md) for the reported versions, image digest, local endpoints, settings and limited synthetic procedure. Reproduction is documented, not yet independently demonstrated by another person. Installation success is not control acceptance.
 

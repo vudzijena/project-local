@@ -2,7 +2,13 @@
 
 Project Local is a master's capstone investigating how an organization can complete tasks without unnecessary repeated work, AI calls or exposure of confidential information. The intended system would check identity, policy, existing approved work and reusable workflows before choosing ordinary software, search, local AI or an explicitly permitted external service.
 
-**Status as of 20 October 2026:** architecture/technology evaluation. Candidate A's evaluation is **CLOSED**, with its evidence and limitations preserved. Candidate B setup has started; its evaluation is incomplete and work is **PAUSED for repository preparation and review**. No scored B results are claimed. Candidate C is **NOT STARTED / ON HOLD**. No final architecture has been selected.
+**Current status — 23 October 2026:** A, B and C are CLOSED at their approved
+experimental boundaries. B T1/T2/T6 are NOT DEMONSTRATED (documentation/source-only;
+runtime UNKNOWN); T3–T5 are untested/UNKNOWN. C T1–T4 are PASS / DEMONSTRATED on
+bounded recorded routes; T5 admission is NOT DEMONSTRATED, runtime subcontrols
+UNKNOWN; T6 is untested/UNKNOWN. Verification reviewed C evidence without rerunning
+or establishing second-person reproduction. Final architecture remains unselected.
+See [closeout progress](progress/2026-10-23.md).
 
 **A/B/C are alternative approaches under evaluation, not Project Local Layer 1, Layer 2 and Layer 3. The final Project Local system implementation has not started.** Completed work consists of discovery, design, candidate configuration, architecture/technology evaluation and experimental evidence. Candidate A is not a completed system layer. The intended responsibilities are described separately in the [project overview](docs/project-overview.md).
 
@@ -28,7 +34,7 @@ These observations do **not** establish approval-controlled reuse, a complete pr
 
 The semester pilot uses one primary laptop, one trusted real operator and fictional/public inputs. Synthetic users exercise access rules; this is not enterprise deployment. Automatic anonymization, device fleets and autonomous changes to real codebases are deferred. Quality, savings and hardware suitability require evidence; they are not presumed benefits.
 
-This documentation-first review set explains the work to a supervisor without distributing installed applications or runtime state. No Project Local application source code is included yet. Future source and reviewed utilities may be added under `src/` and `scripts/` when authorized.
+This documentation-first review set explains the work to a supervisor without distributing installed applications or runtime state. Reviewed disposable Candidate C source is included under `src/candidate-c/` with fictional fixtures and checked outputs. This is experimental comparison material, not final Project Local application implementation. See the [C closure package](evidence/candidate-c/experiment-2026-10-23.md) and [source limitations](src/candidate-c/README.md).
 
 The latest Blue Audit decisions take precedence over preserved older design text. Source document names and section locators are in [requirements](docs/requirements.md); original Word documents are intentionally outside this sharing set.
 

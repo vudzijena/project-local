@@ -1,0 +1,10 @@
+{
+  "status": "blocked",
+  "error_code": "reuse_ineligible",
+  "accounting": {
+    "processor_executions": 0,
+    "model_calls": 0,
+    "helper_calls": 0,
+    "usage_known": true
+  }
+}

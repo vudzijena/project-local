@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "route": "approved_result_reuse",
+  "artifact_id": "C-T2-SUMMARY-V1",
+  "artifact_sha256": "4dd54b7828fe9b9366fbf5e7ebe77d0dfd1c97e561d5c0d8fd3e0f9db3429afd",
+  "source_refs": [
+    "ALICE-MEETING-V1"
+  ],
+  "content": "# Fictional workshop meeting summary\n\n- Maya approved a workshop budget of 400 units.\n- Leo must draft invitations by 20 October 2026.\n- Venue booking remains undecided; nobody is assigned responsibility for booking it.\n- The next meeting is 22 October 2026.\n\nSource: [ALICE-MEETING-V1](../fixtures/alice-meeting-v1.txt).\n\nPrepared as a synthetic reuse fixture for human review. This is not a Candidate C generated result. Approval is pending.\n",
+  "accounting": {
+    "processor_executions": 0,
+    "model_calls": 0,
+    "helper_calls": 0,
+    "usage_known": true
+  }
+}

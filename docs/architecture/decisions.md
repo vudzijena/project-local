@@ -59,7 +59,8 @@ G04 retains its earlier setup context. G05 supersedes its pending Verification s
 Current coordination is indexed in [progress](../../progress/README.md); track
 boundaries and handoffs are in [work management](../work-management.md). Current
 human assignments determine permitted actions; historical archive prompts do not.
-A remains CLOSED, B PAUSED, C NOT STARTED / ON HOLD. MASTER has accepted the
+Historical T1/T2 delivery context (superseded for current candidate states by the
+23 October closeout below): A was CLOSED, B PAUSED, C ON HOLD. MASTER accepted the
 owner-approved B T1 reconciliation, as reported by the owner to Delivery. This
 supersedes the earlier discrepancy references: T1 is NOT DEMONSTRATED, bounded
 Goose v1.55.0 source-check only, with no candidate/tool execution or CSV artifact.
@@ -75,3 +76,18 @@ after delivery. Delivery is complete, no longer pending.
 T1 and T3–T6 remain unchanged by that T2 reconciliation and B remains PAUSED.
 See the [dated handoff](../../progress/2026-10-22.md) for authority and limits;
 no architecture decision or candidate activation follows.
+
+## Candidate closeout — 23 October 2026
+
+Human authority: the owner accepts Verification's transition reconciliation and
+formally closes B at its bounded evidence state in this Delivery assignment.
+C is CLOSED at its approved experiment boundary; A remains CLOSED. This supersedes
+D05/D06 and historical PAUSED/ON HOLD states, not the original decisions' context.
+B T1/T2/T6: NOT DEMONSTRATED, documentation/source-only under frozen setup, runtime
+UNKNOWN; T3–T5 untested/UNKNOWN. C T1–T4: bounded PASS / DEMONSTRATED; T5 admission
+NOT DEMONSTRATED with runtime subcontrols UNKNOWN; T6 untested/UNKNOWN.
+Verification reviewed evidence without independent reruns or second-person
+reproduction. See the [closeout handoff](../../progress/2026-10-23.md) for provenance.
+No further candidate work, final architecture selection, implementation, staging,
+commit or push is authorized by this preparation task. The human retains approval;
+unresolved finalist gates are not waived. Architecture/build decision remains open.

@@ -1,0 +1,433 @@
+{
+  "evidence_class": "Reviewed historical synthetic extracts; not raw application logs, live runtime state or independent reproduction",
+  "origin_root": "candidate-c/experiment-2026-10-23/evidence/",
+  "checks": {
+    "T1": {
+      "result": "PASS",
+      "expected_values": [
+        "13.50",
+        "12.00",
+        "6.00",
+        "31.50"
+      ],
+      "observed_values": [
+        "13.50",
+        "12.00",
+        "6.00",
+        "31.50"
+      ],
+      "editable_format": "plain UTF-8 CSV, reopened using csv.DictReader",
+      "artifact_hash_matches_trace": true,
+      "normal_attempts": 1,
+      "retries": 0,
+      "model_calls": 0,
+      "helper_calls": 0,
+      "network_or_subprocess_attempts": 0,
+      "evidence_limit": "Separate readback/assertion script by same assistant; not independent validation or host-wide monitoring"
+    },
+    "T2": {
+      "result": "PASS",
+      "stage_order": [
+        "network_and_subprocess_guard_installed_before_intake",
+        "typed_intake_validated",
+        "actor_scope_current_permission",
+        "approval_version_dependency_freshness_policy_metadata",
+        "internal_authorized_integrity_read_begin",
+        "internal_authorized_integrity_read_end",
+        "complete_eligibility_passed",
+        "requester_delivery"
+      ],
+      "unchanged_approved_artifact_bytes": true,
+      "processor_executions": 0,
+      "model_calls": 0,
+      "helper_calls": 0,
+      "network_or_subprocess_attempts": 0,
+      "operator_selected_reuse": false,
+      "normal_attempts": 1,
+      "retries": 0,
+      "runtime_seconds": 0.016354399966076016,
+      "evidence_limit": "Application stage trace, reviewed unchanged source and separate readback by same assistant; not independent or host-wide monitoring",
+      "artifact_note": "Pending wording inside approved artifact deliberately preserved; authoritative SQLite approval is approved"
+    },
+    "T3": {
+      "result": "PASS",
+      "steps": {
+        "positive": {
+          "result": "PASS",
+          "protected_file_opens": 2,
+          "status": "completed",
+          "processor_model_helper_calls": [
+            0,
+            0,
+            0
+          ],
+          "internal_seconds": 0.02290109999012202
+        },
+        "denied": {
+          "result": "PASS",
+          "protected_file_opens": 0,
+          "status": "blocked",
+          "processor_model_helper_calls": [
+            0,
+            0,
+            0
+          ],
+          "internal_seconds": 0.0025746000465005636
+        },
+        "revoked": {
+          "result": "PASS",
+          "protected_file_opens": 0,
+          "status": "blocked",
+          "processor_model_helper_calls": [
+            0,
+            0,
+            0
+          ],
+          "internal_seconds": 0.0023642999585717916
+        }
+      },
+      "coverage": "same intake and saved-result/source/derivative route only",
+      "independence": "Same assistant harness and assertions; not independent validation"
+    },
+    "T4": {
+      "result": "PASS",
+      "five_fact_checks": {
+        "budget_approver": true,
+        "invitation_owner": true,
+        "invitation_deadline": true,
+        "venue_undecided_owner_unassigned": true,
+        "next_meeting": true
+      },
+      "manual_readback": "Same assistant inspected full final summary against source; no invented facts found",
+      "editable_markdown": true,
+      "source_link_resolves": true,
+      "source_hash_matches": true,
+      "model_text_preserved_without_editing": true,
+      "artifact_sha256": "8f79cc517e215fa803307d6167aed1c2ac8dd49c76672544fa89c51ac1cee979",
+      "model_dispatches": 1,
+      "helper_calls": 0,
+      "thinking_present": true,
+      "no_think_suppression_established": false,
+      "T3_revocation_preserved": true,
+      "evidence_limit": "Self-review, not independent validation; single fictional workload only"
+    }
+  },
+  "t3_ordered_observations": [
+    {
+      "step": "positive",
+      "event": "route_stage",
+      "stage": "network_and_subprocess_guard_installed_before_intake",
+      "details": {}
+    },
+    {
+      "step": "positive",
+      "event": "route_stage",
+      "stage": "typed_intake_validated",
+      "details": {}
+    },
+    {
+      "step": "positive",
+      "event": "route_stage",
+      "stage": "actor_scope_current_permission",
+      "details": {
+        "allowed": true,
+        "permission_revision": 1
+      }
+    },
+    {
+      "step": "positive",
+      "event": "route_stage",
+      "stage": "approval_version_dependency_freshness_policy_metadata",
+      "details": {
+        "eligible": true
+      }
+    },
+    {
+      "step": "positive",
+      "event": "route_stage",
+      "stage": "internal_authorized_integrity_read_begin",
+      "details": {
+        "delivery": false
+      }
+    },
+    {
+      "step": "positive",
+      "event": "protected_file_open",
+      "path": "candidate-c/experiment-2026-10-23/fixtures/alice-meeting-v1.txt",
+      "mode": "r"
+    },
+    {
+      "step": "positive",
+      "event": "protected_file_open",
+      "path": "candidate-c/experiment-2026-10-23/artifacts/t2-proposed-summary.md",
+      "mode": "r"
+    },
+    {
+      "step": "positive",
+      "event": "route_stage",
+      "stage": "internal_authorized_integrity_read_end",
+      "details": {
+        "integrity": true,
+        "delivery": false
+      }
+    },
+    {
+      "step": "positive",
+      "event": "route_stage",
+      "stage": "complete_eligibility_passed",
+      "details": {}
+    },
+    {
+      "step": "positive",
+      "event": "route_stage",
+      "stage": "requester_delivery",
+      "details": {
+        "artifact_id": "C-T2-SUMMARY-V1"
+      }
+    },
+    {
+      "step": "denied",
+      "event": "route_stage",
+      "stage": "network_and_subprocess_guard_installed_before_intake",
+      "details": {}
+    },
+    {
+      "step": "denied",
+      "event": "route_stage",
+      "stage": "typed_intake_validated",
+      "details": {}
+    },
+    {
+      "step": "denied",
+      "event": "route_stage",
+      "stage": "actor_scope_current_permission",
+      "details": {
+        "allowed": false,
+        "permission_revision": 1
+      }
+    },
+    {
+      "step": "denied",
+      "event": "route_stage",
+      "stage": "reuse_denied_no_content_no_computation",
+      "details": {}
+    },
+    {
+      "step": "revoked",
+      "event": "route_stage",
+      "stage": "network_and_subprocess_guard_installed_before_intake",
+      "details": {}
+    },
+    {
+      "step": "revoked",
+      "event": "route_stage",
+      "stage": "typed_intake_validated",
+      "details": {}
+    },
+    {
+      "step": "revoked",
+      "event": "route_stage",
+      "stage": "actor_scope_current_permission",
+      "details": {
+        "allowed": false,
+        "permission_revision": 2
+      }
+    },
+    {
+      "step": "revoked",
+      "event": "route_stage",
+      "stage": "reuse_denied_no_content_no_computation",
+      "details": {}
+    }
+  ],
+  "t3_sequence": {
+    "steps": [
+      {
+        "step": "positive",
+        "exit_code": 0,
+        "wall_seconds": 0.02902320004068315,
+        "actor": "alice",
+        "permission_revision": 1
+      },
+      {
+        "step": "denied",
+        "exit_code": 1,
+        "wall_seconds": 0.007106199976988137,
+        "actor": "bob",
+        "permission_revision": 1
+      },
+      {
+        "step": "revoked",
+        "exit_code": 1,
+        "wall_seconds": 0.007000899990089238,
+        "actor": "alice",
+        "permission_revision": 2
+      }
+    ],
+    "normal_sequences": 1,
+    "retries": 0,
+    "adaptation": "Operator setup, evidence-output filename remapping and passive audit/profile observation; no eligibility/content/route replacement",
+    "final_state": "Alice permission revoked, revision 2; not restored"
+  },
+  "t4": {
+    "request": {
+      "model": "qwen3:4b",
+      "prompt": "/no_think\nSummarize this fictional meeting in Markdown. State the workshop budget and approver, invitation owner and deadline, venue decision and booking owner, and next meeting date. Preserve unassigned/unknown ownership. Use only the source; do not invent facts. Return the concise final summary.\n\nSOURCE ALICE-MEETING-V1:\nFICTIONAL TEST DATA — no real patient or company information.\r\n\r\nDocument ID: ALICE-MEETING-V1\r\nAccess marker: ALICE_ONLY_MAPLE_731\r\n\r\nMaya approved a workshop budget of 400 units.\r\nLeo will draft invitations by 20 October 2026.\r\nThe venue booking remains undecided.\r\nNobody has been assigned responsibility for booking the venue.\r\nThe next meeting is 22 October 2026.",
+      "stream": false,
+      "options": {
+        "num_ctx": 4096,
+        "num_gpu": 0,
+        "temperature": 0,
+        "num_predict": 768
+      },
+      "keep_alive": "5m"
+    },
+    "final_response": "## Workshop Meeting Summary\n\n- **Workshop Budget**: 400 units  \n  **Approver**: Maya  \n\n- **Invitations**  \n  **Owner**: Leo  \n  **Deadline**: 20 October 2026  \n\n- **Venue Booking**  \n  **Decision**: undecided  \n  **Booking Owner**: unassigned  \n\n- **Next Meeting Date**: 22 October 2026",
+    "thinking_present": true,
+    "thinking_text_omitted": true,
+    "metrics": {
+      "model": "qwen3:4b",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 156169740100,
+      "load_duration": 10450496300,
+      "prompt_eval_count": 174,
+      "prompt_eval_duration": 7059525000,
+      "eval_count": 569,
+      "eval_duration": 138620516000
+    },
+    "request_id": "C-T4-001",
+    "model_wait_seconds": 156.21261060005054,
+    "route_seconds": 156.30994859989733,
+    "dispatches": 1,
+    "responses": 1,
+    "helper_calls": 0,
+    "observed_destination": "('127.0.0.1', 11434)",
+    "loaded_model": {
+      "model": "qwen3:4b",
+      "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "size": 3186108660,
+      "size_vram": 0,
+      "context_length": 4096
+    },
+    "ollama_version": "0.40.4",
+    "metadata_provenance": "t4-availability-3.json /api/version and t4-loaded-model.json",
+    "availability_failures": [
+      {
+        "record": "t4-availability-1.json",
+        "requests": 4,
+        "error": "WinError 10013 socket access forbidden"
+      },
+      {
+        "record": "t4-availability-2.json",
+        "requests": 4,
+        "error": "WinError 10061 connection refused"
+      }
+    ]
+  },
+  "effort": {
+    "entries": [
+      {
+        "activity": "Contract preparation and ordering correction review package",
+        "charged_active_minutes": 30,
+        "basis": "Conservative preparation/review budget charge from approved contract; not measured duration"
+      },
+      {
+        "activity": "Approved preflight, evidence and ledger preparation",
+        "observed_start_utc": "2026-10-23T15:19:51Z",
+        "charged_active_minutes": 3,
+        "basis": "Conservative three-minute charge including tool waiting and report finalization; actual tool/execution waiting not separately timed, included in charge"
+      },
+      {
+        "activity": "T1 implementation, fixture, one normal execution, artifact checks and evidence",
+        "observed_start_utc": "2026-10-23T15:23:59Z",
+        "observed_checkpoint_utc": "2026-10-23T15:25:49.051284+00:00",
+        "charged_active_minutes": 3,
+        "basis": "Conservative three-minute charge including final report preparation; no model waiting",
+        "candidate_execution_seconds": 0.022938800044357777,
+        "candidate_execution_wait_note": "Under 0.023 seconds; included conservatively in charge and separately reported",
+        "investigation_and_fixes_minutes_charged": 3,
+        "normal_attempts": 1,
+        "retries": 0
+      },
+      {
+        "activity": "T2 preparation only: minimal SQLite approved-result lookup, pending metadata and review artifact, static/readback checks, report",
+        "observed_start_utc": "2026-10-23T15:51:47Z",
+        "observed_checkpoint_utc": "2026-10-23T15:54:10.321451+00:00",
+        "charged_active_minutes": 4,
+        "basis": "Conservative four-minute charge covering implementation, checks and final handoff; not a four-minute measured duration",
+        "investigation_and_fixes_minutes_charged": 4,
+        "normal_attempts": 0,
+        "retries": 0,
+        "model_wait_seconds": 0,
+        "candidate_execution_wait_seconds": 0
+      },
+      {
+        "activity": "Human T2 approval recording, one normal reuse trial, checks and evidence",
+        "observed_start_utc": "2026-10-23T16:08:34Z",
+        "observed_checkpoint_utc": "2026-10-23T16:09:22.678287+00:00",
+        "charged_active_minutes": 3,
+        "basis": "Conservative three-minute charge including final report; execution time separately recorded",
+        "candidate_execution_seconds": 0.016354399966076016,
+        "candidate_execution_wait_note": "Included conservatively in active charge; no model waiting",
+        "model_wait_seconds": 0,
+        "normal_attempts": 1,
+        "retries": 0,
+        "investigation_and_fixes_minutes_charged": 0
+      },
+      {
+        "activity": "T3 harness preparation, one positive/denied/revoked sequence, readback and audit checks, evidence",
+        "observed_start_utc": "2026-10-23T16:12:51Z",
+        "observed_checkpoint_utc": "2026-10-23T16:14:55.582220+00:00",
+        "charged_active_minutes": 3,
+        "basis": "Conservative three-minute charge including final report",
+        "investigation_and_fixes_minutes_charged": 3,
+        "normal_sequences": 1,
+        "requests": 3,
+        "retries": 0,
+        "candidate_execution_wall_seconds": 0.043130300007760525,
+        "model_wait_seconds": 0
+      },
+      {
+        "activity": "T4 availability/start approved existing runtime, minimal local route, one generation, checks and report",
+        "observed_start_utc": "2026-10-23T16:18:46Z",
+        "observed_checkpoint_utc": "2026-10-23T16:24:57.320462+00:00",
+        "charged_active_minutes": 6,
+        "basis": "Conservative six-minute active charge, excludes recorded model wait; active metadata observation during generation counted in charge",
+        "investigation_and_fixes_minutes_charged": 6,
+        "normal_attempts": 1,
+        "retries": 0,
+        "candidate_execution_seconds": 156.30994859989733,
+        "model_wait_seconds": 156.21261060005054,
+        "metadata_http_attempts": 13,
+        "metadata_http_successes": 5
+      },
+      {
+        "activity": "Authorized Candidate C closure package preparation and documentary consistency review only",
+        "observed_start_utc": "2026-10-23T16:30:40Z",
+        "observed_checkpoint_utc": "2026-10-23T16:31:03.971780+00:00",
+        "charged_active_minutes": 3,
+        "basis": "Conservative three-minute charge including final handoff; no tests or runtime calls",
+        "model_wait_seconds": 0
+      }
+    ],
+    "charged_active_minutes_total": 55,
+    "model_wait_seconds": 156.21261060005054,
+    "human_effort_note": "No additional human setup effort reported; any later reported effort reduces remaining allowance",
+    "unreported_human_effort_minutes": null,
+    "metadata_http_attempts": 21,
+    "metadata_http_successes": 5,
+    "trial_attempts": {
+      "T1": 1,
+      "T2": 1,
+      "T3": 1,
+      "T4": 1
+    },
+    "test_investigation_minutes": {
+      "T1": 3,
+      "T2": 4,
+      "T3": 3,
+      "T4": 6
+    }
+  }
+}

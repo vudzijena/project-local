@@ -23,8 +23,8 @@ leave it untouched pending a separate organization decision.
 | Repository and delivery | Review repository baseline (Project Local — Repository and Delivery) | Unassigned | Established |
 | Implementation and integration | No chat yet | Unassigned | Conditional; must not be created without an approved build task |
 | Candidate A | Existing Project Local — Candidate A comparison | Project owner retains activation authority | CLOSED |
-| Candidate B | Existing Project Local — Candidate B comparison | Project owner retains activation authority | PAUSED |
-| Candidate C | Existing Project Local — Candidate C comparison | Project owner retains activation authority | NOT STARTED / ON HOLD |
+| Candidate B | Existing Project Local — Candidate B comparison | Project owner retains activation authority | CLOSED |
+| Candidate C | Existing Project Local — Candidate C comparison | Project owner retains activation authority | CLOSED |
 
 **Audit Project Local organization** remains the audit/setup conversation, not a
 second coordinator. Chat titles and folder membership do not enforce security.
@@ -118,7 +118,9 @@ precise blocker is handed off. No empty implementation chat is needed now.
 
 Keep A CLOSED; its historical evidence remains unchanged. Learning/presentation
 work should reference that evidence through Delivery, not reopen the experiment.
-Keep B PAUSED with frozen baseline; keep C ON HOLD without a prototype.
+B and C are now CLOSED by explicit human approval at their recorded evidence
+boundaries. Preserve frozen B and disposable C evidence; no further investigation
+or execution is authorized. See the 23 October closeout record.
 Only an explicit human decision can change those states.
 
 If activated later, candidates consume the common six-test protocol and own
@@ -198,7 +200,8 @@ All three specialist tracks are established; human specialist ownership remains
 unassigned. Implementation and Integration remains conditional and must not be
 created without an approved build task.
 MASTER accepted the owner-approved B T1 source-check reconciliation; the earlier
-chat/repository discrepancy is reconciled. Runtime evidence gaps remain; B is PAUSED.
+chat/repository discrepancy is reconciled. B T6 and C closeout are recorded in the
+23 October delivery package; all candidates are CLOSED. Runtime/finalist gaps remain.
 Older pending-delivery language remains dated history. Upstream Design sources,
 full historical chat/attachment coverage, visual Word revisions, academic rubric,
 account-specific privacy controls and independent reproduction remain limited as
