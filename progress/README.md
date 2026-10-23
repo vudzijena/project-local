@@ -17,17 +17,18 @@ The [20 October snapshot](2026-10-20.md) remains historical.
   are established inside Project-Local under the approved governance, as confirmed
   by the owner. Implementation and Integration remains conditional and must not be
   created without an approved build task. Human specialist ownership remains unassigned.
-- No candidate testing, implementation, installation, runtime modification,
-  staging, commit or push is authorized by the current correction task.
+- B T1 reconciliation is complete, committed and pushed as
+  `fd8205a54e707d0e534ae73f523b2c390807e44c`
+  (`Reconcile Candidate B T1 evidence`); main and origin/main were aligned after
+  delivery. It is no longer awaiting owner approval or delivery. T2–T6 are unchanged.
 
 ## Next authorized action
 
-MASTER accepted the owner-approved B T1 reconciliation and routed delivery here,
-as reported by the owner. Inspect Verification's two evidence edits and make only
-minimal current-status/governance updates. Report diff/status and documentation checks,
-then stop for owner approval. Further setup needs a separate explicit assignment;
-chat creation, candidate work, further evidence changes, architecture selection,
-implementation, staging, commit and push remain unauthorized. See the
+As reported by the owner, MASTER has accepted Design and Research review of
+Candidate B T2 feasibility as the next bounded project action, without resuming
+Candidate B or running a trial. This Delivery update does not start that review.
+No candidate testing, runtime changes, architecture selection or implementation
+follows from this status closure. See the
 [track mapping](../docs/work-management.md) and dated checkpoint.
 
 ## Blockers, risks and unresolved questions
