@@ -10,28 +10,32 @@ The [20 October snapshot](2026-10-20.md) remains historical.
 - Candidate C: NOT STARTED / ON HOLD.
 - Final architecture unselected; final system implementation not started.
 - Organizational direction and the seven-new/three-modified-file repository
-  foundation are approved. The foundation changes and Git diff/status were
-  reported and subsequently reviewed by the project owner. Files remain unstaged
-  and uncommitted; specialist chats have not been created.
+  foundation are approved, committed and pushed at
+  `6778073e783071900a80a1bd157d0cef40564871`. Repository and Delivery verified
+  local and remote main at that commit during its read-only setup review.
+- Design and Research and Repository and Delivery are established inside
+  Project-Local, as visually confirmed by the owner. Verification and Evidence
+  is not yet established. Implementation and Integration remains conditional and
+  must not be created yet. Human specialist ownership remains unassigned.
 - No candidate testing, implementation, installation, runtime modification,
-  staging, commit or push is authorized by this foundation task.
+  staging, commit or push is authorized by the current correction task.
 
 ## Next authorized action
 
-The owner authorized only bounded governance/progress corrections and formatting
-checks after reviewing the foundation report. Report those corrections and checks,
+The owner approved six-record consistency corrections and formatting checks in
+Repository and Delivery. Report the diff/status, checks and remaining contradictions,
 then stop for owner approval. Further setup needs a separate explicit assignment;
-specialist chat creation, candidate work, architecture selection, implementation,
-staging, commit and push remain unauthorized. Proposed
-[track mapping](../docs/work-management.md) does not activate chats or experiments.
+chat creation, candidate work, B evidence reconciliation, architecture selection,
+implementation, staging, commit and push remain unauthorized. See the
+[track mapping](../docs/work-management.md) and dated checkpoint.
 
 ## Blockers, risks and unresolved questions
 
 | Item | Owner / next action |
 |---|---|
-| Specialist chat creation and human specialist ownership | Project owner decides after foundation review |
+| Verification chat creation and human specialist ownership | Project owner decides separately; human specialist ownership remains unassigned |
 | B T1 source-check finding absent from repository matrix | Verification responsibility proposed; separate reviewed reconciliation needed; do not resume B |
-| Older delivery/authorization wording versus MASTER's successful push report | Current state recorded in dated entry; historical text retained |
+| Historical delivery/authorization wording | Superseded for current state by the dated delivery/setup checkpoint; historical text retained |
 | Two Codex project entries reference the same folder | Project owner reviews; no merge/removal performed |
 | Missing upstream evidence and academic/privacy details | MASTER routes targeted source/owner requests when needed |
 

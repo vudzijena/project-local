@@ -1,6 +1,6 @@
 # Decision record
 
-Current coordination snapshot: 20 October 2026. Entries summarize human-approved direction; they are not acceptance certificates.
+Historical coordination snapshot: 20 October 2026; later governance updates follow below. Entries summarize human-approved direction; they are not acceptance certificates.
 
 | ID | Decision and authority | Status / limitation |
 |---|---|---|
@@ -30,13 +30,23 @@ These entries concern development organization, not the Project Local product
 architecture. D09 and D11 above retain their 20 October task-snapshot meaning;
 they are not current blanket prohibitions or proof of pending delivery. MASTER's
 later inspected turn reports an owner-authorized successful initial push. No fresh
-remote visibility/access check is claimed. See the [dated update](../../progress/2026-10-22.md).
+remote visibility/access check was claimed by that foundation record. Subsequent
+delivery/setup verification is recorded below and in the [dated update](../../progress/2026-10-22.md).
 
 | ID | Decision and authority | Status / limitation |
 |---|---|---|
 | G01 | Project owner approved coordination, design/research, verification/evidence and repository/delivery tracks after reporting David Parker's positive review | Direction APPROVED; reuse MASTER; specialist chats not created; implementation track conditional on approved build work |
 | G02 | Project owner approved seven new foundation files and three modifications | Repository documentation only; no chat creation, staging, commit, push, candidate work, implementation, installation, architecture selection or runtime change |
 | G03 | Preserve original organization request/response and owner-reported supervisor anti-drift feedback | APPROVED reference preservation and working guidance; possible future product use remains an unassessed suggestion |
+
+### Subsequent delivery and setup correction — 22 October 2026
+
+G01/G02 retain their original foundation-task context. The following update
+supersedes their pending chat/delivery state, without extending current authority.
+
+| ID | Decision and authority | Status / limitation |
+|---|---|---|
+| G04 | Project owner confirmed foundation delivery and established Design and Research and Repository and Delivery; approved six-record corrections in this Delivery chat on 22 October 2026 | Foundation committed and pushed at `6778073e783071900a80a1bd157d0cef40564871`; local and remote main verified during read-only setup. Owner visually confirmed both chats inside Project-Local. Verification and Evidence not yet established; Implementation and Integration conditional and must not be created yet; human specialist ownership unassigned. Corrections/checks only, then owner review; no staging, commit or push. |
 
 Current coordination is indexed in [progress](../../progress/README.md); track
 boundaries and handoffs are in [work management](../work-management.md). Current

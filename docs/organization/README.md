@@ -24,7 +24,12 @@ The latest Blue Audit remains the Design authority where preserved text conflict
 ## Approval and evidence limits
 
 The owner approved the organizational direction and this documentation foundation.
-Specialist chats have not been created. Candidate A is CLOSED, B PAUSED, C ON HOLD.
+The foundation was committed and pushed at
+`6778073e783071900a80a1bd157d0cef40564871`. Design and Research and Repository
+and Delivery are established; Verification and Evidence is not yet established.
+Implementation and Integration remains conditional and must not be created yet.
+Human specialist ownership remains unassigned. See the dated progress checkpoint
+for sources and checks. Candidate A is CLOSED, B PAUSED, C ON HOLD.
 No final architecture or implementation is authorized by saving these records.
 
 David's suggestion to retain this material for preventing drift is preserved as

@@ -1,24 +1,26 @@
 # Project Local work management
 
 Status: organizational direction and repository foundation approved by the project
-owner on 22 October 2026. Specialist chat creation is not authorized in this step.
+owner on 22 October 2026. Design and Research and Repository and Delivery are now
+established; see the dated progress checkpoint for authority and evidence.
 This is development governance, not the architecture of the Project Local product.
 The human project owner retains approval authority. David Parker is the supervisor;
 feedback attribution does not assign him an operational task without agreement.
 
 ## Operating map and ownership
 
-Use the existing **Project-Local** Codex project as the proposed operational home.
+Use the existing **Project-Local** Codex project as the operational home. The owner
+visually confirmed both newly established chats inside it on 22 October 2026.
 A second entry, **Project Local Organization Research**, points to the same folder;
 leave it untouched pending a separate organization decision.
 
 | Track | Chat | Human owner | State |
 |---|---|---|---|
 | Coordination and decisions | Existing Project Local-Master | Project owner; name/role confirmation pending | Existing |
-| Design and research | Proposed Project Local — Design and Research | Unassigned | Chat not created |
+| Design and research | Establish Design Research context (Project Local — Design and Research) | Unassigned | Established |
 | Verification and evidence | Proposed Project Local — Verification and Evidence | Unassigned | Chat not created |
-| Repository and delivery | Proposed Project Local — Repository and Delivery | Unassigned | Chat not created |
-| Implementation and integration | No chat yet | Unassigned | Conditional on approved build task |
+| Repository and delivery | Review repository baseline (Project Local — Repository and Delivery) | Unassigned | Established |
+| Implementation and integration | No chat yet | Unassigned | Conditional on approved build task; must not be created yet |
 | Candidate A | Existing Project Local — Candidate A comparison | Project owner retains activation authority | CLOSED |
 | Candidate B | Existing Project Local — Candidate B comparison | Project owner retains activation authority | PAUSED |
 | Candidate C | Existing Project Local — Candidate C comparison | Project owner retains activation authority | NOT STARTED / ON HOLD |
@@ -191,7 +193,9 @@ direction. Preserve secrets and approved data boundaries across all tools/servic
 
 ## Outstanding setup and evidence limits
 
-Specialist chats and named human specialist owners remain pending.
+Verification and Evidence is not yet established; no creation is authorized by
+this correction task. Human specialist ownership remains unassigned.
+Implementation and Integration remains conditional and must not be created yet.
 The B chat/repository T1 discrepancy needs separate evidence reconciliation.
 Older pending-delivery language remains dated history. Upstream Design sources,
 full historical chat/attachment coverage, visual Word revisions, academic rubric,
