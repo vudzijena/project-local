@@ -20,15 +20,20 @@ The [20 October snapshot](2026-10-20.md) remains historical.
 - B T1 reconciliation is complete, committed and pushed as
   `fd8205a54e707d0e534ae73f523b2c390807e44c`
   (`Reconcile Candidate B T1 evidence`); main and origin/main were aligned after
-  delivery. It is no longer awaiting owner approval or delivery. T2–T6 are unchanged.
+  delivery. It is no longer awaiting owner approval or delivery.
+- MASTER accepted the B T2 classification; Verification recorded the approved
+  reconciliation, now awaiting delivery. B T2 is NOT DEMONSTRATED — documentation/
+  source-only under frozen B setup; required eligibility controls and execution
+  evidence not established; runtime UNKNOWN. B stays PAUSED; T3–T6 are unchanged.
 
 ## Next authorized action
 
-As reported by the owner, MASTER has accepted Design and Research review of
-Candidate B T2 feasibility as the next bounded project action, without resuming
-Candidate B or running a trial. This Delivery update does not start that review.
-No candidate testing, runtime changes, architecture selection or implementation
-follows from this status closure. See the
+As reported by the owner, MASTER accepted the B T2 classification and routed
+delivery to Repository and Delivery. Inspect Verification's two-file diff and
+update only stale current status, then report documentation checks and stop for
+owner approval before staging, committing or pushing. The earlier T2 feasibility
+review next action is superseded. No B resumption, T3 work, candidate testing,
+architecture change or implementation is authorized. See the
 [track mapping](../docs/work-management.md) and dated checkpoint.
 
 ## Blockers, risks and unresolved questions
