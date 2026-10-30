@@ -1,6 +1,6 @@
 # Current Project Local coordination status
 
-Recorded: 29 October 2026. See the acceptance checkpoint below and preserved
+Recorded: 30 October 2026. See the Increment 2 acceptance checkpoint below and preserved
 [meeting checkpoint](2026-10-27.md),
 preserved [build preparation checkpoint](2026-10-25.md)
 and preserved [candidate closeout](2026-10-23.md).
@@ -14,7 +14,8 @@ The [20 October snapshot](2026-10-20.md) remains historical.
 - Candidate C: CLOSED at approved experimental boundary.
 - Provisional Python/SQLite starting design approved; final architecture not
   qualified; implementation started, Increment 1 ACCEPTED within approved scope
-  by the human owner on 29 October 2026. The full system is not accepted.
+  by the human owner on 29 October 2026; Increment 2 ACCEPTED within approved
+  scope on 30 October 2026. The full system is not accepted.
 - Organizational direction and the seven-new/three-modified-file repository
   foundation are approved, committed and pushed at
   `6778073e783071900a80a1bd157d0cef40564871`. Repository and Delivery verified
@@ -23,7 +24,7 @@ The [20 October snapshot](2026-10-20.md) remains historical.
   are established inside Project-Local under the approved governance, as confirmed
   by the owner. Implementation and Integration is established; bounded implementation,
   authorized Qwen3 diagnostics, capture repair, Qwen2.5 trial, owner approval/reuse
-  and CLI completion have occurred. Increment 1 is accepted; no new work or
+  and CLI completion have occurred. Increments 1 and 2 are accepted; no new implementation or
   live call is authorized. Human specialist ownership remains unassigned.
 - B T1 reconciliation is complete, committed and pushed as
   `fd8205a54e707d0e534ae73f523b2c390807e44c`
@@ -48,12 +49,15 @@ Closeout is delivered at `13677f53a90dd1845f04516883f4ad9310709fda`, as
 reported by the owner; clean local HEAD and cached origin/main matched during setup.
 No fresh remote query was made. The earlier delivery next action is superseded.
 The historical meeting/setup/acceptance-reconciliation next actions are complete.
-Direct human authorization now assigns Repository and Delivery the bounded 36-path
-Increment 1 sharing-package preparation. Report the prepared contents/checks and
-stop for human CONTENT REVIEW. Staging, commit and push are not authorized; no
-implementation, tests or live/runtime calls follow. See the
-[prepared delivery proposal](../evidence/build/increment-1/delivery-proposal-2026-10-29.md).
-See [increment 1 contract](../docs/architecture/build-increment-1.md).
+The owner authorized and confirmed Increment 1 delivery at
+`54024cb2dcd664a2a4b341ceb93c418eb2db1440`; its earlier preparation-only next
+actions below are historical. No fresh remote query is made by this status update.
+Direct owner authorization on 30 October now assigns Repository and Delivery
+to prepare the exact Increment 2 delivery inventory and checks, then STOP for
+human CONTENT REVIEW. No staging, commit, push, new implementation, tests or
+live/runtime calls follow. Preserve excluded state and approved bytes. See the
+[Increment 2 contract](../docs/architecture/build-increment-2.md) and
+[evidence](../evidence/increment-2/readiness.md).
 
 ## Blockers, risks and unresolved questions
 
@@ -140,3 +144,50 @@ models remain excluded. Next proposed action: Repository and Delivery prepares
 one bounded sharing set/inventory and necessary current-record consistency changes,
 then stops for content review before Git operations. It is not assigned by this
 record. No code, runtime state, approvals, artifact bytes or dated history changed.
+
+## Increment 2 accepted within scope — 30 October 2026
+
+Authority/source: direct human owner acceptance in Project Local-Master after
+reviewing the actual CSV, explicit approval/reuse evidence and Verification's
+recommendation. MASTER records acceptance only; Repository and Delivery is
+explicitly assigned bounded package preparation for content review. Increment 2
+is ACCEPTED for registered synthetic CSV totals using Decimal and the existing
+CLI review, approval and exact-byte reuse workflow. The complete system and final
+architecture are not accepted; A/B/C remain CLOSED. Earlier initial-handoff and
+pre-acceptance statements retain their historical context.
+
+Evidence: [contract](../docs/architecture/build-increment-2.md) and
+[author checks, owner demonstration and approval/reuse](../evidence/increment-2/readiness.md).
+106 author-run deterministic tests passed (87 existing and 19 new); Verification
+reviewed execution evidence without rerunning tests or replaying the CLI.
+Verification independently compared captured reuse bytes with the artifact,
+checked reviewed hashes and rechecked 108 preservation hashes. Acceptance review:
+Verification chat `01a166a1-c341-7503-8891-4c564a96a9f4`, turn
+`01a18d6c-dd75-77e3-9d8e-a1c75acbf59b`. Author-run separate CLI processes
+demonstrated approval persistence and identical-byte reuse: calculations stayed
+1, additional calculation guard calls 0, model dispatches/responses 0/0 and six
+process-scoped AI/network traps 0. These are not independent runtime reproduction
+or host-wide monitoring. Owner personally reviewed the actual CSV total 31.50
+and explicitly approved its exact bytes; simulated test approvals remain separate.
+
+Request: `cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9`.
+Source SHA-256: `0ae2ed0ea7407b93f46f9af69d7487abe89fa06033633d7f9ba49a08e2da579c`.
+Artifact SHA-256: `131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e`.
+Original approval recorded `2026-10-30T15:23:04.327618Z`; expiry UNCHANGED
+`2026-10-31T15:23:04.327618Z` (31 October, 11:23:04.327618 EDT Toronto).
+The approval process used a freshly captured real-UTC snapshot through the
+existing injectable clock, slightly preceding commit; the interval is exactly
+24 hours between stored timestamps, not an exact physical commit-time claim or
+an automatic duration-selection feature of the uninstrumented CLI. Increment
+acceptance does not extend approval or bypass expiry/invalidation.
+
+Limits remain: trusted local operator/SQLite, registered fictional inputs only,
+cooperative timeouts, no comprehensive authentication, recovery, concurrency,
+worker-cessation or production/privacy qualification. No external AI or general
+CSV processing is accepted. Preserve all Increment 1/candidate evidence, original
+approval expiries, failed attempts and scope/effort disclosures. Shared allowance
+was 90 active minutes; 47 conservatively charged before this reconciliation,
+at most 43 remaining. Charge this reconciliation and delivery preparation to
+that same allowance; the 45-minute checkpoint has been reported. No new allowance
+or implementation/runtime/Git mutation authority follows. Historical stale-context
+interruption and conservative accounting remain in the evidence.

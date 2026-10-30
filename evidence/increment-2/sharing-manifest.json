@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-30",
+  "state": "prepared for human CONTENT REVIEW; no staging/commit/push",
+  "owner": "Repository and Delivery; human approval retained; MASTER coordinates",
+  "baseline_head": "54024cb2dcd664a2a4b341ceb93c418eb2db1440",
+  "branch": "main",
+  "counts": {
+    "exact_content_paths": 15,
+    "unstaged_tracked_modifications": 5,
+    "untracked_additions": 10,
+    "all_exist_and_eligible": true
+  },
+  "self_hash_policy": "List all15 paths; intentionally omit this manifest size/hash to avoid recursion. Fourteen working payload sizes/SHA256 values below; no staged-tree identity asserted.",
+  "files": [
+    {
+      "path": "README.md",
+      "exists": true,
+      "git_status": "M",
+      "purpose_and_treatment": "Minimal dated current-status/Increment 2 evidence navigation added",
+      "bytes": 6657,
+      "working_sha256": "6e8f413b0c6f867990b56c3e283a58e8472b4f296311e05b305789742904de26"
+    },
+    {
+      "path": "docs/architecture/build-increment-2.md",
+      "exists": true,
+      "git_status": "??",
+      "purpose_and_treatment": "Frozen contract/history preserved; dated acceptance supersession added",
+      "bytes": 6327,
+      "working_sha256": "06ae66eb3964fe705846d55a854da257902da71321863fe1fd9ca16aa9241d81"
+    },
+    {
+      "path": "docs/architecture/decisions.md",
+      "exists": true,
+      "git_status": "M",
+      "purpose_and_treatment": "MASTER's bounded acceptance/provenance, retain as received",
+      "bytes": 16799,
+      "working_sha256": "d9940a6bfa96a6d173f3cad0630a21efad8d354e7d28fca3731a76589ceaca9a"
+    },
+    {
+      "path": "evidence/increment-2/artifacts/cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9.v1.csv",
+      "exists": true,
+      "git_status": "??",
+      "purpose_and_treatment": "Exact approved CSV bytes copied from known fictional original, no edits",
+      "bytes": 112,
+      "working_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e"
+    },
+    {
+      "path": "evidence/increment-2/delivery-proposal-2026-10-30.md",
+      "exists": true,
+      "git_status": "??",
+      "purpose_and_treatment": "This inventory, checks, limits and content-review stop",
+      "bytes": 22715,
+      "working_sha256": "beedd68d5a6e255a660a13bb1a3d8b029f4634c8c6831d2bb7690f3f5dc6c58c"
+    },
+    {
+      "path": "evidence/increment-2/readiness.md",
+      "exists": true,
+      "git_status": "??",
+      "purpose_and_treatment": "Author-run history/limits preserved; dated acceptance supersession added",
+      "bytes": 21091,
+      "working_sha256": "178fe43c66e666223017eac73ab6f76bf11771dc4f7ebff86cfea58013f5bd65"
+    },
+    {
+      "path": "evidence/increment-2/reviewed-evidence.json",
+      "exists": true,
+      "git_status": "??",
+      "purpose_and_treatment": "Compact safe projection of named owner demonstrations/audits/preservation",
+      "bytes": 21278,
+      "working_sha256": "a880d7c79597b4b76e978b1fa9a06f76f0ac36c41f762f961d1e16a88dd30844"
+    },
+    {
+      "path": "evidence/increment-2/sharing-manifest.json",
+      "exists": true,
+      "git_status": "??",
+      "purpose_and_treatment": "Fifteen exact paths, existence, purpose/treatment, fourteen hashes; own hash explicitly excluded",
+      "checksum": "self intentionally excluded"
+    },
+    {
+      "path": "fixtures/synthetic/increment-2/malformed-v1.csv",
+      "exists": true,
+      "git_status": "??",
+      "purpose_and_treatment": "Exact bounded malformed fictional fixture; intentional NaN negative",
+      "bytes": 41,
+      "working_sha256": "e505c67dd43238a394e42cd17c2e94b67505c02a9f97dc521edbcbfdf49efedb"
+    },
+    {
+      "path": "fixtures/synthetic/increment-2/supplies-v1.csv",
+      "exists": true,
+      "git_status": "??",
+      "purpose_and_treatment": "Exact reviewed fictional input, LF/final LF",
+      "bytes": 70,
+      "working_sha256": "0ae2ed0ea7407b93f46f9af69d7487abe89fa06033633d7f9ba49a08e2da579c"
+    },
+    {
+      "path": "progress/README.md",
+      "exists": true,
+      "git_status": "M",
+      "purpose_and_treatment": "MASTER's accepted current status/assignment, retain as received",
+      "bytes": 12635,
+      "working_sha256": "344d72a392aca4770d0d4c7134947f2a99c4db79a25e8f9af44da09c5dc0f977"
+    },
+    {
+      "path": "src/project_local/README.md",
+      "exists": true,
+      "git_status": "M",
+      "purpose_and_treatment": "Received walkthrough preserved; dated acceptance/portable-reading annotation added",
+      "bytes": 15108,
+      "working_sha256": "5864043bedf80cda727530659443b2d3384c8fc9f5c1ea3e9a193d99bfa95671"
+    },
+    {
+      "path": "src/project_local/__main__.py",
+      "exists": true,
+      "git_status": "M",
+      "purpose_and_treatment": "Received minimal CSV selector/dispatch integration; no Delivery code edits",
+      "bytes": 6121,
+      "working_sha256": "eda8d72ddea44cd390b5e560584043a1ae450e4ab392b5feeafd951b4270b6ef"
+    },
+    {
+      "path": "src/project_local/csv_totals.py",
+      "exists": true,
+      "git_status": "??",
+      "purpose_and_treatment": "Received ordinary Decimal processor and existing approval/reuse integration",
+      "bytes": 10189,
+      "working_sha256": "e9c4edd33582ea1eb5cca2445962f5bf0fe7b494b85492e0faa79c58ac54509c"
+    },
+    {
+      "path": "tests/project_local/test_csv_totals.py",
+      "exists": true,
+      "git_status": "??",
+      "purpose_and_treatment": "Received 19 author test methods; retain exact bytes, do not execute",
+      "bytes": 17990,
+      "working_sha256": "cd07e3f6cfba512d98a1fd51c5c20433dc82fbaf8c7017e0cf2f76b7e7b5400f"
+    }
+  ],
+  "approved_csv_identities": {
+    "fixtures/synthetic/increment-2/supplies-v1.csv": {
+      "working_sha256": "0ae2ed0ea7407b93f46f9af69d7487abe89fa06033633d7f9ba49a08e2da579c",
+      "would_be_stored_sha256": "0ae2ed0ea7407b93f46f9af69d7487abe89fa06033633d7f9ba49a08e2da579c",
+      "git_clean_and_raw_blob_oid": "9f2dc90abf8c0063c1bc4c4c1db4b654cf45da02",
+      "attributes": [
+        "fixtures/synthetic/increment-2/supplies-v1.csv: text: set",
+        "fixtures/synthetic/increment-2/supplies-v1.csv: eol: lf",
+        "fixtures/synthetic/increment-2/supplies-v1.csv: filter: unspecified",
+        "fixtures/synthetic/increment-2/supplies-v1.csv: working-tree-encoding: unspecified"
+      ]
+    },
+    "fixtures/synthetic/increment-2/malformed-v1.csv": {
+      "working_sha256": "e505c67dd43238a394e42cd17c2e94b67505c02a9f97dc521edbcbfdf49efedb",
+      "would_be_stored_sha256": "e505c67dd43238a394e42cd17c2e94b67505c02a9f97dc521edbcbfdf49efedb",
+      "git_clean_and_raw_blob_oid": "7f3a25933299dde41ed892767a4c16168959328a",
+      "attributes": [
+        "fixtures/synthetic/increment-2/malformed-v1.csv: text: set",
+        "fixtures/synthetic/increment-2/malformed-v1.csv: eol: lf",
+        "fixtures/synthetic/increment-2/malformed-v1.csv: filter: unspecified",
+        "fixtures/synthetic/increment-2/malformed-v1.csv: working-tree-encoding: unspecified"
+      ]
+    },
+    "evidence/increment-2/artifacts/cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9.v1.csv": {
+      "working_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+      "would_be_stored_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+      "git_clean_and_raw_blob_oid": "54b34ac77e33d5ca174089b05dcdc9069c046607",
+      "attributes": [
+        "evidence/increment-2/artifacts/cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9.v1.csv: text: set",
+        "evidence/increment-2/artifacts/cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9.v1.csv: eol: lf",
+        "evidence/increment-2/artifacts/cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9.v1.csv: filter: unspecified",
+        "evidence/increment-2/artifacts/cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9.v1.csv: working-tree-encoding: unspecified"
+      ]
+    }
+  },
+  "approval_expiry_unchanged_utc": "2026-10-31T15:23:04.327618Z",
+  "approval_renewed": false,
+  "checks": {
+    "scope": 15,
+    "modified_tracked": 5,
+    "new_untracked": 10,
+    "preserved_existing_files": 97,
+    "historical_suffixes": 3,
+    "root_original_text_preserved": true,
+    "index_empty_byte_identical": true,
+    "all_existing_and_eligible": true,
+    "local_link_targets": 64,
+    "anchors": 6,
+    "credential_pattern_matches": [],
+    "trailing_whitespace": {},
+    "missing_final_newline": [],
+    "absolute_path_lines": {
+      "evidence/increment-2/delivery-proposal-2026-10-30.md": [
+        169,
+        301
+      ],
+      "src/project_local/README.md": [
+        25,
+        127,
+        219
+      ],
+      "tests/project_local/test_csv_totals.py": [
+        103
+      ]
+    },
+    "exact_byte_identities": {
+      "fixtures/synthetic/increment-2/supplies-v1.csv": {
+        "working_sha256": "0ae2ed0ea7407b93f46f9af69d7487abe89fa06033633d7f9ba49a08e2da579c",
+        "would_be_stored_sha256": "0ae2ed0ea7407b93f46f9af69d7487abe89fa06033633d7f9ba49a08e2da579c",
+        "git_clean_and_raw_blob_oid": "9f2dc90abf8c0063c1bc4c4c1db4b654cf45da02",
+        "attributes": [
+          "fixtures/synthetic/increment-2/supplies-v1.csv: text: set",
+          "fixtures/synthetic/increment-2/supplies-v1.csv: eol: lf",
+          "fixtures/synthetic/increment-2/supplies-v1.csv: filter: unspecified",
+          "fixtures/synthetic/increment-2/supplies-v1.csv: working-tree-encoding: unspecified"
+        ]
+      },
+      "fixtures/synthetic/increment-2/malformed-v1.csv": {
+        "working_sha256": "e505c67dd43238a394e42cd17c2e94b67505c02a9f97dc521edbcbfdf49efedb",
+        "would_be_stored_sha256": "e505c67dd43238a394e42cd17c2e94b67505c02a9f97dc521edbcbfdf49efedb",
+        "git_clean_and_raw_blob_oid": "7f3a25933299dde41ed892767a4c16168959328a",
+        "attributes": [
+          "fixtures/synthetic/increment-2/malformed-v1.csv: text: set",
+          "fixtures/synthetic/increment-2/malformed-v1.csv: eol: lf",
+          "fixtures/synthetic/increment-2/malformed-v1.csv: filter: unspecified",
+          "fixtures/synthetic/increment-2/malformed-v1.csv: working-tree-encoding: unspecified"
+        ]
+      },
+      "evidence/increment-2/artifacts/cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9.v1.csv": {
+        "working_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+        "would_be_stored_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+        "git_clean_and_raw_blob_oid": "54b34ac77e33d5ca174089b05dcdc9069c046607",
+        "attributes": [
+          "evidence/increment-2/artifacts/cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9.v1.csv: text: set",
+          "evidence/increment-2/artifacts/cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9.v1.csv: eol: lf",
+          "evidence/increment-2/artifacts/cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9.v1.csv: filter: unspecified",
+          "evidence/increment-2/artifacts/cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9.v1.csv: working-tree-encoding: unspecified"
+        ]
+      }
+    },
+    "negative_ignore_cases": [
+      ".local/project-local/increment-2/state.sqlite3",
+      ".local/project-local/increment-2/owner-approval-reuse.json",
+      "evidence/increment-2/state.sqlite3",
+      "evidence/increment-2/raw.bin",
+      "evidence/increment-2/logs/session.log",
+      "evidence/increment-2/cache/temp.json",
+      "evidence/increment-2/.env",
+      "evidence/increment-2/models/test.gguf",
+      "evidence/increment-2/.env.local",
+      "evidence/increment-2/secrets/private.json",
+      "evidence/increment-2/credentials/private.json",
+      "src/project_local/__pycache__/csv_totals.pyc",
+      "evidence/increment-2/build/result.json"
+    ],
+    "git_diff_check": "pass",
+    "reviewed_operations_verified": 15,
+    "captured_reuse_comparisons": 2,
+    "runtime_or_tests_executed": false
+  },
+  "preservation": {
+    "baseline_existing_files": 102,
+    "protected_existing_files_unchanged": 97,
+    "scope": "All received tracked/reviewable files plus21 named I2 metadata records and approved original CSV, excluding only five authorized documentation revisions. Not a fresh recheck of Verification108 runtime hashes or DB state.",
+    "aggregate_before_after_sha256": "343ee864b62e44f1b00e2c382d357b1b53a88790070da81b6ffc65867fc3add5",
+    "aggregate_method": "SHA256 of compact sorted-key UTF8 JSON mapping selected project-relative paths to file SHA256; no full private runtime inventory distributed.",
+    "index_before_after_sha256": "6a72a33ecd68cf4da23442d3f12233916504c9639f7a84e07a6e12ff20b48744",
+    "index_empty": true,
+    "unchanged_received_payloads": [
+      "docs/architecture/decisions.md",
+      "fixtures/synthetic/increment-2/malformed-v1.csv",
+      "fixtures/synthetic/increment-2/supplies-v1.csv",
+      "progress/README.md",
+      "src/project_local/__main__.py",
+      "src/project_local/csv_totals.py",
+      "tests/project_local/test_csv_totals.py"
+    ],
+    "original_annotation_body_sha256": {
+      "README.md": "d527106b72a1e2e1f4a4d611fe9bf564535c1f5876edc4024b06153f57736d62",
+      "src/project_local/README.md": "c4aa51a6ad2ab954dcf84bcac53e390115d2fc0f02a893e8ccc2e245555bcf04",
+      "docs/architecture/build-increment-2.md": "77647c5d05392bf815f66f6d7183daa99790719c58fd2898b22ed91313b76cd1",
+      "evidence/increment-2/readiness.md": "3963acaacc05efdc88bba49a91e4665c6c16436f85a83b90197dcb861de5c4f6"
+    },
+    "historical_body_bytes_preserved": true,
+    "unchanged_ignore_sha256": "554c8417e71d6f415c990bef14012f55c3d2caee261f0136c2696f1c28f6420b",
+    "unchanged_attributes_sha256": "e628850b27cf7cd36b11987e33e5b97f32138b0f5d5edf258e60bd5ae3b77a6c",
+    "i1_source_sha256_unchanged": "ab2f43a9f0b7aca3e63429fd8a30b5f153c9c8dab9bad22e0ebbda4ad39bb708",
+    "i1_approved_artifact_sha256_unchanged": "fffad79adf5eae78bdc8a9f355b67c2546ed68a2b435054f714c796652c58fd1"
+  },
+  "observer_limits": {
+    "author_tests": 106,
+    "author_new_tests": 19,
+    "verification": "Independent captured-byte/hash/108-preservation review per owner/MASTER accepted handoff; no test rerun or CLI replay",
+    "delivery": "Packaging documentary/content/hash self-review only; no independent runtime validation",
+    "process_scope": "Six author-run child-process traps; no host-wide containment or parent-read exclusion claim",
+    "approval_clock": "Fresh real UTC snapshot through existing injectable clock for approval child only, slightly before process/commit; not automatic24h CLI duration or exact physical commit time"
+  },
+  "budget": {
+    "original_shared_minutes": 90,
+    "prior_charged": 60,
+    "conservative_preparation_charge_including_report": 12,
+    "shared_charged_total": 72,
+    "remaining_at_most": 18,
+    "unknown_human_other_effort": "not zero; reduce remaining as reported",
+    "no_fresh_allowance": true
+  },
+  "excluded": [
+    "all DB/journal/runtime approval state",
+    "raw output dumps and full preservation inventories",
+    "temporary instrumentation/bytecode/logs/cache/env/secrets/credentials/models",
+    "candidate runtime and external David package"
+  ],
+  "stop": "OWNER CONTENT REVIEW of exact15 paths; no further work or Git mutations automatically authorized"
+}

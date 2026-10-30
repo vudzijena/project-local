@@ -190,3 +190,30 @@ models remain excluded. Next proposed action: Repository and Delivery prepares
 one bounded sharing set/inventory and necessary current-record consistency changes,
 then stops for content review before Git operations. It is not assigned by this
 record. No code, runtime state, approvals, artifact bytes or dated history changed.
+
+## Increment 2 accepted within scope — 30 October 2026
+
+Authority/source: direct human owner acceptance in Project Local-Master, based on
+the reviewed synthetic CSV, explicit approval/reuse evidence and Verification's
+recommendation (turn `01a18d6c-dd75-77e3-9d8e-a1c75acbf59b`). MASTER owns this
+decision/status reconciliation. ACCEPTED: registered synthetic CSV totals using
+ordinary Python Decimal arithmetic and the existing CLI review, explicit approval
+and identical-byte reuse workflow. Rationale: checked totals, owner-reviewed exact
+artifact, persisted approval and observed reuse without recalculation or AI calls;
+106 author-run passing tests plus independent read-only artifact/preservation
+checks. Verification did not rerun tests or replay runtime observations.
+
+See [contract](build-increment-2.md), [evidence](../../evidence/increment-2/readiness.md)
+and [acceptance/status checkpoint](../../progress/README.md#increment-2-accepted-within-scope--30-october-2026)
+for exact identities, observer distinctions, limitations and original expiry.
+Request `cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9` approval expiry remains
+`2026-10-31T15:23:04.327618Z`; acceptance does not renew it. Preserve previous
+evidence, timestamps and failed attempts. This accepts neither the complete system
+nor a qualified final architecture; A/B/C remain CLOSED. No new implementation
+or live calls are authorized.
+
+The owner explicitly assigns Repository and Delivery to prepare the exact delivery
+inventory and checks for CONTENT REVIEW within the remaining shared Increment 2
+budget. No staging, commit or push is authorized. MASTER's bounded handoff defines
+paths/actions; preserve runtime state and approved bytes. Later Git delivery needs
+separate human approval. Earlier dated pre-acceptance records remain historical.

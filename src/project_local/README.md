@@ -1,3 +1,98 @@
+# Increment 2 accepted within scope — sharing annotation, 30 October 2026
+
+The human owner ACCEPTED the registered synthetic CSV totals/review/approval/
+exact-reuse scope. Earlier owner-gate statements and commands below retain their
+historical learning context; they authorize no new run or approval. Interpret
+original absolute checkout examples as the root of your own checkout. A clone
+supplies source/evidence inspection, not the historical live state or approval.
+Original approval expiry remains 2026-10-31T15:23:04.327618Z; no renewal or bypass.
+See [current acceptance](../../progress/README.md#increment-2-accepted-within-scope--30-october-2026)
+and [reviewed evidence](../../evidence/increment-2/reviewed-evidence.json).
+The complete system/final architecture remain unqualified. Stop for human CONTENT
+REVIEW of packaging; no tests, implementation, runtime calls or Git work is released.
+
+---
+
+# Increment 2 CSV totals — owner demonstration gate, 30 October 2026
+
+The approved new capability uses ordinary Python Decimal arithmetic, not AI.
+Implementation author checks do not accept this increment. Sequential Verification
+and the owner's short demonstration remain required. Full scope/time ledger:
+[Increment 2 contract](../../docs/architecture/build-increment-2.md) and
+[readiness](../../evidence/increment-2/readiness.md). Increment 1 history below
+remains intact; no old live commands are released by this section.
+
+Run from `C:/Users/User/Project-Local` using existing Python. New CSV state is fixed
+at `.local/project-local/increment-2/state.sqlite3`, with versioned `<ID>.v1.csv`
+outputs alongside it. No arbitrary input/output/state path is accepted. There
+is no model initialization, preflight or generation path in `--task csv-totals`;
+that selector is mutually exclusive with summary substitute/live/release modes.
+Trusted fictional alice only; this is not strong authentication.
+
+Owner demonstration, one command at a time after Verification:
+
+```powershell
+python -B -m src.project_local --actor bob --task csv-totals request
+python -B -m src.project_local --actor alice --task csv-totals --input malformed-v1 request
+python -B -m src.project_local --actor alice --task csv-totals --input supplies-v1 request
+```
+
+First command: blocked, exit2, before opening state/protected reads. Second:
+blocked for non-finite price before totals calculation; no request/artifact.
+Third: new `draft`, `approved:false`, generated artifact SHA-256, task-specific
+provenance, `calculations:1`, model `dispatches:0`, `responses:0`. No automatic
+approval. Use its actual returned ID, not a fabricated/sample ID:
+
+```powershell
+python -B -m src.project_local --actor alice --task csv-totals review <ID>
+python -B -m src.project_local --actor alice --task csv-totals status <ID>
+```
+
+Review displays the registered source, CSV draft and current source/artifact
+hashes plus ordinary-python-decimal provenance. Check notebooks13.50, pens12.00,
+folders6.00 and TOTAL31.50; exact input rows3*4.50,10*1.20,2*3.00. Output columns
+are item,quantity,unit_price,line_total. Input source SHA-256 must be
+`0ae2ed0ea7407b93f46f9af69d7487abe89fa06033633d7f9ba49a08e2da579c`.
+STOP for actual owner quality review and explicit exact-artifact approval.
+No generated output has owner approval merely because tests simulated approval.
+
+Only after that human instruction, using the actual reviewed hashes and chosen
+future timezone-aware expiry (placeholders below are NOT executable values):
+
+```powershell
+python -B -m src.project_local --actor alice --task csv-totals approve <ID> --source-sha256 <REVIEWED_SOURCE_HASH> --artifact-sha256 <REVIEWED_ARTIFACT_HASH> --expires <FUTURE_ISO_WITH_TIMEZONE> --confirm "I reviewed and approve these exact bytes"
+python -B -m src.project_local --actor alice --task csv-totals --input supplies-v1 request
+python -B -m src.project_local --actor alice --task csv-totals status <ID>
+```
+
+Each command is a separate process. Approval must persist; repeat returns `reused`
+and identical approved bytes. Recompute SHA-256 of returned UTF-8 text and compare
+to reviewed/approved hash; calculations must stay1, model dispatches/responses0.
+Author tests independently spy on the calculation function and trap AI/network
+entry points; persisted counters alone are not host-wide call monitoring. Preserve
+the owner's approved baseline; do negative mutation/revocation checks in disposable
+test copies, not the owner store. Human active time counts within the SAME shared
+90 minutes; coordinate with MASTER before the budget checkpoints.
+
+CSV validation is deliberately bounded: exact header,1-1000 rows, safe item text,
+finite nonnegative integral quantity, plain decimal nonnegative price with0-2
+fractional digits, numeric fields<=32 characters, input/output<=64KiB. No float,
+formulas, external imports or rounding. Source hashes are frozen; changed source
+or processing context blocks without recalculation. CSV files are editable; review
+again after draft edits and explicitly approve exact current bytes. Edits after
+approval block reuse. Expiry/revocation/unapproved/unresolved work never falls
+through to recalculation. Ordinary restart is not interrupted-work recovery.
+Cooperative10s SQLite/60s calculation checks are not hard OS interruption.
+
+Deterministic author checks (all approvals SIMULATED in disposable I2 state):
+
+```powershell
+python -B -m unittest discover -s tests/project_local -p test_csv_totals.py -v
+python -B -m unittest discover -s tests/project_local -v
+```
+
+---
+
 # Increment 1: accepted bounded implementation — sharing annotation, 29 October 2026
 
 Increment 1 is human-ACCEPTED within its approved scope; the whole system and

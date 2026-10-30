@@ -1,0 +1,636 @@
+{
+  "schema_version": 1,
+  "evidence_class": "Reviewed fictional historical projection; not raw logs/state, runtime replay or independent reproduction",
+  "owner_acceptance": {
+    "date": "2026-10-30",
+    "source": "direct owner acceptance in MASTER, recorded in progress/README.md and docs/architecture/decisions.md",
+    "scope": "registered synthetic CSV totals/review/explicit approval/exact reuse only",
+    "complete_system_or_final_architecture_accepted": false
+  },
+  "request": {
+    "id": "cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9",
+    "source_path": "fixtures/synthetic/increment-2/supplies-v1.csv",
+    "source_sha256": "0ae2ed0ea7407b93f46f9af69d7487abe89fa06033633d7f9ba49a08e2da579c",
+    "artifact_path": "evidence/increment-2/artifacts/cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9.v1.csv",
+    "artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+    "totals": [
+      "13.50",
+      "12.00",
+      "6.00",
+      "31.50"
+    ],
+    "provenance": {
+      "actor": "alice",
+      "arithmetic": "Decimal",
+      "artifact_version": 1,
+      "format": "csv",
+      "input_id": "supplies-v1",
+      "policy_version": "fictional-alice-csv-only-v1",
+      "processing_route": "ordinary-python-decimal",
+      "processor_version": "decimal-csv-totals-v1",
+      "purpose": "csv-totals-review",
+      "scope": "alice-only",
+      "source_sha256": "0ae2ed0ea7407b93f46f9af69d7487abe89fa06033633d7f9ba49a08e2da579c",
+      "source_version": "SYNTHETIC-SUPPLIES-V1",
+      "task": "csv-totals"
+    }
+  },
+  "owner_approval": {
+    "source": "explicit human review and approval reported in original readiness and captured approval record",
+    "approved_at_utc": "2026-10-30T15:23:04.327618+00:00",
+    "expires_utc": "2026-10-31T15:23:04.327618+00:00",
+    "duration_seconds": 86400,
+    "renewed_or_extended_by_packaging": false,
+    "live_state_supplied_to_clone": false,
+    "timing_method": "real UTC captured immediately before approval subprocess; existing injectable clock; no OS clock change",
+    "snapshot_utc": "2026-10-30T15:23:04.327618+00:00",
+    "limit": "Fresh real UTC snapshot injected through existing clock for approval child only, slightly before process/physical commit; exact24h stored interval is not exact physical commit timing or automatic uninstrumented CLI duration selection."
+  },
+  "observers": {
+    "author": "106 deterministic tests and separate actual CLI processes; synthetic test approvals are distinct from actual owner approval",
+    "owner": "personally reviewed actual CSV total31.50 and approved exact bytes before increment acceptance",
+    "verification": {
+      "chat": "01a166a1-c341-7503-8891-4c564a96a9f4",
+      "turn": "01a18d6c-dd75-77e3-9d8e-a1c75acbf59b",
+      "provenance": "MASTER acceptance handoff/current durable records",
+      "independent_readonly_checks": [
+        "captured reuse bytes against artifact",
+        "reviewed identities",
+        "108 protected hashes"
+      ],
+      "tests_rerun": false,
+      "cli_replayed": false
+    },
+    "delivery": "read original named captures, compared two captured reused strings against approved file bytes, reviewed/hashed package; no app import, CLI replay, test execution or108-file runtime recheck"
+  },
+  "tests": {
+    "author_run_total_passed": 106,
+    "existing": 87,
+    "new": 19,
+    "initial_targeted_passed": 17,
+    "initial_full_passed": 104,
+    "final_targeted_passed": 19,
+    "final_full_seconds": 6.98,
+    "inspection_found_defect": "Falsey-default handling accepted explicit empty selections; fixed after inspection and retested, not an observed failing test."
+  },
+  "author_operations": [
+    {
+      "stage": "initial",
+      "ordinal": 0,
+      "arguments": [
+        "--actor",
+        "bob",
+        "--task",
+        "csv-totals",
+        "request"
+      ],
+      "exit": 2,
+      "status": "blocked",
+      "reason": "Denied: missing or unauthorized fictional profile.",
+      "calculation_calls": 0,
+      "protected_reads": 0,
+      "ai_network_traps": {
+        "HTTPConnection": 0,
+        "OllamaClient": 0,
+        "SubstituteClient": 0,
+        "create_connection": 0,
+        "exchange": 0,
+        "preflight": 0
+      },
+      "origin_audit": ".local/project-local/increment-2/owner-demo-audit-0.json"
+    },
+    {
+      "stage": "initial",
+      "ordinal": 1,
+      "arguments": [
+        "--actor",
+        "alice",
+        "--task",
+        "csv-totals",
+        "--input",
+        "malformed-v1",
+        "request"
+      ],
+      "exit": 2,
+      "status": "blocked",
+      "reason": "CSV numeric values must be finite.",
+      "calculation_calls": 0,
+      "protected_reads": 1,
+      "ai_network_traps": {
+        "HTTPConnection": 0,
+        "OllamaClient": 0,
+        "SubstituteClient": 0,
+        "create_connection": 0,
+        "exchange": 0,
+        "preflight": 0
+      },
+      "origin_audit": ".local/project-local/increment-2/owner-demo-audit-1.json"
+    },
+    {
+      "stage": "initial",
+      "ordinal": 2,
+      "arguments": [
+        "--actor",
+        "alice",
+        "--task",
+        "csv-totals",
+        "--input",
+        "supplies-v1",
+        "request"
+      ],
+      "exit": 0,
+      "status": "draft",
+      "reason": null,
+      "calculation_calls": 1,
+      "protected_reads": 1,
+      "ai_network_traps": {
+        "HTTPConnection": 0,
+        "OllamaClient": 0,
+        "SubstituteClient": 0,
+        "create_connection": 0,
+        "exchange": 0,
+        "preflight": 0
+      },
+      "origin_audit": ".local/project-local/increment-2/owner-demo-audit-2.json",
+      "calculations": 1,
+      "dispatches": 0,
+      "responses": 0,
+      "generated_artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+      "approved_artifact_sha256": null,
+      "artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e"
+    },
+    {
+      "stage": "initial",
+      "ordinal": 3,
+      "arguments": [
+        "--actor",
+        "alice",
+        "--task",
+        "csv-totals",
+        "review",
+        "cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9"
+      ],
+      "exit": 0,
+      "status": "draft",
+      "reason": null,
+      "calculation_calls": 0,
+      "protected_reads": 2,
+      "ai_network_traps": {
+        "HTTPConnection": 0,
+        "OllamaClient": 0,
+        "SubstituteClient": 0,
+        "create_connection": 0,
+        "exchange": 0,
+        "preflight": 0
+      },
+      "origin_audit": ".local/project-local/increment-2/owner-demo-audit-3.json",
+      "calculations": 1,
+      "dispatches": 0,
+      "responses": 0,
+      "generated_artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+      "approved_artifact_sha256": null,
+      "source_sha256": "0ae2ed0ea7407b93f46f9af69d7487abe89fa06033633d7f9ba49a08e2da579c",
+      "artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e"
+    },
+    {
+      "stage": "initial",
+      "ordinal": 4,
+      "arguments": [
+        "--actor",
+        "alice",
+        "--task",
+        "csv-totals",
+        "status",
+        "cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9"
+      ],
+      "exit": 0,
+      "status": "draft",
+      "reason": null,
+      "calculation_calls": 0,
+      "protected_reads": 0,
+      "ai_network_traps": {
+        "HTTPConnection": 0,
+        "OllamaClient": 0,
+        "SubstituteClient": 0,
+        "create_connection": 0,
+        "exchange": 0,
+        "preflight": 0
+      },
+      "origin_audit": ".local/project-local/increment-2/owner-demo-audit-4.json",
+      "calculations": 1,
+      "dispatches": 0,
+      "responses": 0,
+      "usage": "NOT_APPLICABLE",
+      "waiting": 0.0,
+      "generated_artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+      "approved_artifact_sha256": null
+    },
+    {
+      "stage": "initial",
+      "ordinal": 5,
+      "arguments": [
+        "--actor",
+        "alice",
+        "--task",
+        "csv-totals",
+        "repeat",
+        "cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9"
+      ],
+      "exit": 2,
+      "status": "blocked",
+      "reason": "Repeat blocked; explicit review/approval required, no regeneration.",
+      "calculation_calls": 0,
+      "protected_reads": 0,
+      "ai_network_traps": {
+        "HTTPConnection": 0,
+        "OllamaClient": 0,
+        "SubstituteClient": 0,
+        "create_connection": 0,
+        "exchange": 0,
+        "preflight": 0
+      },
+      "origin_audit": ".local/project-local/increment-2/owner-demo-audit-5.json"
+    },
+    {
+      "stage": "initial",
+      "ordinal": 6,
+      "arguments": [
+        "--actor",
+        "alice",
+        "--task",
+        "csv-totals",
+        "status",
+        "cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9"
+      ],
+      "exit": 0,
+      "status": "draft",
+      "reason": null,
+      "calculation_calls": 0,
+      "protected_reads": 0,
+      "ai_network_traps": {
+        "HTTPConnection": 0,
+        "OllamaClient": 0,
+        "SubstituteClient": 0,
+        "create_connection": 0,
+        "exchange": 0,
+        "preflight": 0
+      },
+      "origin_audit": ".local/project-local/increment-2/owner-demo-audit-6.json",
+      "calculations": 1,
+      "dispatches": 0,
+      "responses": 0,
+      "usage": "NOT_APPLICABLE",
+      "waiting": 0.0,
+      "generated_artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+      "approved_artifact_sha256": null
+    },
+    {
+      "stage": "approval_reuse",
+      "ordinal": 0,
+      "arguments": [
+        "--actor",
+        "alice",
+        "--task",
+        "csv-totals",
+        "status",
+        "cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9"
+      ],
+      "exit": 0,
+      "status": "draft",
+      "reason": null,
+      "calculation_calls": 0,
+      "protected_reads": 0,
+      "ai_network_traps": {
+        "HTTPConnection": 0,
+        "OllamaClient": 0,
+        "SubstituteClient": 0,
+        "create_connection": 0,
+        "exchange": 0,
+        "preflight": 0
+      },
+      "origin_audit": ".local/project-local/increment-2/owner-approval-audit-0.json",
+      "calculations": 1,
+      "dispatches": 0,
+      "responses": 0,
+      "usage": "NOT_APPLICABLE",
+      "waiting": 0.0,
+      "generated_artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+      "approved_artifact_sha256": null,
+      "began_utc": "2026-10-30T15:22:58.943907+00:00",
+      "ended_utc": "2026-10-30T15:23:01.258788+00:00"
+    },
+    {
+      "stage": "approval_reuse",
+      "ordinal": 1,
+      "arguments": [
+        "--actor",
+        "alice",
+        "--task",
+        "csv-totals",
+        "review",
+        "cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9"
+      ],
+      "exit": 0,
+      "status": "draft",
+      "reason": null,
+      "calculation_calls": 0,
+      "protected_reads": 2,
+      "ai_network_traps": {
+        "HTTPConnection": 0,
+        "OllamaClient": 0,
+        "SubstituteClient": 0,
+        "create_connection": 0,
+        "exchange": 0,
+        "preflight": 0
+      },
+      "origin_audit": ".local/project-local/increment-2/owner-approval-audit-1.json",
+      "calculations": 1,
+      "dispatches": 0,
+      "responses": 0,
+      "generated_artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+      "approved_artifact_sha256": null,
+      "source_sha256": "0ae2ed0ea7407b93f46f9af69d7487abe89fa06033633d7f9ba49a08e2da579c",
+      "artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+      "began_utc": "2026-10-30T15:23:01.318648+00:00",
+      "ended_utc": "2026-10-30T15:23:04.292639+00:00"
+    },
+    {
+      "stage": "approval_reuse",
+      "ordinal": 2,
+      "arguments": [
+        "--actor",
+        "alice",
+        "--task",
+        "csv-totals",
+        "approve",
+        "cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9",
+        "--source-sha256",
+        "0ae2ed0ea7407b93f46f9af69d7487abe89fa06033633d7f9ba49a08e2da579c",
+        "--artifact-sha256",
+        "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+        "--expires",
+        "2026-10-31T15:23:04.327618+00:00",
+        "--confirm",
+        "I reviewed and approve these exact bytes"
+      ],
+      "exit": 0,
+      "status": "approved",
+      "reason": null,
+      "calculation_calls": 0,
+      "protected_reads": 2,
+      "ai_network_traps": {
+        "HTTPConnection": 0,
+        "OllamaClient": 0,
+        "SubstituteClient": 0,
+        "create_connection": 0,
+        "exchange": 0,
+        "preflight": 0
+      },
+      "origin_audit": ".local/project-local/increment-2/owner-approval-audit-2.json",
+      "began_utc": "2026-10-30T15:23:04.328790+00:00",
+      "ended_utc": "2026-10-30T15:23:06.035811+00:00"
+    },
+    {
+      "stage": "approval_reuse",
+      "ordinal": 3,
+      "arguments": [
+        "--actor",
+        "alice",
+        "--task",
+        "csv-totals",
+        "status",
+        "cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9"
+      ],
+      "exit": 0,
+      "status": "approved",
+      "reason": null,
+      "calculation_calls": 0,
+      "protected_reads": 0,
+      "ai_network_traps": {
+        "HTTPConnection": 0,
+        "OllamaClient": 0,
+        "SubstituteClient": 0,
+        "create_connection": 0,
+        "exchange": 0,
+        "preflight": 0
+      },
+      "origin_audit": ".local/project-local/increment-2/owner-approval-audit-3.json",
+      "calculations": 1,
+      "dispatches": 0,
+      "responses": 0,
+      "usage": "NOT_APPLICABLE",
+      "waiting": 0.0,
+      "generated_artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+      "approved_artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+      "began_utc": "2026-10-30T15:23:06.072389+00:00",
+      "ended_utc": "2026-10-30T15:23:07.825533+00:00"
+    },
+    {
+      "stage": "approval_reuse",
+      "ordinal": 4,
+      "arguments": [
+        "--actor",
+        "alice",
+        "--task",
+        "csv-totals",
+        "review",
+        "cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9"
+      ],
+      "exit": 0,
+      "status": "approved",
+      "reason": null,
+      "calculation_calls": 0,
+      "protected_reads": 2,
+      "ai_network_traps": {
+        "HTTPConnection": 0,
+        "OllamaClient": 0,
+        "SubstituteClient": 0,
+        "create_connection": 0,
+        "exchange": 0,
+        "preflight": 0
+      },
+      "origin_audit": ".local/project-local/increment-2/owner-approval-audit-4.json",
+      "calculations": 1,
+      "dispatches": 0,
+      "responses": 0,
+      "generated_artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+      "approved_artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+      "source_sha256": "0ae2ed0ea7407b93f46f9af69d7487abe89fa06033633d7f9ba49a08e2da579c",
+      "artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+      "began_utc": "2026-10-30T15:23:07.870983+00:00",
+      "ended_utc": "2026-10-30T15:23:09.453449+00:00"
+    },
+    {
+      "stage": "approval_reuse",
+      "ordinal": 5,
+      "arguments": [
+        "--actor",
+        "alice",
+        "--task",
+        "csv-totals",
+        "repeat",
+        "cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9"
+      ],
+      "exit": 0,
+      "status": "reused",
+      "reason": null,
+      "calculation_calls": 0,
+      "protected_reads": 2,
+      "ai_network_traps": {
+        "HTTPConnection": 0,
+        "OllamaClient": 0,
+        "SubstituteClient": 0,
+        "create_connection": 0,
+        "exchange": 0,
+        "preflight": 0
+      },
+      "origin_audit": ".local/project-local/increment-2/owner-approval-audit-5.json",
+      "returned_artifact_matches_approved_bytes": true,
+      "began_utc": "2026-10-30T15:23:09.477596+00:00",
+      "ended_utc": "2026-10-30T15:23:10.867611+00:00"
+    },
+    {
+      "stage": "approval_reuse",
+      "ordinal": 6,
+      "arguments": [
+        "--actor",
+        "alice",
+        "--task",
+        "csv-totals",
+        "--input",
+        "supplies-v1",
+        "request"
+      ],
+      "exit": 0,
+      "status": "reused",
+      "reason": null,
+      "calculation_calls": 0,
+      "protected_reads": 2,
+      "ai_network_traps": {
+        "HTTPConnection": 0,
+        "OllamaClient": 0,
+        "SubstituteClient": 0,
+        "create_connection": 0,
+        "exchange": 0,
+        "preflight": 0
+      },
+      "origin_audit": ".local/project-local/increment-2/owner-approval-audit-6.json",
+      "returned_artifact_matches_approved_bytes": true,
+      "began_utc": "2026-10-30T15:23:10.893815+00:00",
+      "ended_utc": "2026-10-30T15:23:12.156556+00:00"
+    },
+    {
+      "stage": "approval_reuse",
+      "ordinal": 7,
+      "arguments": [
+        "--actor",
+        "alice",
+        "--task",
+        "csv-totals",
+        "status",
+        "cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9"
+      ],
+      "exit": 0,
+      "status": "approved",
+      "reason": null,
+      "calculation_calls": 0,
+      "protected_reads": 0,
+      "ai_network_traps": {
+        "HTTPConnection": 0,
+        "OllamaClient": 0,
+        "SubstituteClient": 0,
+        "create_connection": 0,
+        "exchange": 0,
+        "preflight": 0
+      },
+      "origin_audit": ".local/project-local/increment-2/owner-approval-audit-7.json",
+      "calculations": 1,
+      "dispatches": 0,
+      "responses": 0,
+      "usage": "NOT_APPLICABLE",
+      "waiting": 0.0,
+      "generated_artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+      "approved_artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+      "began_utc": "2026-10-30T15:23:12.178020+00:00",
+      "ended_utc": "2026-10-30T15:23:13.298337+00:00"
+    }
+  ],
+  "recorded_outcomes": {
+    "malformed_before_calculation": {
+      "calculations": 0,
+      "requests": 0
+    },
+    "calculations_after_valid_draft_and_reuse": 1,
+    "additional_calculations_on_approval_reuse": 0,
+    "model_dispatches": 0,
+    "model_responses": 0,
+    "application_ai_network_calls": 0,
+    "two_captured_reused_outputs_identical": true,
+    "final_status": "approved",
+    "final_usage": "NOT_APPLICABLE",
+    "scope_limit": "Six traps observe only child processes; parent hash/artifact/SQLite reads and unrelated host processes are outside counters. Ordinary persistence is not interrupted recovery."
+  },
+  "preservation_reported": {
+    "preservation-check.json": {
+      "observer": "author-run historical file-hash comparisons, later rechecked by Verification; not freshly repeated by Delivery",
+      "stage": "initial implementation before owner demonstration; owner state was absent then",
+      "results": {
+        "protected_checked": 108,
+        "protected_unchanged": 108,
+        "unexpected_changes": [],
+        "i1_runtime_before": 36,
+        "i1_runtime_added": [],
+        "i1_runtime_removed": [],
+        "owner_database_exists": false
+      }
+    },
+    "owner-demo-preservation.json": {
+      "observer": "author-run historical file-hash comparisons, later rechecked by Verification; not freshly repeated by Delivery",
+      "stage": "first owner demonstration, before approval",
+      "results": {
+        "protected_checked": 108,
+        "protected_unchanged": 108,
+        "unexpected_changes": [],
+        "implementation_identities_unchanged": true
+      }
+    },
+    "owner-approval-preservation.json": {
+      "observer": "author-run historical file-hash comparisons, later rechecked by Verification; not freshly repeated by Delivery",
+      "stage": "actual owner approval and reopened reuse",
+      "results": {
+        "protected_checked": 108,
+        "protected_unchanged": 108,
+        "unexpected_changes": [],
+        "implementation_test_identities_unchanged": true
+      }
+    }
+  },
+  "origin_records": [
+    "evidence/increment-2/readiness.md",
+    ".local/project-local/increment-2/owner-demo-initial.json",
+    ".local/project-local/increment-2/owner-approval-reuse.json"
+  ],
+  "history_and_effort": {
+    "context_interruption": "Initial new contract/report/fixtures were deleted after stale context revived old I1 instructions; owner/MASTER ordered same-task resumption; recreation was not recovered original bytes. Preserve original narrative.",
+    "original_shared_active_minutes": 90,
+    "charges_before_current_preparation": 60,
+    "unknown_human_other_effort": "unknown, not zero; charge before further work",
+    "conservative_accounting": "Not stopwatch-exact person-time; no fresh allowance per phase; model waiting0 in I2",
+    "detailed_history": "evidence/increment-2/readiness.md"
+  },
+  "excluded_material": [
+    "databases/journals/live approval state",
+    "raw runtime command-output dumps and full preservation file inventory",
+    "temporary instrumentation",
+    "secrets/logs/model files/installed package",
+    "David package and candidate runtime"
+  ],
+  "unqualified_gates": [
+    "strong authentication/privacy/host-wide containment",
+    "concurrency/interrupted recovery/worker cessation",
+    "general CSV import/production arithmetic qualification",
+    "restore and independent reproduction",
+    "wider licensing and matched economics"
+  ],
+  "stop": "human CONTENT REVIEW; no implementation/runtime work or Git mutation released"
+}

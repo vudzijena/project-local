@@ -1,5 +1,16 @@
 # Project Local
 
+## Current status supersession — 30 October 2026
+
+Increment 2 is human-ACCEPTED within registered synthetic CSV totals, explicit
+review/approval and exact-byte reuse scope. Increment 1 remains accepted within
+its own scope; A/B/C remain CLOSED. Earlier dated status below retains its context.
+The complete system and final architecture remain unqualified; no further run or
+implementation is released. See [current acceptance](progress/README.md#increment-2-accepted-within-scope--30-october-2026),
+[Increment 2 evidence](evidence/increment-2/readiness.md) and
+[sharing inventory](evidence/increment-2/sharing-manifest.json).
+The prepared package awaits human CONTENT REVIEW before any Git delivery.
+
 Project Local is a master's capstone investigating how an organization can complete tasks without unnecessary repeated work, AI calls or exposure of confidential information. The intended system would check identity, policy, existing approved work and reusable workflows before choosing ordinary software, search, local AI or an explicitly permitted external service.
 
 **Current status — 29 October 2026:** A, B and C are CLOSED at their approved
