@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "evidence_class": "Reviewed synthetic historical projections and faithfully attributed report facts; not raw logs, database export or an independent rerun",
+  "raw_thinking_and_response_content_excluded": true,
+  "narrative_origin": "evidence/build/increment-1/readiness.md (ignored original; unchanged)",
+  "first_attempt": {
+    "release_id": "increment-1-live-2026-10-26",
+    "request_id": "3eefa8de-88b5-40f3-b54d-ad75154e8528",
+    "observer": "Historical author-run record summarized in readiness; not freshly rerun",
+    "model": "qwen3:4b",
+    "dispatches": 1,
+    "responses": 1,
+    "outcome": "unresolved; no reviewable draft or approval",
+    "raw_response_and_precise_rejection_retained": false,
+    "response_hash_recorded": "f95e84e19a6670e3d840b2b365d8d57e3fa16135d7954114b9e565f1d7658459",
+    "response_bytes_recorded": 7938,
+    "done_reason": "length",
+    "eval_count": 768,
+    "model_wait_seconds": 208.495,
+    "cause": "UNKNOWN; not reconstructed from later diagnostics"
+  },
+  "captured_attempt_metadata": [
+    {
+      "release_id": "increment-1-diagnostic-2026-10-28-01",
+      "origin_metadata_directory": ".local/project-local/increment-1/live-diagnostic-2026-10-28-01/response-evidence",
+      "model": "qwen3:4b",
+      "done": true,
+      "done_reason": "length",
+      "usage_and_durations_ns": {
+        "total_duration": 200670927500,
+        "load_duration": 13905630400,
+        "prompt_eval_count": 164,
+        "prompt_eval_duration": 6457729000,
+        "eval_count": 768,
+        "eval_duration": 180288528000
+      },
+      "fields_presence_type_counts": {
+        "response": {
+          "present": true,
+          "type": "str",
+          "characters": 0
+        },
+        "thinking": {
+          "present": true,
+          "type": "str",
+          "characters": 3201
+        }
+      },
+      "transport_capture_snapshot": {
+        "elapsed_seconds": 200.6978519000113,
+        "response_bytes": 7938,
+        "response_sha256": "803dd2687f3238b4ed9be0b25ad0ad1de75528430cfe972bba24e3ddc311e5cf",
+        "http_status": 200,
+        "body_complete": true,
+        "truncated_to_bound": false
+      },
+      "client_elapsed_seconds": 200.704255099874,
+      "validation": {
+        "reason_code": "FINAL_RESPONSE_EMPTY",
+        "approved": false
+      },
+      "observed_preflight": {
+        "version": "0.40.4",
+        "model": "qwen3:4b",
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "loaded_target_metadata": {
+          "loaded": false
+        },
+        "requested_settings": {
+          "num_ctx": 4096,
+          "num_gpu": 0,
+          "temperature": 0,
+          "num_predict": 768
+        },
+        "stream": false,
+        "keep_alive": "5m",
+        "effective_temperature_output_limit": "UNKNOWN (not exposed by metadata GETs)"
+      },
+      "scope": "Historical recorded request only; effective settings and worker cessation UNKNOWN"
+    },
+    {
+      "release_id": "increment-1-diagnostic-2026-10-28-02",
+      "origin_metadata_directory": ".local/project-local/increment-1/live-diagnostic-2026-10-28-02/response-evidence",
+      "model": "qwen3:4b",
+      "done": true,
+      "done_reason": "length",
+      "usage_and_durations_ns": {
+        "total_duration": 608683868900,
+        "load_duration": 8935497200,
+        "prompt_eval_count": 164,
+        "prompt_eval_duration": 6190523000,
+        "eval_count": 2048,
+        "eval_duration": 593543684000
+      },
+      "fields_presence_type_counts": {
+        "response": {
+          "present": true,
+          "type": "str",
+          "characters": 0
+        },
+        "thinking": {
+          "present": true,
+          "type": "str",
+          "characters": 8362
+        }
+      },
+      "transport_capture_snapshot": {
+        "elapsed_seconds": 608.7037905000616,
+        "response_bytes": 19057,
+        "response_sha256": "50bc60447094efa0677c037c22a79bd63603eedcec9e1a99e911961a531a498f",
+        "http_status": 200,
+        "body_complete": true,
+        "truncated_to_bound": false
+      },
+      "client_elapsed_seconds": 608.7132391999476,
+      "validation": {
+        "reason_code": "FINAL_RESPONSE_EMPTY",
+        "approved": false
+      },
+      "observed_preflight": {
+        "version": "0.40.4",
+        "model": "qwen3:4b",
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "loaded_target_metadata": {
+          "loaded": false
+        },
+        "requested_settings": {
+          "num_ctx": 4096,
+          "num_gpu": 0,
+          "temperature": 0,
+          "num_predict": 2048
+        },
+        "stream": false,
+        "keep_alive": "5m",
+        "effective_temperature_output_limit": "UNKNOWN (not exposed by metadata GETs)"
+      },
+      "scope": "Historical recorded request only; effective settings and worker cessation UNKNOWN"
+    },
+    {
+      "release_id": "increment-1-qwen25-2026-10-29-01",
+      "origin_metadata_directory": ".local/project-local/increment-1/live-qwen25-2026-10-29-01/response-evidence",
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "done": true,
+      "done_reason": "stop",
+      "usage_and_durations_ns": {
+        "total_duration": 23314927400,
+        "load_duration": 7802607700,
+        "prompt_eval_count": 183,
+        "prompt_eval_duration": 5493572000,
+        "eval_count": 61,
+        "eval_duration": 9996711000
+      },
+      "fields_presence_type_counts": {
+        "response": {
+          "present": true,
+          "type": "str",
+          "characters": 231
+        },
+        "thinking": {
+          "present": false,
+          "type": "NoneType",
+          "characters": null
+        }
+      },
+      "transport_capture_snapshot": {
+        "elapsed_seconds": 23.340682700043544,
+        "response_bytes": 1670,
+        "response_sha256": "d6aa8324b6bc420dba1116ab383b554fb7fcb211f60144c39533423df55b88a8",
+        "http_status": 200,
+        "body_complete": true,
+        "truncated_to_bound": false
+      },
+      "client_elapsed_seconds": 23.346239499980584,
+      "validation": {
+        "reason_code": "DRAFT_VALIDATED",
+        "approved": false
+      },
+      "observed_preflight": {
+        "version": "0.40.4",
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "loaded_target_metadata": {
+          "loaded": false
+        },
+        "requested_settings": {
+          "num_ctx": 4096,
+          "num_gpu": 0,
+          "temperature": 0,
+          "num_predict": 768
+        },
+        "stream": false,
+        "keep_alive": "5m",
+        "effective_temperature_output_limit": "UNKNOWN (not exposed by metadata GETs)"
+      },
+      "scope": "Historical recorded request only; effective settings and worker cessation UNKNOWN"
+    }
+  ],
+  "generation_source_identities": {
+    "origin": ".local/project-local/increment-1/live-qwen25-2026-10-29-01/pre-dispatch.json",
+    "started_utc": "2026-10-29T13:49:17.647455+00:00",
+    "release_id": "increment-1-qwen25-2026-10-29-01",
+    "source_sha256": "ab2f43a9f0b7aca3e63429fd8a30b5f153c9c8dab9bad22e0ebbda4ad39bb708",
+    "code_sha256_before_cli_completion": {
+      "__init__.py": "a5b2ea11815c8718ff4eff3478a2e371c9295461e23df9b3eb359abc2c7ad2bd",
+      "__main__.py": "4e750ecc8068b7ce7cecf42ce1c20b17345b418436b009650beb8bab2a2b36b3",
+      "app.py": "043b1cb99762b6a344b116d02d8eacbd9ade4d5e7abb381a5c21829e8ffd3a03",
+      "client.py": "d4129a876345de76c37be632f24a02e783f768084ae9fb44b636b0bc3dee1bb6",
+      "ollama.py": "29b11f1bc26b033f50d4058ab5a7a0105802527e043ed06199e140b032441999",
+      "run_live_release.py": "94554e7ecd3ac0b4aa4b9347d5d70f06a6792bfcfd6287c0343ee6e188e92258"
+    },
+    "note": "Historical generation identities differ from later accepted CLI source; exact recorded CLI patch bridges that change. Absolute intent path intentionally omitted."
+  },
+  "accepted_request": {
+    "id": "c997126d-c637-4049-94d5-a9020c9753e0",
+    "source_sha256": "ab2f43a9f0b7aca3e63429fd8a30b5f153c9c8dab9bad22e0ebbda4ad39bb708",
+    "artifact_sha256": "fffad79adf5eae78bdc8a9f355b67c2546ed68a2b435054f714c796652c58fd1",
+    "artifact_path": "artifacts/c997126d-c637-4049-94d5-a9020c9753e0.v1.md",
+    "human_approval": {
+      "observer": "Direct owner authority reported in readiness and MASTER acceptance handoff; NOT newly exported from SQLite",
+      "approved_at_utc": "2026-10-29T14:00:03.220317Z",
+      "expires_utc": "2026-10-30T14:00:03.220317Z",
+      "duration_seconds": 86400,
+      "scope": "Exact original fictional source/artifact and fixed Qwen2.5 release binding",
+      "renewed_or_extended_by_packaging": false
+    },
+    "owner_fact_review": "Owner personally checked all five fictional facts and approved exact output bytes"
+  },
+  "cli_completion": {
+    "patch_path": "cli-lifecycle.patch",
+    "patch_lines": 372,
+    "patch_sha256": "7fda42440949a85a81b6848b25f5216838bd68ce027950cd5a33acdab10fc4af",
+    "observer": "Author-run actual module entrypoint via runpy, not replacement App calls; Verification inspected records without rerun",
+    "review_exit": 0,
+    "repeat_exit": 0,
+    "reused_bytes_identical": true,
+    "dispatches_before_after": [
+      1,
+      1
+    ],
+    "responses_before_after": [
+      1,
+      1
+    ],
+    "sqlite_readonly_connections": 2,
+    "select_statements": 6,
+    "five_process_scoped_trap_counts": {
+      "active_client_constructor": 0,
+      "preflight": 0,
+      "exchange": 0,
+      "HTTPConnection": 0,
+      "socket_create_connection": 0
+    },
+    "scope_limit": "Not independent fresh OS-process reproduction or host-wide monitoring"
+  },
+  "test_history": {
+    "observer": "Author-run deterministic/fake transport suites; Delivery and Verification did not execute them",
+    "initial_substitute": {
+      "first_run": 18,
+      "passed": 17,
+      "harness_errors": 1,
+      "retest_passed": 18
+    },
+    "transport_total_passed": 36,
+    "capture_intermediate_duplicate_executions": 87,
+    "capture_corrected_distinct_passed": 54,
+    "diagnostic01_total_passed": 62,
+    "token_headroom_total_passed": 69,
+    "qwen25_total_passed": 77,
+    "cli_focused_passed": 10,
+    "latest_distinct_total_passed": 87,
+    "latest_total_seconds": 4.16
+  },
+  "verification": {
+    "chat": "01a166a1-c341-7503-8891-4c564a96a9f4",
+    "turn": "01a189d5-0eb3-75c0-859b-9c53dd9c7055",
+    "recommendation": "Ready for bounded owner acceptance; original criterion 1 blocker resolved",
+    "independent_checks": [
+      "recorded CLI patch hash",
+      "exact approved source/artifact hashes",
+      "55/55 current protected-file hashes and matching preservation maps"
+    ],
+    "tests_or_reuse_rerun": false,
+    "delivery_repeated_55_database_checks": false
+  },
+  "budget_history": {
+    "original_cumulative_active_checkpoint_hours": 4,
+    "offline_capture_repair_cap_minutes": 30,
+    "later_explicit_fresh_task_exceptions_minutes": {
+      "diagnostic01": 30,
+      "token_headroom02": 30,
+      "qwen25_trial": 30,
+      "cli_completion": 30
+    },
+    "model_wait_seconds_by_attempt": {
+      "first_qwen3": 208.495,
+      "diagnostic01": 200.704255,
+      "diagnostic02": 608.713239,
+      "qwen25": 23.3462395
+    },
+    "limits": "Historical whole-turn estimates include overlap/approval waits; human and other-track effort uncertainty preserved. Waiting not added twice, no exact clean person-time total or renewed allowance."
+  },
+  "license_reported": {
+    "model": "qwen2.5:3b-instruct-q4_K_M",
+    "license": "Qwen RESEARCH LICENSE AGREEMENT / noncommercial",
+    "reported_license_sha256": "b5c0e5cf74cf51af1ecbc4af597cfcd13fd9925611838884a681070838a14a50",
+    "scope": "Reported bounded academic/noncommercial acquisition provenance; no model weights distributed",
+    "fresh_modelstore_or_legal_qualification": false
+  },
+  "unqualified_gates": [
+    "effective inference settings",
+    "worker cessation and interrupted recovery",
+    "duplicate/stale effects",
+    "comprehensive authentication/containment/invalidation",
+    "restore",
+    "second-person reproduction",
+    "licensing beyond bounded use",
+    "matched economics"
+  ]
+}

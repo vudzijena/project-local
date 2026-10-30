@@ -1,0 +1,372 @@
+--- before/src/project_local/app.py
++++ after/src/project_local/app.py
+@@ -20,6 +20,7 @@
+ POLICY = "fictional-alice-only-v1"
+ PROCESSOR = "meeting-summary-v1"
+ SOURCE_VERSION = "ALICE-MEETING-V1"
++SOURCE_SHA256 = "ab2f43a9f0b7aca3e63429fd8a30b5f153c9c8dab9bad22e0ebbda4ad39bb708"
+ PURPOSE = "meeting-summary-review"
+ MAX_BYTES = 65536
+ 
+@@ -49,19 +50,28 @@
+ 
+ 
+ class App:
+-    def __init__(self, work=WORK, source=SOURCE, client=None, clock=utcnow):
++    def __init__(self, work=WORK, source=SOURCE, client=None, clock=utcnow, *, existing=False, readonly=False):
+         self.work = Path(work)
+         self.source = Path(source)
+         self.client = client
+         self.clock = clock
+         self.reads = []  # process-local test instrumentation, never content
+         self.deadline = time.monotonic() + 10
+-        self.work.mkdir(parents=True, exist_ok=True)
+-        self.db = sqlite3.connect(self.work / "state.sqlite3", timeout=10)
++        if readonly and not existing:
++            raise Blocked("Read-only lifecycle requires existing state.")
++        if existing:
++            mode = "ro" if readonly else "rw"
++            self.db = sqlite3.connect((self.work.resolve() / "state.sqlite3").as_uri() + "?mode=" + mode,
++                                      uri=True, timeout=10)
++        else:
++            self.work.mkdir(parents=True, exist_ok=True)
++            self.db = sqlite3.connect(self.work / "state.sqlite3", timeout=10)
+         self.db.row_factory = sqlite3.Row
+         self.db.set_progress_handler(
+             lambda: int(time.monotonic() > self.deadline), 100
+         )
++        if existing:
++            return  # No schema setup, directory creation or restart-state mutation.
+         self.db.execute("""CREATE TABLE IF NOT EXISTS requests (
+             id TEXT PRIMARY KEY, actor TEXT, status TEXT, binding TEXT,
+             approval TEXT, dispatches INTEGER DEFAULT 0,
+@@ -140,7 +150,7 @@
+         if self.client is None:
+             raise Blocked("Live generation is disabled; choose the substitute walkthrough.")
+         source = self.read(self.source)
+-        if live and digest(source) != "ab2f43a9f0b7aca3e63429fd8a30b5f153c9c8dab9bad22e0ebbda4ad39bb708":
++        if live and digest(source) != SOURCE_SHA256:
+             raise Blocked("Fictional fixture identity changed; no dispatch.")
+         source.decode("utf-8")
+         binding = self.binding(actor, source)
+--- before/src/project_local/ollama.py
++++ after/src/project_local/ollama.py
+@@ -76,6 +76,17 @@
+ def release_model(release_id=None):
+     selected, _, _ = release_selection(release_id)
+     return (QWEN25_MODEL, QWEN25_DIGEST) if selected == QWEN25_RELEASE_ID else (MODEL, EXPECTED_DIGEST)
++
++
++def release_provenance(release_id):
++    """Pure identity data, shared with offline lifecycle; no client or request."""
++    selected, _, _ = release_selection(release_id)
++    model, model_digest = release_model(selected)
++    return {"release_id": selected, "requested_options": release_options(selected),
++            "endpoint": "http://127.0.0.1:11434", "model": model, "model_digest": model_digest,
++            "ollama_version": EXPECTED_VERSION, "prompt_version": PROMPT_VERSION,
++            "instruction_sha256": hashlib.sha256(INSTRUCTION.encode()).hexdigest(),
++            "stream": False, "keep_alive": "5m", "deadline_seconds": 1200}
+ 
+ 
+ def evidence_write(path, data, limit, code):
+@@ -312,13 +323,7 @@
+                        4096, "EVIDENCE_VALIDATION_WRITE_FAILED")
+ 
+     def provenance(self):
+-        return {"release_id": self.release_id,
+-                "requested_options": self.request_options(),
+-                "endpoint": "http://127.0.0.1:11434", "model": self.model_name,
+-                "model_digest": self.model_digest,
+-                "ollama_version": EXPECTED_VERSION, "prompt_version": PROMPT_VERSION,
+-                "instruction_sha256": hashlib.sha256(INSTRUCTION.encode()).hexdigest(),
+-                "stream": False, "keep_alive": "5m", "deadline_seconds": 1200}
++        return release_provenance(self.release_id)
+ 
+     def summarize(self, source):
+         if not self.claimed:
+--- before/src/project_local/__main__.py
++++ after/src/project_local/__main__.py
+@@ -8,7 +8,8 @@
+ from .app import App, Blocked
+ from .client import SubstituteClient
+ from .app import WORK
+-from .ollama import OllamaClient, TransportError, preflight
++from .ollama import OllamaClient, TransportError, preflight, QWEN25_RELEASE_ID, release_selection
++from .lifecycle import Qwen25Context, check_context, check_review
+ from pathlib import Path
+ 
+ 
+@@ -18,6 +19,7 @@
+     mode = parser.add_mutually_exclusive_group()
+     mode.add_argument("--substitute", action="store_true", help="use deterministic fixture, never a model")
+     mode.add_argument("--live", action="store_true", help="explicit owner-released single live attempt")
++    mode.add_argument("--release", choices=(QWEN25_RELEASE_ID,), help="fixed offline real-result lifecycle; never generation")
+     parser.add_argument("--live-state", type=Path, help="separate live-* state directory under increment-1")
+     commands = parser.add_subparsers(dest="command", required=True)
+     request = commands.add_parser("request")
+@@ -37,12 +39,19 @@
+         # Fail denied profiles before even opening metadata.
+         if args.actor != "alice":
+             raise Blocked("Denied: missing or unauthorized fictional profile.")
+-        if args.command == "preflight":
++        context_row = None
++        if args.release:
++            if args.live_state is not None or args.command not in ("review", "approve", "repeat", "status"):
++                raise Blocked("Offline release allows only review, explicit approve, repeat or status; no path override.")
++            work = release_selection(args.release)[2]
++            app = App(work=work, client=Qwen25Context(), existing=True, readonly=args.command != "approve")
++            context_row = check_context(app, args.actor, args.id)
++        elif args.command == "preflight":
+             print(json.dumps(preflight(), indent=2))
+             return 0
+-        if args.live_state is not None and not args.live:
++        elif args.live_state is not None and not args.live:
+             raise Blocked("Live state requires explicit --live selection.")
+-        if args.live:
++        elif args.live:
+             if args.command != "request":
+                 raise Blocked("This live release enables only one request; review real output before any later action.")
+             if args.live_state is None or not args.live_state.resolve().is_relative_to(WORK.resolve()) or not args.live_state.name.startswith("live-"):
+@@ -53,6 +62,10 @@
+             app = App(work=args.live_state, client=OllamaClient(observations))
+         else:
+             app = App(client=SubstituteClient() if args.substitute else None)
++        if not args.release and args.command in ("review", "approve", "repeat", "status", "revoke"):
++            row = app.row(args.actor, args.id)
++            if json.loads(row["binding"]).get("client", "").startswith("live-ollama-"):
++                raise Blocked("Real results require their explicit offline release context.")
+         if args.command == "request":
+             result = app.request(args.actor, args.kind)
+         elif args.command == "approve":
+@@ -60,9 +73,11 @@
+                                  args.artifact_sha256, args.expires, args.confirm)
+         else:
+             result = getattr(app, args.command)(args.actor, args.id)
++            if args.release and args.command == "review":
++                check_review(app, context_row, result)
+         print(json.dumps(result, indent=2))
+         return 0
+-    except (Blocked, TransportError, OSError, ValueError, sqlite3.Error) as error:
++    except (Blocked, TransportError, OSError, ValueError, KeyError, TypeError, sqlite3.Error) as error:
+         # Do not emit exception details that might contain protected text/paths.
+         print(json.dumps({"status": "blocked", "reason": str(error) if isinstance(error, Blocked)
+                           else type(error).__name__ + ": inspect local state; no retry"}))
+--- /dev/null
++++ after/src/project_local/lifecycle.py
+@@ -0,0 +1,50 @@
++"""Fixed metadata-only Qwen2.5 context. No dispatch/claim/transport methods."""
++
++import json
++
++from .app import Blocked, SOURCE_SHA256, expiry
++from . import ollama
++
++
++class Qwen25Context:
++    name = "live-ollama-loopback-v1"
++
++    def request_model(self):
++        return ollama.release_model(ollama.QWEN25_RELEASE_ID)[0]
++
++    def request_options(self):
++        return ollama.release_options(ollama.QWEN25_RELEASE_ID)
++
++    def provenance(self):
++        return ollama.release_provenance(ollama.QWEN25_RELEASE_ID)
++
++
++def check_context(app, actor, request_id):
++    app.permission(actor)
++    target = app.row(actor, request_id)
++    rows = app.db.execute("SELECT actor,status,binding FROM requests").fetchall()
++    expected = app.binding(actor, b"")  # Identity calculation, no protected read.
++    expected["source_sha256"] = SOURCE_SHA256
++    for row in rows:
++        if row["status"] == "in_flight":
++            raise Blocked("In-flight state conflict; no startup recovery performed.")
++        if row["actor"] != actor or json.loads(row["binding"]) != expected:
++            raise Blocked("Stored release/model/provenance context mismatch.")
++    if target["status"] == "approved":
++        approval = json.loads(target["approval"]) if target["approval"] else None
++        if (not approval or any(approval.get(k) != v for k, v in expected.items()) or
++                approval.get("approver") != actor or expiry(approval["expires"]) <= app.clock()):
++            raise Blocked("Approval expired or its context is invalid.")
++    elif target["status"] == "draft" and target["approval"] is not None:
++        raise Blocked("Conflicting draft/approval state.")
++    return target
++
++
++def check_review(app, row, review):
++    if review["source_sha256"] != SOURCE_SHA256:
++        raise Blocked("Source changed; review context invalidated.")
++    if row["status"] == "approved":
++        approval = json.loads(row["approval"]) if row["approval"] else None
++        if (not approval or expiry(approval["expires"]) <= app.clock() or
++                approval.get("artifact_sha256") != review["artifact_sha256"]):
++            raise Blocked("Approval expired or artifact changed; review blocked.")
+--- /dev/null
++++ after/tests/project_local/test_cli_lifecycle.py
+@@ -0,0 +1,163 @@
++"""CLI lifecycle on synthetic SQLite only, with hard model/network traps."""
++
++import contextlib
++import hashlib
++import io
++import json
++import tempfile
++import unittest
++import uuid
++from datetime import datetime, timedelta, timezone
++from unittest.mock import patch
++from pathlib import Path
++
++from src.project_local import ollama
++from src.project_local.app import App, SOURCE, WORK, digest
++from src.project_local.lifecycle import Qwen25Context
++from src.project_local.__main__ import main
++
++
++class LifecycleTests(unittest.TestCase):
++    def setUp(self):
++        WORK.mkdir(parents=True, exist_ok=True)
++        self.temp = tempfile.TemporaryDirectory(prefix="cli-lifecycle-", dir=WORK)
++        self.work = Path(self.temp.name) / "live-qwen25-2026-10-29-01"
++        self.stack = contextlib.ExitStack()
++        self.stack.enter_context(patch.object(ollama, "QWEN25_STATE", self.work))
++        self.active = self.stack.enter_context(patch.object(ollama, "OllamaClient", side_effect=AssertionError("ACTIVE_CLIENT_FORBIDDEN")))
++        self.network = self.stack.enter_context(patch.object(ollama, "exchange", side_effect=AssertionError("NETWORK_FORBIDDEN")))
++        self.socket = self.stack.enter_context(patch("socket.create_connection", side_effect=AssertionError("SOCKET_FORBIDDEN")))
++        self.preflight = self.stack.enter_context(patch("src.project_local.__main__.preflight", side_effect=AssertionError("PREFLIGHT_FORBIDDEN")))
++        self.rid = str(uuid.uuid4())
++        self.artifact = b"# SYNTHETIC CLI TEST DRAFT\nNo real output approval.\n"
++        with contextlib.closing(App(work=self.work, client=Qwen25Context())) as app:
++            self.binding = app.binding("alice", SOURCE.read_bytes())
++            app.db.execute("INSERT INTO requests(id,actor,status,binding,dispatches,responses) VALUES(?,?,?,?,1,1)",
++                           (self.rid, "alice", "draft", json.dumps(self.binding)))
++            app.db.commit()
++        (self.work / (self.rid + ".v1.md")).write_bytes(self.artifact)
++
++    def tearDown(self):
++        self.active.assert_not_called()
++        self.network.assert_not_called()
++        self.socket.assert_not_called()
++        self.preflight.assert_not_called()
++        self.stack.close()
++        self.temp.cleanup()
++
++    def run_cli(self, command, *extra, actor="alice"):
++        with contextlib.redirect_stdout(io.StringIO()) as output:
++            code = main(["--actor", actor, "--release", ollama.QWEN25_RELEASE_ID, command, self.rid, *extra])
++        return code, json.loads(output.getvalue())
++
++    def approval_args(self):
++        return ["--source-sha256", digest(SOURCE.read_bytes()), "--artifact-sha256", digest(self.artifact),
++                "--expires", (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat(),
++                "--confirm", "I reviewed and approve these exact bytes"]
++
++    def test_cli_review_explicit_synthetic_approval_close_reopen_repeat(self):
++        code, review = self.run_cli("review")
++        self.assertEqual(code, 0)
++        self.assertEqual(review["draft"].encode(), self.artifact)
++        self.assertEqual(review["status"], "draft")
++        self.assertEqual(self.run_cli("repeat")[0], 2)
++        code, approval = self.run_cli("approve", *self.approval_args())
++        self.assertEqual((code, approval["status"]), (0, "approved"))
++        before = (self.work / "state.sqlite3").read_bytes()
++        code, result = self.run_cli("repeat")
++        self.assertEqual((code, result["status"]), (0, "reused"))
++        self.assertEqual(result["artifact"].encode(), self.artifact)
++        self.assertEqual(self.run_cli("status")[1]["dispatches"], 1)
++        self.assertEqual(self.run_cli("status")[1]["responses"], 1)
++        self.assertEqual(self.run_cli("review")[1]["status"], "approved")
++        self.assertEqual((self.work / "state.sqlite3").read_bytes(), before)
++
++    def test_denied_before_app_or_protected_reads(self):
++        with patch("src.project_local.__main__.App") as constructor:
++            for command in ("review", "repeat", "status"):
++                self.assertEqual(self.run_cli(command, actor="bob")[0], 2)
++            self.assertEqual(self.run_cli("approve", *self.approval_args(), actor="bob")[0], 2)
++            constructor.assert_not_called()
++
++    def test_confirmation_hash_and_expiry_negatives_do_not_change_draft(self):
++        original = (self.work / "state.sqlite3").read_bytes()
++        valid = self.approval_args()
++        for index, value in ((1, "wrong-source"), (3, "wrong-artifact"),
++                             (5, "2020-01-01T00:00:00Z"), (5, "bad"), (7, "yes")):
++            args = valid.copy()
++            args[index] = value
++            self.assertEqual(self.run_cli("approve", *args)[0], 2)
++        self.assertEqual((self.work / "state.sqlite3").read_bytes(), original)
++
++    def test_binding_mismatch_blocks_before_content_reads(self):
++        for key, value in (("model", "qwen3:4b"), ("client", "substitute-local-model"),
++                           ("source_sha256", "changed"), ("settings", {}), ("transport", {})):
++            wrong = dict(self.binding, **{key: value})
++            with contextlib.closing(App(work=self.work, existing=True)) as app:
++                app.db.execute("UPDATE requests SET binding=? WHERE id=?", (json.dumps(wrong), self.rid))
++                app.db.commit()
++            with patch.object(App, "read", side_effect=AssertionError("PROTECTED_READ_FORBIDDEN")):
++                self.assertEqual(self.run_cli("review")[0], 2)
++
++    def test_mixed_or_inflight_state_stops_without_startup_mutation(self):
++        with contextlib.closing(App(work=self.work, existing=True)) as app:
++            app.db.execute("UPDATE requests SET status='in_flight' WHERE id=?", (self.rid,))
++            app.db.commit()
++        original = (self.work / "state.sqlite3").read_bytes()
++        self.assertEqual(self.run_cli("review")[0], 2)
++        self.assertEqual(self.run_cli("approve", *self.approval_args())[0], 2)
++        self.assertEqual((self.work / "state.sqlite3").read_bytes(), original)
++
++    def test_readonly_database_rejects_mutation_and_descriptor_has_no_dispatch(self):
++        context = Qwen25Context()
++        self.assertFalse(hasattr(context, "summarize"))
++        self.assertFalse(hasattr(context, "claim_attempt"))
++        with contextlib.closing(App(work=self.work, client=context, existing=True, readonly=True)) as app:
++            with self.assertRaises(__import__("sqlite3").OperationalError):
++                app.db.execute("UPDATE requests SET status='revoked'")
++
++    def test_fixed_context_rejects_generation_preflight_revoke_paths_and_unknown(self):
++        for command in ("request", "preflight"):
++            with contextlib.redirect_stdout(io.StringIO()):
++                self.assertEqual(main(["--actor", "alice", "--release", ollama.QWEN25_RELEASE_ID, command]), 2)
++        self.assertEqual(self.run_cli("revoke")[0], 2)
++        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
++            with self.assertRaises(SystemExit):
++                main(["--actor", "alice", "--release", "arbitrary-release", "review", self.rid])
++            with self.assertRaises(SystemExit):
++                main(["--actor", "alice", "--release", ollama.QWEN25_RELEASE_ID, "--substitute", "review", self.rid])
++        with contextlib.redirect_stdout(io.StringIO()):
++            self.assertEqual(main(["--actor", "alice", "--release", ollama.QWEN25_RELEASE_ID,
++                                   "--live-state", str(self.work), "review", self.rid]), 2)
++
++    def test_missing_state_does_not_create_database(self):
++        absent = Path(self.temp.name) / "absent"
++        with patch.object(ollama, "QWEN25_STATE", absent):
++            self.assertEqual(self.run_cli("review")[0], 2)
++        self.assertFalse(absent.exists())
++
++    def test_expiry_tampering_and_wrong_approval_context_block(self):
++        self.assertEqual(self.run_cli("approve", *self.approval_args())[0], 0)
++        with contextlib.closing(App(work=self.work, existing=True)) as app:
++            saved = json.loads(app.db.execute("SELECT approval FROM requests").fetchone()[0])
++        for changed in (dict(saved, expires="2020-01-01T00:00:00Z"), dict(saved, model="wrong")):
++            with contextlib.closing(App(work=self.work, existing=True)) as app:
++                app.db.execute("UPDATE requests SET approval=?", (json.dumps(changed),))
++                app.db.commit()
++            with patch.object(App, "read", side_effect=AssertionError("PROTECTED_READ_FORBIDDEN")):
++                self.assertEqual(self.run_cli("review")[0], 2)
++                self.assertEqual(self.run_cli("repeat")[0], 2)
++        with contextlib.closing(App(work=self.work, existing=True)) as app:
++            app.db.execute("UPDATE requests SET approval=?", (json.dumps(saved),))
++            app.db.commit()
++        (self.work / (self.rid + ".v1.md")).write_bytes(b"changed fixture")
++        self.assertEqual(self.run_cli("review")[0], 2)
++        self.assertEqual(self.run_cli("repeat")[0], 2)
++
++    def test_default_wrong_context_cannot_review_real_binding(self):
++        # Redirect only the test's App factory, never an exposed CLI path override.
++        factory = lambda **kwargs: App(work=self.work, **kwargs)
++        with patch("src.project_local.__main__.App", side_effect=factory):
++            with patch.object(App, "read", side_effect=AssertionError("PROTECTED_READ_FORBIDDEN")):
++                with contextlib.redirect_stdout(io.StringIO()):
++                    self.assertEqual(main(["--actor", "alice", "review", self.rid]), 2)

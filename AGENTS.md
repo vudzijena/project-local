@@ -12,12 +12,16 @@ and the relevant requirements, decisions and evidence before assigned work.
 - Separate system responsibilities, candidate experiments and work-management
   tracks. A/B/C are alternatives, never implementation layers.
 - A, B and C are CLOSED at their approved experimental boundaries. Do not reopen/resume/activate
-  them without explicit human authorization. Final architecture is unselected;
-  final implementation has not started.
+  them without explicit human authorization. A provisional Python/SQLite starting design is approved;
+  final architecture is not qualified. Implementation has started; Increment 1
+  is ACCEPTED within its approved scope on 29 October 2026. This does not accept
+  the complete system or qualify the final architecture. Further work/live calls need approval.
 - The approved foundation is documentation only. Design and Research, Verification
   and Evidence, and Repository and Delivery are established inside Project-Local
-  under the approved governance. Implementation and Integration remains conditional
-  and must not be created without an approved build task. Human specialist ownership
+  under the approved governance. Implementation and Integration is established;
+  its authorized implementation/live-attempt/offline-repair work has stopped. Read
+  progress/README.md and docs/architecture/build-increment-1.md; no further work
+  is released by this status reconciliation. Human specialist ownership
   remains unassigned.
   Do not infer authority to create/message chats, implement, install,
   alter runtime systems, stage, commit, push, publish or make paid calls.

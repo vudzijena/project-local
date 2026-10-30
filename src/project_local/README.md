@@ -1,0 +1,158 @@
+# Increment 1: accepted bounded implementation — sharing annotation, 29 October 2026
+
+Increment 1 is human-ACCEPTED within its approved scope; the whole system and
+final architecture are not qualified. A/B/C remain CLOSED. The preparation/no-live
+text, original local working-directory examples and later release sections below
+retain their historical context; they are superseded for current status by this
+annotation and [acceptance report](../../evidence/build/increment-1/acceptance-2026-10-29.md).
+The unchanged __init__.py no-live-transport docstring is also historical and does
+not describe the later transport implementation. Python/test bytes are unchanged.
+
+For portable reading, interpret original local cwd examples as the root of YOUR
+checkout. All source paths are derived from __file__ or that repository root,
+with working state under ignored .local/. The six named sharing evidence files
+are inspection artifacts, not a copied state store, execution grant or turnkey
+replay. The approved source fixture and copied output retain exact recorded bytes;
+see [sharing manifest](../../evidence/build/increment-1/sharing-manifest.json).
+Existing intent fences and historical approval are not recreated by a clone.
+Original approval expiry remains 2026-10-30T14:00:03.220317Z, even after expiry.
+Any reproduction needs future authority, fresh isolated state and human approval;
+do not bypass expired/missing bindings or rerun historical live-release commands.
+No tests, live calls, model download or service change is authorized by this README.
+
+---
+
+# Increment 1 walkthrough preparation
+
+This is provisional implementation for the 25 October 2026 increment contract.
+Python standard library only. The CLI has **no live model transport**. Its optional
+substitute emits fixed fictional text and cannot establish model quality, effective
+model settings, token usage, cost or live timeout behavior.
+
+Run commands from `C:/Users/User/Project-Local` using the existing Python:
+
+```powershell
+python -B -m unittest discover -s tests/project_local -v
+python -B -m src.project_local --help
+python -B -m src.project_local --actor bob --substitute request
+python -B -m src.project_local --actor alice --substitute request
+```
+
+The denied command exits 2 before opening state. The allowed substitute command
+returns a draft ID without approval. These walkthrough commands are instructions;
+the implementation task ran the test suite and help, not an owner approval flow
+against the default working store. Test approvals are simulated in disposable
+test stores and removed by test cleanup.
+
+Use the returned ID in the following commands:
+
+```powershell
+python -B -m src.project_local --actor alice --substitute review <ID>
+python -B -m src.project_local --actor alice --substitute status <ID>
+```
+
+Review prints the fictional source, editable draft and SHA-256 hashes. The file is
+`.local/project-local/increment-1/<ID>.v1.md` relative to the repository root.
+Editing a draft is allowed; run review again after edits. The source remains the
+read-only meeting fixture. State is in the same ignored directory as
+`state.sqlite3`. Repeating an unapproved request blocks rather than regenerating.
+
+Only after personally reviewing the exact source and artifact, the trusted human
+operator can choose to run:
+
+```powershell
+python -B -m src.project_local --actor alice --substitute approve <ID> --source-sha256 <REVIEWED_SOURCE_HASH> --artifact-sha256 <REVIEWED_ARTIFACT_HASH> --expires <FUTURE_ISO_TIMESTAMP_WITH_TIMEZONE> --confirm "I reviewed and approve these exact bytes"
+python -B -m src.project_local --actor alice --substitute request
+python -B -m src.project_local --actor alice --substitute status <ID>
+python -B -m src.project_local --actor alice --substitute revoke <ID>
+python -B -m src.project_local --actor alice --substitute repeat <ID>
+```
+
+Do not copy placeholders literally. The explicit confirmation is an operator
+attestation, not proof that a person read the artifact. Synthetic alice/bob profile
+selection is not strong authentication. The model never supplies authority.
+Use `--substitute` consistently: it is part of processing provenance; a changed
+client context blocks reuse. No new generation occurs on an ineligible repeat.
+
+`app.py` checks permission, manages one SQLite store, binds approval context and
+validates reusable bytes. `client.py` is the fixed substitute behind the small
+`summarize(source)` interface. `__main__.py` supplies one CLI without caller-provided
+source/output paths or request payload authority fields. No model output is run
+as a command. Denied CLI requests do not open the metadata store.
+
+The checks cover exact bytes, approval hashes/expiry, source and processing-version
+changes, revoked approvals, denial before reads/dispatch, error counts and ordinary
+restart. Restart changes in-flight status to unresolved; it does not restart work.
+There is no recovery/worker-cessation guarantee or concurrent-worker support.
+
+SQLite uses a ten-second busy timeout and a cooperative query deadline. File reads
+are bounded to 64 KiB; the substitute duration is checked against 60 seconds after
+return. These are not OS-level interruption guarantees for blocked disk operations
+or a substitute that never returns. The executed suite completed below 60 seconds.
+Live transport, its separate 20-minute bound, effective settings and actual worker
+cessation remain outside this prepared substitute step. No live route can be
+enabled with a CLI flag. Any future live implementation/release must retain the
+contract's one-attempt/no-retry/manual-review boundaries.
+
+SQLite and the filesystem are trusted local operator state, not tamper-proof
+storage. Hash checks do not defend against an operator rewriting both metadata
+and artifacts. No broad authentication, host-wide containment, automatic recovery,
+isolated restore, second-person reproduction or savings claim follows.
+
+The owner should walk through intake, denial, state and substitute tests before
+deciding any next release. Live generation remains explicitly prohibited.
+
+## Bounded live release — 26/27 October 2026
+
+The owner's later explicit release supersedes the historical no-transport text
+above for one attempt. `ollama.py` implements fixed loopback transport;
+`run_live_release.py` is the one-attempt runner. Neither is selected by default.
+The substitute walkthrough and its approval remain simulated evidence.
+
+The runner checks the release-wide fence, snapshots the approved baseline
+read-only, checks metadata, then uses fresh live-* state. Exclusive intent and
+committed dispatch accounting precede one POST. It never retries, repairs or
+approves output. Do not rerun it or remove the intent after success or ambiguity.
+
+Live timeout is 20 minutes total with a 128 KiB response-body bound. The substitute
+retains its 60-second check. Closing the client socket does not demonstrate that
+the shared worker stopped. Requested settings and effective observations remain
+distinct. See the dated readiness record for actual execution and limitations.
+
+## Fixed offline real-result lifecycle — 29 October 2026
+
+From `C:/Users/User/Project-Local`, the same CLI now reopens only the approved
+known Qwen2.5 release context, without a generation client, metadata preflight or
+new attempt claim. This flag accepts no model/state/intent override:
+
+```powershell
+python -B -m src.project_local --actor alice --release increment-1-qwen25-2026-10-29-01 review c997126d-c637-4049-94d5-a9020c9753e0
+python -B -m src.project_local --actor alice --release increment-1-qwen25-2026-10-29-01 repeat c997126d-c637-4049-94d5-a9020c9753e0
+python -B -m src.project_local --actor alice --release increment-1-qwen25-2026-10-29-01 status c997126d-c637-4049-94d5-a9020c9753e0
+```
+
+`review` returns source/draft/provenance and hashes. `repeat` requires valid exact
+approval and returns the approved bytes; it cannot fall through to generation.
+These read commands open existing SQLite in read-only mode with no schema setup
+or in-flight restart update. Missing state, in-flight conflict, wrong/mixed model,
+release, policy/version/settings or invalid approval context fails closed.
+Unknown release, mode combinations and path overrides are rejected. The descriptor
+has no summarize/claim methods. Synthetic profile selection is still trusted local
+operator input, not strong authentication.
+
+The REAL approval already exists and expires 30 October 2026 at
+14:00:03.220317 UTC (10:00:03.220317 EDT Toronto). Do not reapprove, extend or revoke
+it without a separate instruction. Approval/reuse commands do not imply final
+Increment 1 acceptance. The example below describes the explicit approval syntax;
+it was exercised only against disposable SYNTHETIC test state in this assignment:
+
+```powershell
+python -B -m src.project_local --actor alice --release increment-1-qwen25-2026-10-29-01 approve <SYNTHETIC_DRAFT_ID> --source-sha256 <EXACT_REVIEWED_SOURCE_HASH> --artifact-sha256 <EXACT_REVIEWED_ARTIFACT_HASH> --expires <FUTURE_ISO_TIMESTAMP_WITH_TIMEZONE> --confirm "I reviewed and approve these exact bytes"
+```
+
+Placeholders are not runnable values. Explicit approve opens only the existing
+fixed state in read/write mode, performs the original checks and commits approval;
+it does not create a database or alter in-flight rows. No automatic approval occurs.
+The fixed offline context does not permit request, preflight or revoke commands.
+Existing separately gated generation routes/defaults are unchanged; this lifecycle
+flag grants no new generation authority. See readiness for actual checked results.

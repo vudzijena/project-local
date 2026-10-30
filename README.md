@@ -2,15 +2,15 @@
 
 Project Local is a master's capstone investigating how an organization can complete tasks without unnecessary repeated work, AI calls or exposure of confidential information. The intended system would check identity, policy, existing approved work and reusable workflows before choosing ordinary software, search, local AI or an explicitly permitted external service.
 
-**Current status — 23 October 2026:** A, B and C are CLOSED at their approved
+**Current status — 29 October 2026:** A, B and C are CLOSED at their approved
 experimental boundaries. B T1/T2/T6 are NOT DEMONSTRATED (documentation/source-only;
 runtime UNKNOWN); T3–T5 are untested/UNKNOWN. C T1–T4 are PASS / DEMONSTRATED on
 bounded recorded routes; T5 admission is NOT DEMONSTRATED, runtime subcontrols
 UNKNOWN; T6 is untested/UNKNOWN. Verification reviewed C evidence without rerunning
-or establishing second-person reproduction. Final architecture remains unselected.
+or establishing second-person reproduction. A provisional local Python/SQLite starting architecture and first increment were approved on 25 October; final architecture remains unqualified. Implementation has started; Increment 1 is ACCEPTED within its approved scope on 29 October, based on Verification's recommendation. The complete system and final architecture are not accepted; further implementation/live calls require approval. See the [increment contract](docs/architecture/build-increment-1.md).
 See [closeout progress](progress/2026-10-23.md).
 
-**A/B/C are alternative approaches under evaluation, not Project Local Layer 1, Layer 2 and Layer 3. The final Project Local system implementation has not started.** Completed work consists of discovery, design, candidate configuration, architecture/technology evaluation and experimental evidence. Candidate A is not a completed system layer. The intended responsibilities are described separately in the [project overview](docs/project-overview.md).
+**A/B/C are closed alternative evaluations, not Project Local Layer 1, Layer 2 and Layer 3. Project Local implementation has started; Increment 1 is accepted within its bounded scope.** Work includes discovery, design, candidate evaluation and the initial Python/SQLite implementation. Candidate A is not a completed system layer. The intended responsibilities are described separately in the [project overview](docs/project-overview.md).
 
 ## Start here
 
@@ -45,3 +45,14 @@ Candidate A notes describe the observed versions, settings and a limited synthet
 The **PRIVATE** GitHub repository already exists, and the initial push is recorded as successful. Remote access and visibility were not freshly reverified during this task. Do not include environment files, credentials, runtime databases, vector stores, caches, application logs, model weights, installed binaries, local application state, or real Wishplay/patient data. Existing candidate and presentation folders remain local and ignored. Only reviewed fixture and evidence copies belong in the sharing folders.
 
 No repository license is assigned in this snapshot. Third-party software/model licenses remain separate from project authorship and publication decisions.
+
+## Increment 1 sharing package — 29 October 2026
+
+The accepted bounded implementation is prepared under [src/project_local](src/project_local/README.md)
+with deterministic/fake-transport tests under tests/project_local. Reviewed
+[acceptance evidence](evidence/build/increment-1/acceptance-2026-10-29.md) and the
+[delivery proposal](evidence/build/increment-1/delivery-proposal-2026-10-29.md)
+record actual observers, failures, approval expiry, inspection/reproduction limits
+and the pending content-review stop. No Git delivery is claimed by this preparation.
+Earlier C-only source descriptions remain candidate-history context. No full-system
+acceptance, final-architecture qualification or new execution authority follows.

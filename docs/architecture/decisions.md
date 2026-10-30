@@ -91,3 +91,102 @@ reproduction. See the [closeout handoff](../../progress/2026-10-23.md) for prove
 No further candidate work, final architecture selection, implementation, staging,
 commit or push is authorized by this preparation task. The human retains approval;
 unresolved finalist gates are not waived. Architecture/build decision remains open.
+
+
+## Provisional build decision — 25 October 2026
+
+Authority/source: direct project-owner approval in Project Local-Master of the
+preceding provisional architecture and first increment. MASTER is assigned to
+record this decision and prepare the handoff; specialist human ownership remains
+unassigned. This supersedes architecture-unselected wording only for the approved
+starting design, not as qualification of a final architecture.
+
+Local Python standard library, a single CLI and SQLite metadata/state authority
+are approved as the provisional starting design. Increment 1 is summarize -> human
+review/approve -> repeat through safe reuse. Candidate observations inform this
+choice; unmatched performance and incomplete controls prevent a superiority claim.
+All A/B/C code/evidence stays CLOSED and unchanged. The prototype is not promoted
+into a completed application. See [contract](build-increment-1.md) for exact scope,
+paths, checks, owner roles, four-hour checkpoint, timeouts and exclusions.
+
+The owner authorizes creation of Project Local — Implementation and Integration
+for read-only orientation only at this step. Implementation, tests, live generation,
+installation, runtime changes and Git delivery are not released. Human review of
+this handoff precedes execution. Interim implement -> test -> fix -> retest is
+approved within the future increment if David's material is unavailable. No such
+material was found in inspected tracked records/available skill catalog. Review
+later supplied material before applying changes. The reported supervisor direction
+to build iteratively informs sequencing, not blanket authority. Anti-drift inside
+the product remains an unapproved idea. Finalist gaps remain; final implementation
+has not started. Short explanations and manual demonstration stops are required.
+
+## Increment 1 reviewed status — 27 October 2026
+
+Source/authority: the project owner's Verification handoff to MASTER and bounded
+status-reconciliation instruction. 54 author-run deterministic tests passed;
+Verification reviewed them but did not rerun them. Verification independently
+checked 26 preservation hashes. The owner completed the substitute approval,
+reuse and revocation walkthrough; these are not real-draft approvals.
+
+One real Ollama attempt returned one response, but validation produced no
+reviewable draft. It remains unresolved and unapproved. Raw response text and
+the precise original validation reason were not retained; the observed length
+stop at 768 tokens is not a proven root cause. The capture repair passed offline
+checks; live effectiveness remains unverified. Increment 1 is INCOMPLETE.
+
+Work is PAUSED for David's meeting. Another live attempt needs explicit approval;
+no automatic retry, real-output approval or final increment acceptance follows.
+A/B/C remain CLOSED; provisional architecture is not final qualification.
+
+This dated coordination entry supersedes setup-only/not-started wording above for
+current state, preserving those entries as historical authority. It records no
+new architecture, test or execution decision. MASTER is the assigned status writer.
+
+
+## Increment 1 accepted within scope — 29 October 2026
+
+Authority/source: direct human owner acceptance in Project Local-Master, based on
+Verification and Evidence's recommendation. MASTER is assigned this status/decision
+reconciliation only. Outcome: Increment 1 ACCEPTED within the approved summarize ->
+human review/approve -> exact-result reuse scope, including the completed single-CLI
+lifecycle. This accepts neither the complete Project Local system nor a qualified
+final architecture. A/B/C remain CLOSED. Earlier incomplete/paused/setup entries
+remain historical and are superseded for current state, not erased.
+
+Evidence references: [original contract](build-increment-1.md)
+and [reviewed acceptance, CLI patch and results](../../evidence/build/increment-1/acceptance-2026-10-29.md).
+Verification's acceptance review is in chat `01a166a1-c341-7503-8891-4c564a96a9f4`,
+turn `01a189d5-0eb3-75c0-859b-9c53dd9c7055`; MASTER received its read-only handoff.
+The previous criterion-1 CLI blocker is resolved. 87 author-run deterministic tests
+passed; Verification inspected execution output but did not rerun tests or replay
+reuse. It independently checked patch identity, exact approved source/artifact
+hashes and 55/55 current protected-file hashes/preservation maps. Real CLI review
+and identical-byte reuse were author-run observations through the actual module
+entry point: dispatches/responses stayed 1/1; five process-scoped traps reported
+zero additional calls. This is not host-wide monitoring or independent reproduction.
+The owner personally reviewed all five fictional facts and explicitly approved
+the real Qwen2.5 artifact before this increment acceptance.
+
+Request: `c997126d-c637-4049-94d5-a9020c9753e0`.
+Source SHA-256: `ab2f43a9f0b7aca3e63429fd8a30b5f153c9c8dab9bad22e0ebbda4ad39bb708`.
+Artifact SHA-256: `fffad79adf5eae78bdc8a9f355b67c2546ed68a2b435054f714c796652c58fd1`.
+Original artifact approval expiry is UNCHANGED:
+`2026-10-30T14:00:03.220317Z` (30 October 2026, 10:00:03.220317 EDT Toronto).
+Increment acceptance does not extend that approval, bypass expiry/invalidation,
+or grant authority to generate or approve another result. Ordinary persistence
+and bounded reuse do not demonstrate interrupted recovery or worker cessation.
+
+All failed attempts remain failures and preserved. The first missing-response
+cause remains unknown; captured thinking is not a final answer. Effective runtime
+settings, comprehensive containment/authentication/invalidation, worker cessation,
+recovery/duplicate/stale-effect handling, restore, second-person reproduction,
+licensing beyond the bounded use and matched economics remain unqualified gates.
+Historical effort uncertainty and task-specific budget exceptions remain intact.
+
+No new implementation, generation, runtime changes, staging, commit or push is
+authorized by this acceptance/status update. Delivery of new source/tests/reviewed
+evidence remains pending separate authorization; raw captures/state/databases and
+models remain excluded. Next proposed action: Repository and Delivery prepares
+one bounded sharing set/inventory and necessary current-record consistency changes,
+then stops for content review before Git operations. It is not assigned by this
+record. No code, runtime state, approvals, artifact bytes or dated history changed.

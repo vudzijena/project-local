@@ -1,5 +1,16 @@
 # Requirements and source authority
 
+## Current status supersession — 29 October 2026
+
+The earlier implementation-not-started description below is historical.
+Implementation has started under an approved provisional Python/SQLite design;
+Increment 1 is human-ACCEPTED within its bounded scope. A/B/C remain CLOSED.
+No requirement, acceptance criterion, source-authority rule or unresolved finalist
+gate below is changed or waived. This does not accept the full system or qualify
+final architecture; further work/live calls need approval. See
+[current progress](../progress/README.md) and
+[increment evidence](../evidence/build/increment-1/acceptance-2026-10-29.md).
+
 This is a concise sharing summary, not a replacement for the original Design. The latest Blue Audit decisions override conflicting preserved passages. Product names and walkthroughs are not acceptance evidence.
 
 The requirements describe intended Project Local responsibilities, not implemented layers. A/B/C are architecture/technology evaluations against these requirements. The final system implementation has not started; no candidate observation establishes delivery of a Project Local layer. See the [responsibility summary](project-overview.md).

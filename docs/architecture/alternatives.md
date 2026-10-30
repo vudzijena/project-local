@@ -1,5 +1,15 @@
 # Architecture alternatives
 
+## Current status supersession — 29 October 2026
+
+Earlier not-started/unselected wording below describes the historical candidate
+comparison. A/B/C remain CLOSED; a provisional Python/SQLite starting design is
+approved. Implementation has started and Increment 1 is human-ACCEPTED within
+its approved scope. The full system and final architecture are not qualified.
+Candidate evidence, alternative meanings and comparison requirements are unchanged;
+no challenger or new work is activated. See [decision record](decisions.md) and
+[reviewed increment evidence](../../evidence/build/increment-1/acceptance-2026-10-29.md).
+
 The decision strategy is reuse and policy first. That does not select a custom controller or a particular product.
 
 A/B/C are alternative architecture/technology evaluations, not Project Local Layer 1, Layer 2 and Layer 3. The final system implementation has not started. Intended responsibilities are separate from these candidates and do not yet determine a component layout.

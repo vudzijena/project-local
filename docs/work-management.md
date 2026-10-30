@@ -21,7 +21,7 @@ leave it untouched pending a separate organization decision.
 | Design and research | Establish Design Research context (Project Local — Design and Research) | Unassigned | Established |
 | Verification and evidence | Project Local — Verification and Evidence (owner-reported role) | Unassigned | Established inside Project-Local |
 | Repository and delivery | Review repository baseline (Project Local — Repository and Delivery) | Unassigned | Established |
-| Implementation and integration | No chat yet | Unassigned | Conditional; must not be created without an approved build task |
+| Implementation and integration | Project Local — Implementation and Integration | Unassigned; project owner retains approval | Increment 1 accepted within scope 29 October; no further work/live calls released |
 | Candidate A | Existing Project Local — Candidate A comparison | Project owner retains activation authority | CLOSED |
 | Candidate B | Existing Project Local — Candidate B comparison | Project owner retains activation authority | CLOSED |
 | Candidate C | Existing Project Local — Candidate C comparison | Project owner retains activation authority | CLOSED |
@@ -194,11 +194,104 @@ For feature/model/project changes record source/version, affected decisions,
 compatibility, deciding evidence and human approval before changing established
 direction. Preserve secrets and approved data boundaries across all tools/services.
 
+## Instruction-only skill adoption — 28 October 2026
+
+Human authority: the owner approved Design and Research's instruction-only
+recommendation and assigned Repository and Delivery these two documentation edits
+through MASTER. See the [adoption checkpoint](../progress/2026-10-28.md) for
+provenance and checks. This adds working methods, not execution authority or a
+replacement workflow. A/B/C remain CLOSED; the provisional Python/SQLite design
+is unchanged; Increment 1 remains incomplete and paused for David's meeting.
+Another live attempt remains unapproved. Human approval and current assignments,
+AGENTS.md, existing contracts, assigned writers and path limits take precedence
+over package defaults. Earlier status/authority entries retain their dated context.
+
+Verified external package root (keep intact and separate from Project Local):
+`C:/Users/User/Downloads/Skills & setup/junior-handoff-2026-10-26-full`.
+The following paths resolve relative to that root; read the complete file and
+applicable references directly. Automatic skill discovery is not verified, and
+instruction adoption does not install skills globally or configure Codex.
+
+| Adopted skill / verified instruction path | Project Local use |
+|---|---|
+| project-workflow: `.agents/skills/project-workflow/SKILL.md` | Already-governed continuation: recover current human authority, canonical records and unfinished changes; continue only released work. No fresh rebuild, bootstrap or workflow migration. |
+| system-discovery: `.agents/skills/system-discovery/SKILL.md` | Focused orientation before an unfamiliar authorized change. Map only its relevant entry point, dependencies, state, side effects and risks; stop when sufficient. For Increment 1 the proposed map is request -> permission/reuse -> Ollama transport -> response capture -> validation -> draft/state; this adoption does not perform that investigation or repair. |
+| loop-method: `.agents/skills/loop-method/SKILL.md` | On an explicitly authorized bounded task, inspect, make the smallest change, check acceptance, preserve/classify failures, repair and rerun the failed check before affected regressions. Use existing acceptance criteria; deriving or changing criteria cannot override an approved contract. |
+
+### Canonical record mapping and supporting references
+
+| Skill record category | Existing Project Local home; no duplicate truth |
+|---|---|
+| Mission, owner intent, requirements and acceptance | README/project overview, `docs/requirements.md`, and the applicable increment contract |
+| Decisions, alternatives, rationale and changed authority | `docs/architecture/decisions.md`, alternatives and approved dated contract amendments |
+| Current task, progress, dependencies, blockers and next action | `progress/README.md`, dated progress checkpoints and the applicable increment contract |
+| Source/version, commands, failures, checks, preservation and limits | Existing reviewed evidence/configuration records and dated checkpoints; raw/private runtime material remains excluded |
+
+Use existing track ownership and one assigned writer per record. Capture material
+facts and provenance before dependent work/handoff; a chat link alone is not the
+record. If a skill calls for edits outside the assignment, prepare a handoff or
+bounded amendment request instead. Do not add `.specify`, `.project`, replacement
+spec/plan/task files, a second ledger, RUN guide or an imported starter assignment.
+
+Read with project-workflow: package `OPERATIONS.md`, `docs/SETUP.md` and
+`.agents/skills/project-workflow/references/native-operation.md`. Its fresh-rebuild
+reference and `assets/AGENTS.fragment.md` are route-specific/adaptation assets,
+not instructions to apply here. Keep the complete package available; copying only
+SKILL.md would lose supporting resources. system-discovery and loop-method require
+no executable helper for these instruction workflows; UI metadata is optional.
+
+Conditional branches are not automatically adopted, installed or activated:
+`ett` for requirement uncertainty; `research-system` for material evidence gaps;
+`discovery-scout`, `opportunity-scout` and `combo` for justified selection work;
+`eir` for unclear/repeated failure; `munin` for a material alternative explanation;
+`saga` for long-task drift; `thor` only for needed structural validation. Read the
+selected skill's own instructions/prerequisites and confirm scope/tool availability
+before use. `research-brief` is available in this environment but absent from this
+package; no automatic research chain follows. Spec Kit skills/tools apply only to
+a separately authorized matching workflow, not Project Local's existing records.
+Any backend mode needs its own BACKEND.md guidance and actual prerequisites;
+sample evidence/structural checks do not establish truth or product acceptance.
+No backend, supervisor, service, package script, account or model starts by adoption.
+
+### Budgets, Windows limits and live-call boundary
+
+Existing assignment and increment limits govern the loop, not vice versa. The
+Increment 1 contract retains its four-hour cumulative active-work checkpoint,
+separate waiting accounting, 60-second deterministic-operation bound, 10-second
+metadata bound and 20-minute single-live-attempt maximum. These are ceilings,
+not renewed allowances. Stop on exhausted bounds, missing authority, new
+dependency/provider/subsystem, sensitive data, conflicting scope, changed criteria,
+unassigned paths or ambiguous processing. The skill's three-repair stop rule grants
+neither three live calls nor extra time. Preserve failures; never silently weaken
+tests, repeat unchanged failures or automatically retry external effects.
+
+Current work remains stopped. Even offline checks/repairs require a released task;
+metadata and generation are live runtime calls requiring explicit applicable human
+authority. No live AI/runtime call, provider/model/settings switch, service restart,
+paid/external dispatch, installation, staging, commit, push or publication is
+authorized by this adoption. One real Ollama response yielded no reviewable draft;
+the missing original response/rejection detail remains an evidence limit. The
+768-token length stop is not a proven cause; offline capture checks do not prove
+live repair success or final acceptance.
+
+The package's executable validation targets macOS/Linux; Research and the optional
+supervisor use POSIX locking. Native Windows support for those routes is not
+established; WSL is untested. Bash, `env -u` and `.venv/bin` examples are not direct
+PowerShell commands. Instruction-only reading needs none of those executable routes.
+Do not run package validation/bootstrap scripts or treat package/archive tasks as
+Project Local assignments. Missing prerequisites trigger a bounded report, not an
+automatic install, fallback runtime or migration.
+
 ## Outstanding setup and evidence limits
 
 All three specialist tracks are established; human specialist ownership remains
-unassigned. Implementation and Integration remains conditional and must not be
-created without an approved build task.
+unassigned. Implementation and Integration is established and implementation has
+started. Increment 1 is accepted within its approved scope on 29 October.
+The dated 28 October adoption/meeting status above remains historical and is
+superseded only for current acceptance state by this update. No complete-system
+acceptance, final-architecture qualification or further execution authority follows;
+new implementation/live calls require explicit human approval.
+See [increment contract](architecture/build-increment-1.md).
 MASTER accepted the owner-approved B T1 source-check reconciliation; the earlier
 chat/repository discrepancy is reconciled. B T6 and C closeout are recorded in the
 23 October delivery package; all candidates are CLOSED. Runtime/finalist gaps remain.
@@ -206,3 +299,18 @@ Older pending-delivery language remains dated history. Upstream Design sources,
 full historical chat/attachment coverage, visual Word revisions, academic rubric,
 account-specific privacy controls and independent reproduction remain limited as
 described in the preserved audit. Do not fill these gaps with assumptions.
+
+## Sharing portability and current boundary — 29 October 2026
+
+The dated 28 October adoption text, original machine-specific package locator and
+then-paused status are historical. On another machine use an operator-selected
+<DAVID_PACKAGE_ROOT> for that separately obtained intact package and read the
+listed relative skill paths directly. The local locator is provenance, not a
+portable installed dependency or a command to copy/install David's package.
+No bootstrap, migration or automatic conditional dependency is activated.
+
+Increment 1 is now human-ACCEPTED within scope; no wider architecture/system
+qualification or new live call follows. Direct human authorization assigns
+Repository and Delivery only the [36-path package preparation](../evidence/build/increment-1/delivery-proposal-2026-10-29.md),
+including three status-only navigation supersessions. Earlier not-assigned delivery
+wording is historical; stop for human CONTENT REVIEW before any Git mutation.

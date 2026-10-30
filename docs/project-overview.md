@@ -1,5 +1,16 @@
 # Project overview
 
+## Current status supersession — 29 October 2026
+
+The earlier not-started wording in this document is historical. A/B/C remain
+CLOSED. A provisional local Python/SQLite starting design is approved and
+implementation has started. The human owner ACCEPTED Increment 1 within its
+summarize -> human review/approve -> exact-result reuse scope on 29 October.
+This does not accept the complete system or qualify the final architecture.
+Intended responsibilities and semester requirements below are unchanged; further
+work/live calls need approval. See [current progress](../progress/README.md) and
+[reviewed acceptance evidence](../evidence/build/increment-1/acceptance-2026-10-29.md).
+
 Project Local investigates a task-processing system for Wishplay first, with wider organizational use as a future direction. Users should request useful work without selecting models or infrastructure. The system should avoid repeating current approved research, reuse validated workflows, and use ordinary tools when AI is unnecessary.
 
 The final Project Local system implementation has not started. Discovery, design, configuration, architecture/technology evaluations and experimental evidence are the work completed so far. A/B/C name alternative implementation approaches being evaluated; they are not sequential system layers.

@@ -1,0 +1,951 @@
+{
+  "schema_version": 1,
+  "dated_package_identity": "Increment 1 sharing package — 29 October 2026",
+  "resumption_date": "2026-10-30",
+  "state": "prepared for human CONTENT REVIEW; not staged, committed or pushed",
+  "owner": "Repository and Delivery; human owner retains final approval",
+  "authority": "Direct human conflict resolution relayed by MASTER 30 October; prior 36-path scope unchanged; Candidate C walkthrough deferred",
+  "baseline_head": "13677f53a90dd1845f04516883f4ad9310709fda",
+  "branch": "main",
+  "counts": {
+    "proposed_content_paths": 36,
+    "currently_modified_tracked": 10,
+    "untracked_additions": 25,
+    "existing_tracked_fixture_omitted_by_status": 1,
+    "all_paths_exist": true
+  },
+  "self_hash_policy": "This manifest lists itself but omits its own size/hash to avoid recursion. Hashes cover actual working bytes of the other 35 content paths. Future Git delivery identifies this file; no staged-tree identity is claimed.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "exists": true,
+      "git_status": "M",
+      "purpose": "byte preservation",
+      "treatment": "two exact -text exceptions; earlier rules retained",
+      "bytes": 639,
+      "working_sha256": "e628850b27cf7cd36b11987e33e5b97f32138b0f5d5edf258e60bd5ae3b77a6c"
+    },
+    {
+      "path": ".gitignore",
+      "exists": true,
+      "git_status": "M",
+      "purpose": "sharing boundary",
+      "treatment": "existing tests allowlist and six exact evidence destinations; global exclusions retained",
+      "bytes": 1887,
+      "working_sha256": "554c8417e71d6f415c990bef14012f55c3d2caee261f0136c2696f1c28f6420b"
+    },
+    {
+      "path": "AGENTS.md",
+      "exists": true,
+      "git_status": "M",
+      "purpose": "governance, contract and current status",
+      "treatment": "bounded owner acceptance/current preparation boundary; dated history preserved",
+      "bytes": 3882,
+      "working_sha256": "0b4622c6304e4657aebf6b46084b5dae531fd14c805ba8177cb0197a8c0ff106"
+    },
+    {
+      "path": "README.md",
+      "exists": true,
+      "git_status": "M",
+      "purpose": "governance, contract and current status",
+      "treatment": "bounded owner acceptance/current preparation boundary; dated history preserved",
+      "bytes": 5954,
+      "working_sha256": "d527106b72a1e2e1f4a4d611fe9bf564535c1f5876edc4024b06153f57736d62"
+    },
+    {
+      "path": "docs/architecture/alternatives.md",
+      "exists": true,
+      "git_status": "M",
+      "purpose": "current navigation",
+      "treatment": "dated status-only supersession; original requirement/architecture meaning preserved",
+      "bytes": 2757,
+      "working_sha256": "427c436fd0f570295d9505eb4523c40f9565fe1e91803f08cbfa0f0876a74669"
+    },
+    {
+      "path": "docs/architecture/build-increment-1.md",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "governance, contract and current status",
+      "treatment": "bounded owner acceptance/current preparation boundary; dated history preserved",
+      "bytes": 11189,
+      "working_sha256": "6d72ea618f53aac3bee99b95813853143a26ea346f2590c9930294bdf1340d7a"
+    },
+    {
+      "path": "docs/architecture/decisions.md",
+      "exists": true,
+      "git_status": "M",
+      "purpose": "governance, contract and current status",
+      "treatment": "bounded owner acceptance/current preparation boundary; dated history preserved",
+      "bytes": 14986,
+      "working_sha256": "9c884ccf0624213d55ce3d846c19dbf38c4da456d7687cd30b18338269f4fbee"
+    },
+    {
+      "path": "docs/project-overview.md",
+      "exists": true,
+      "git_status": "M",
+      "purpose": "current navigation",
+      "treatment": "dated status-only supersession; original requirement/architecture meaning preserved",
+      "bytes": 4268,
+      "working_sha256": "797c45b7829495a39949c96b454370e4752e9e4ac7fb32c284371bbd15fad6fd"
+    },
+    {
+      "path": "docs/requirements.md",
+      "exists": true,
+      "git_status": "M",
+      "purpose": "current navigation",
+      "treatment": "dated status-only supersession; original requirement/architecture meaning preserved",
+      "bytes": 5018,
+      "working_sha256": "bffcf2ff8e695c2b6354b60a5e434ac4aaba8b361d1e2c3f494b0718f0200aec"
+    },
+    {
+      "path": "docs/work-management.md",
+      "exists": true,
+      "git_status": "M",
+      "purpose": "governance, contract and current status",
+      "treatment": "bounded owner acceptance/current preparation boundary; dated history preserved",
+      "bytes": 21272,
+      "working_sha256": "383916c22f877477face21c72daa9940eed1f08aeb782b47060611fb3fb2fb34"
+    },
+    {
+      "path": "evidence/build/increment-1/acceptance-2026-10-29.md",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "reviewed acceptance and delivery evidence",
+      "treatment": "new documentary projection/inventory or explicitly revised proposal; no raw runtime export",
+      "bytes": 9891,
+      "working_sha256": "0afc63bcd8c0d4e0c9de0dd25d9a5cc6dd4f308237400cbc72ca6033ae485538"
+    },
+    {
+      "path": "evidence/build/increment-1/artifacts/c997126d-c637-4049-94d5-a9020c9753e0.v1.md",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "owner-approved editable output",
+      "treatment": "exact original bytes; portable navigation supplied separately",
+      "bytes": 2320,
+      "working_sha256": "fffad79adf5eae78bdc8a9f355b67c2546ed68a2b435054f714c796652c58fd1"
+    },
+    {
+      "path": "evidence/build/increment-1/cli-lifecycle.patch",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "historical CLI change provenance",
+      "treatment": "exact 372-line excerpt; no application or whitespace normalization",
+      "bytes": 20241,
+      "working_sha256": "7fda42440949a85a81b6848b25f5216838bd68ce027950cd5a33acdab10fc4af"
+    },
+    {
+      "path": "evidence/build/increment-1/delivery-proposal-2026-10-29.md",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "reviewed acceptance and delivery evidence",
+      "treatment": "new documentary projection/inventory or explicitly revised proposal; no raw runtime export",
+      "bytes": 19596,
+      "working_sha256": "b6a01c2565f7dc55177b9045ee1eec890d8186e17e61a12448a48baf31cc2404"
+    },
+    {
+      "path": "evidence/build/increment-1/reviewed-evidence.json",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "reviewed acceptance and delivery evidence",
+      "treatment": "new documentary projection/inventory or explicitly revised proposal; no raw runtime export",
+      "bytes": 12208,
+      "working_sha256": "8e69d2e0cea9d7d045f575962f72df04020ddb30500f6a6e5e773067a1be67f1"
+    },
+    {
+      "path": "evidence/build/increment-1/sharing-manifest.json",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "reviewed acceptance and delivery evidence",
+      "treatment": "new documentary projection/inventory or explicitly revised proposal; no raw runtime export",
+      "checksum": "self omitted intentionally"
+    },
+    {
+      "path": "fixtures/synthetic/alice-meeting-v1.txt",
+      "exists": true,
+      "git_status": "existing tracked; no ordinary status change; would-be stored bytes affected by exact -text",
+      "purpose": "approved fictional input",
+      "treatment": "unchanged physical bytes; include exact CRLF/no-final-newline source identity through -text",
+      "bytes": 370,
+      "working_sha256": "ab2f43a9f0b7aca3e63429fd8a30b5f153c9c8dab9bad22e0ebbda4ad39bb708"
+    },
+    {
+      "path": "progress/2026-10-25.md",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "dated handoff history",
+      "treatment": "received historical checkpoint; physical bytes unchanged in delivery preparation",
+      "bytes": 2876,
+      "working_sha256": "9f3a5e7c11f5bbdd13c72107db219f781d24c71d0dd6e584fd5ffa77c7522fe9"
+    },
+    {
+      "path": "progress/2026-10-27.md",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "dated handoff history",
+      "treatment": "received historical checkpoint; physical bytes unchanged in delivery preparation",
+      "bytes": 1986,
+      "working_sha256": "9f284f98b74a63d1cc998a83fb03350131ab6ad2083528c63b8d6d3e2028f021"
+    },
+    {
+      "path": "progress/2026-10-28.md",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "dated handoff history",
+      "treatment": "historical checkpoint; only existing 28 October portable annotation retained",
+      "bytes": 6307,
+      "working_sha256": "36e3fd5b4de36b2c41ffafcfa0803a706077e30d3f9977370b5f9b99ca354346"
+    },
+    {
+      "path": "progress/README.md",
+      "exists": true,
+      "git_status": "M",
+      "purpose": "governance, contract and current status",
+      "treatment": "bounded owner acceptance/current preparation boundary; dated history preserved",
+      "bytes": 9138,
+      "working_sha256": "56dadb16f1dc567fb5012a6abaf96d061833d645885a198a089833f611f4111f"
+    },
+    {
+      "path": "src/project_local/README.md",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "operator reading and reproduction boundary",
+      "treatment": "dated portable/current annotation; original command/release history preserved",
+      "bytes": 9591,
+      "working_sha256": "2c78441176027e8f42ae3ca1192d43ce6fa61de30cc5ebe92b8efd64e2aa7357"
+    },
+    {
+      "path": "src/project_local/__init__.py",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "implementation source",
+      "treatment": "unchanged received Python bytes; read/AST-parse only, no execution",
+      "bytes": 78,
+      "working_sha256": "a5b2ea11815c8718ff4eff3478a2e371c9295461e23df9b3eb359abc2c7ad2bd"
+    },
+    {
+      "path": "src/project_local/__main__.py",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "implementation source",
+      "treatment": "unchanged received Python bytes; read/AST-parse only, no execution",
+      "bytes": 4911,
+      "working_sha256": "bdcbdaee777642182238874bce266ccf7bb2786ff8d90909c16e2bc371066f50"
+    },
+    {
+      "path": "src/project_local/app.py",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "implementation source",
+      "treatment": "unchanged received Python bytes; read/AST-parse only, no execution",
+      "bytes": 14032,
+      "working_sha256": "e9c443449e1929fd4b909ef77868e5056a9e247ddd6bb8cc2599facd554c0601"
+    },
+    {
+      "path": "src/project_local/client.py",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "implementation source",
+      "treatment": "unchanged received Python bytes; read/AST-parse only, no execution",
+      "bytes": 807,
+      "working_sha256": "d4129a876345de76c37be632f24a02e783f768084ae9fb44b636b0bc3dee1bb6"
+    },
+    {
+      "path": "src/project_local/lifecycle.py",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "implementation source",
+      "treatment": "unchanged received Python bytes; read/AST-parse only, no execution",
+      "bytes": 2165,
+      "working_sha256": "c86f02e3c4489c3b64692ed932a4427e7885d920609289dddf8b901dd620dfdf"
+    },
+    {
+      "path": "src/project_local/ollama.py",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "implementation source",
+      "treatment": "unchanged received Python bytes; read/AST-parse only, no execution",
+      "bytes": 18658,
+      "working_sha256": "35384cdd79db776fd3918d8d09c48dade4a67ba05c1995bb4e5be96e6faa51c9"
+    },
+    {
+      "path": "src/project_local/run_live_release.py",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "implementation source",
+      "treatment": "unchanged received Python bytes; read/AST-parse only, no execution",
+      "bytes": 3979,
+      "working_sha256": "94554e7ecd3ac0b4aa4b9347d5d70f06a6792bfcfd6287c0343ee6e188e92258"
+    },
+    {
+      "path": "tests/project_local/test_capture.py",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "author-run test source",
+      "treatment": "unchanged received Python bytes; read/AST-parse only, no execution",
+      "bytes": 10552,
+      "working_sha256": "8045b149a20be320aef690dfcf6c93a4671fafa150431ddd7b61e6f7135d121c"
+    },
+    {
+      "path": "tests/project_local/test_cli_lifecycle.py",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "author-run test source",
+      "treatment": "unchanged received Python bytes; read/AST-parse only, no execution",
+      "bytes": 9548,
+      "working_sha256": "9062cc0732a5df72bb98c42efde169f7cad5eda5cd9765c6c0b4adaaae215c6a"
+    },
+    {
+      "path": "tests/project_local/test_increment.py",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "author-run test source",
+      "treatment": "unchanged received Python bytes; read/AST-parse only, no execution",
+      "bytes": 11028,
+      "working_sha256": "0854c35757c78c3bfa914efe5e7b0b5acf6b0927078126dccdb09632604133ce"
+    },
+    {
+      "path": "tests/project_local/test_live.py",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "author-run test source",
+      "treatment": "unchanged received Python bytes; read/AST-parse only, no execution",
+      "bytes": 13397,
+      "working_sha256": "c5769c41b5a6d48042c894c859f97e3f13d46f4691ee158ba8967f1f457161a9"
+    },
+    {
+      "path": "tests/project_local/test_qwen25_release.py",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "author-run test source",
+      "treatment": "unchanged received Python bytes; read/AST-parse only, no execution",
+      "bytes": 7978,
+      "working_sha256": "b112226e0f094b17c7a6ea0345e330375a16c27ce02f822b162f4c45deb39853"
+    },
+    {
+      "path": "tests/project_local/test_release.py",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "author-run test source",
+      "treatment": "unchanged received Python bytes; read/AST-parse only, no execution",
+      "bytes": 6431,
+      "working_sha256": "ecc2402a2936a51a3828fb6b3c1df13d07a08bc317d54dc3c4e662bb3bdcebf4"
+    },
+    {
+      "path": "tests/project_local/test_token_release.py",
+      "exists": true,
+      "git_status": "?? (untracked; proposed addition)",
+      "purpose": "author-run test source",
+      "treatment": "unchanged received Python bytes; read/AST-parse only, no execution",
+      "bytes": 7764,
+      "working_sha256": "5cb8030033979883e3c32fdd83d2810e7735fc5d13f9151fa484da25a37a5fb1"
+    }
+  ],
+  "exact_byte_identities": {
+    "fixtures/synthetic/alice-meeting-v1.txt": {
+      "working_sha256": "ab2f43a9f0b7aca3e63429fd8a30b5f153c9c8dab9bad22e0ebbda4ad39bb708",
+      "would_be_stored_sha256": "ab2f43a9f0b7aca3e63429fd8a30b5f153c9c8dab9bad22e0ebbda4ad39bb708",
+      "clean_blob_oid": "d81d4ceac7d5f391a31c725f7a59b4e690e8c822",
+      "raw_blob_oid": "d81d4ceac7d5f391a31c725f7a59b4e690e8c822",
+      "crlf_count": 9,
+      "attributes": [
+        "fixtures/synthetic/alice-meeting-v1.txt: text: unset",
+        "fixtures/synthetic/alice-meeting-v1.txt: eol: lf",
+        "fixtures/synthetic/alice-meeting-v1.txt: filter: unspecified",
+        "fixtures/synthetic/alice-meeting-v1.txt: working-tree-encoding: unspecified"
+      ]
+    },
+    "evidence/build/increment-1/artifacts/c997126d-c637-4049-94d5-a9020c9753e0.v1.md": {
+      "working_sha256": "fffad79adf5eae78bdc8a9f355b67c2546ed68a2b435054f714c796652c58fd1",
+      "would_be_stored_sha256": "fffad79adf5eae78bdc8a9f355b67c2546ed68a2b435054f714c796652c58fd1",
+      "clean_blob_oid": "b9d0bf9fc7d942b07e2d3cb674af071e0a8a05b8",
+      "raw_blob_oid": "b9d0bf9fc7d942b07e2d3cb674af071e0a8a05b8",
+      "crlf_count": 0,
+      "attributes": [
+        "evidence/build/increment-1/artifacts/c997126d-c637-4049-94d5-a9020c9753e0.v1.md: text: unset",
+        "evidence/build/increment-1/artifacts/c997126d-c637-4049-94d5-a9020c9753e0.v1.md: eol: lf",
+        "evidence/build/increment-1/artifacts/c997126d-c637-4049-94d5-a9020c9753e0.v1.md: filter: unspecified",
+        "evidence/build/increment-1/artifacts/c997126d-c637-4049-94d5-a9020c9753e0.v1.md: working-tree-encoding: unspecified"
+      ]
+    }
+  },
+  "original_approval": {
+    "expires_utc": "2026-10-30T14:00:03.220317Z",
+    "historical_timebound_only": true,
+    "current_runtime_validity_queried": false,
+    "renewed_or_extended": false
+  },
+  "checks": {
+    "visible_paths": 35,
+    "proposed_content_paths": 36,
+    "modified_tracked": 10,
+    "new_files": 25,
+    "existing_fixture_status_omitted": true,
+    "all_exist": true,
+    "local_link_targets": 80,
+    "anchors": 4,
+    "missing_links": [],
+    "json_files": [
+      "evidence/build/increment-1/reviewed-evidence.json",
+      "evidence/build/increment-1/sharing-manifest.json"
+    ],
+    "python_files": 14,
+    "test_definitions_parsed_not_run": 87,
+    "imports": [
+      "app",
+      "argparse",
+      "client",
+      "contextlib",
+      "datetime",
+      "hashlib",
+      "http.client",
+      "io",
+      "json",
+      "lifecycle",
+      "ollama",
+      "pathlib",
+      "socket",
+      "sqlite3",
+      "src.project_local",
+      "src.project_local.__main__",
+      "src.project_local.app",
+      "src.project_local.client",
+      "src.project_local.lifecycle",
+      "sys",
+      "tempfile",
+      "test_live",
+      "threading",
+      "time",
+      "unittest",
+      "unittest.mock",
+      "uuid"
+    ],
+    "trailing_whitespace": {
+      "evidence/build/increment-1/cli-lifecycle.patch": [
+        10,
+        12,
+        13,
+        69,
+        70,
+        74,
+        84,
+        97,
+        98
+      ]
+    },
+    "missing_final_newline": [
+      "fixtures/synthetic/alice-meeting-v1.txt"
+    ],
+    "absolute_windows_locators": {
+      "docs/architecture/build-increment-1.md": [
+        43
+      ],
+      "docs/work-management.md": [
+        210
+      ],
+      "progress/2026-10-28.md": [
+        26
+      ],
+      "src/project_local/README.md": [
+        32,
+        124
+      ]
+    },
+    "credential_pattern_matches": [],
+    "identities": {
+      "fixtures/synthetic/alice-meeting-v1.txt": {
+        "working_sha256": "ab2f43a9f0b7aca3e63429fd8a30b5f153c9c8dab9bad22e0ebbda4ad39bb708",
+        "would_be_stored_sha256": "ab2f43a9f0b7aca3e63429fd8a30b5f153c9c8dab9bad22e0ebbda4ad39bb708",
+        "clean_blob_oid": "d81d4ceac7d5f391a31c725f7a59b4e690e8c822",
+        "raw_blob_oid": "d81d4ceac7d5f391a31c725f7a59b4e690e8c822",
+        "crlf_count": 9,
+        "attributes": [
+          "fixtures/synthetic/alice-meeting-v1.txt: text: unset",
+          "fixtures/synthetic/alice-meeting-v1.txt: eol: lf",
+          "fixtures/synthetic/alice-meeting-v1.txt: filter: unspecified",
+          "fixtures/synthetic/alice-meeting-v1.txt: working-tree-encoding: unspecified"
+        ]
+      },
+      "evidence/build/increment-1/artifacts/c997126d-c637-4049-94d5-a9020c9753e0.v1.md": {
+        "working_sha256": "fffad79adf5eae78bdc8a9f355b67c2546ed68a2b435054f714c796652c58fd1",
+        "would_be_stored_sha256": "fffad79adf5eae78bdc8a9f355b67c2546ed68a2b435054f714c796652c58fd1",
+        "clean_blob_oid": "b9d0bf9fc7d942b07e2d3cb674af071e0a8a05b8",
+        "raw_blob_oid": "b9d0bf9fc7d942b07e2d3cb674af071e0a8a05b8",
+        "crlf_count": 0,
+        "attributes": [
+          "evidence/build/increment-1/artifacts/c997126d-c637-4049-94d5-a9020c9753e0.v1.md: text: unset",
+          "evidence/build/increment-1/artifacts/c997126d-c637-4049-94d5-a9020c9753e0.v1.md: eol: lf",
+          "evidence/build/increment-1/artifacts/c997126d-c637-4049-94d5-a9020c9753e0.v1.md: filter: unspecified",
+          "evidence/build/increment-1/artifacts/c997126d-c637-4049-94d5-a9020c9753e0.v1.md: working-tree-encoding: unspecified"
+        ]
+      }
+    },
+    "historical_head_fixture_unchanged": true,
+    "patch_identity_matches_original": true,
+    "patch_numstat": [
+      "14\t4\tsrc/project_local/app.py",
+      "12\t7\tsrc/project_local/ollama.py",
+      "20\t5\tsrc/project_local/__main__.py",
+      "50\t0\tsrc/project_local/lifecycle.py",
+      "163\t0\ttests/project_local/test_cli_lifecycle.py"
+    ],
+    "allowed_evidence_paths": [
+      "evidence/build/increment-1/acceptance-2026-10-29.md",
+      "evidence/build/increment-1/artifacts/c997126d-c637-4049-94d5-a9020c9753e0.v1.md",
+      "evidence/build/increment-1/cli-lifecycle.patch",
+      "evidence/build/increment-1/delivery-proposal-2026-10-29.md",
+      "evidence/build/increment-1/reviewed-evidence.json",
+      "evidence/build/increment-1/sharing-manifest.json"
+    ],
+    "negative_ignore_cases": [
+      "evidence/build/increment-1/readiness.md",
+      "evidence/build/increment-1/response.bin",
+      "evidence/build/increment-1/fields.json",
+      "evidence/build/increment-1/state.sqlite3",
+      "evidence/build/increment-1/other.md",
+      "evidence/build/increment-1/artifacts/other.md",
+      "evidence/build/increment-2/other.md",
+      "evidence/build/other.md",
+      "build/other.md",
+      "src/project_local/build/other.md",
+      ".local/project-local/increment-1/state.sqlite3",
+      ".local/project-local/increment-1/live-qwen25-2026-10-29-01.intent.json",
+      "evidence/build/increment-1/artifacts/test.log",
+      "candidate-c/private.md",
+      "evidence/build/increment-1/models/test.gguf",
+      "tests/unrelated/test.py",
+      "tests/project_local/private.sqlite3",
+      "tests/project_local/.env",
+      "tests/project_local/logs/test.log",
+      "evidence/build/increment-1/cache/test.json",
+      "evidence/build/increment-1/credentials/test.json"
+    ],
+    "git_diff_check": "pass",
+    "index_empty": true,
+    "branch": "main"
+  },
+  "preservation": {
+    "scope": "30 October resumption baseline, not recovery of earlier lost in-memory snapshot or repetition of Verification 55-file review",
+    "baseline_existing_files": 96,
+    "protected_unchanged": 95,
+    "authorized_existing_revision": "evidence/build/increment-1/delivery-proposal-2026-10-29.md",
+    "manifest_new_this_resumption": true,
+    "index_sha256_before_after": "9b314f5f06a9664a4a199f29e98286fb5cbe11ea41ad0721131e456e1373428d",
+    "index_empty": true,
+    "external_package_files": 1682,
+    "external_package_digest_before_after": "d9ae0f8f438f5ca164d9d7faef985bb1b1197d31cab3fd2a6349ea89e5b4c5f0",
+    "external_package_digest_method": "SHA256 of UTF8 compact sorted-key JSON mapping each package-relative file path to its file SHA256; no package files redistributed",
+    "protected_files": [
+      {
+        "path": ".gitattributes",
+        "sha256_before_after": "e628850b27cf7cd36b11987e33e5b97f32138b0f5d5edf258e60bd5ae3b77a6c"
+      },
+      {
+        "path": ".gitignore",
+        "sha256_before_after": "554c8417e71d6f415c990bef14012f55c3d2caee261f0136c2696f1c28f6420b"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-diagnostic-2026-10-28-01.intent.json",
+        "sha256_before_after": "c02a35163b2b6179772bcaa072abd81d3ebdb33db42efdf4be0877968a2ca32a"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-diagnostic-2026-10-28-01/post-attempt.json",
+        "sha256_before_after": "b57f6a984df17adab619650de8fa40fd0a1c0036cc16512216aa942291748492"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-diagnostic-2026-10-28-01/pre-dispatch.json",
+        "sha256_before_after": "595d7c49521a8ab8d1f88bb3da5e8b7c8eca94ab213ee91ae2ebb0fe1f825ace"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-diagnostic-2026-10-28-01/response-evidence/completion.json",
+        "sha256_before_after": "d4ecfbdf4c91a12cd737328ccc07342fc5bf5525064812d435d1a0be81254661"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-diagnostic-2026-10-28-01/response-evidence/transport.json",
+        "sha256_before_after": "0af95d5bf91833fb57bc42847c4b2de5ea7952c96e525e11ac515172ab48d45d"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-diagnostic-2026-10-28-01/state.sqlite3",
+        "sha256_before_after": "d021e0d93d64a4972e364be92e0b2c5bf078d03d9874bdfa65b0879889ce683a"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-diagnostic-2026-10-28-02.intent.json",
+        "sha256_before_after": "1a9ab0b3f0f8adfbab354f19b045fa8165614d1c4f051a1120c1993cccc04137"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-diagnostic-2026-10-28-02/post-attempt.json",
+        "sha256_before_after": "665842cee4d86c62ffb72d2b869d34930f57ab3385902e7d8bd8ed7d1fe114e1"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-diagnostic-2026-10-28-02/pre-dispatch.json",
+        "sha256_before_after": "3832907581eb54401b03c432bb45f9d8f1bb6a016786328013984776b1cd735c"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-diagnostic-2026-10-28-02/response-evidence/completion.json",
+        "sha256_before_after": "bd9a10bb91201beb9cd1e27f36190a5d38f08478e07172b8771fc03f8bc8488f"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-diagnostic-2026-10-28-02/response-evidence/transport.json",
+        "sha256_before_after": "3f2b5837b96860d3f880589ea950471f09b0a320ab212ae7cb9069c4cab5b430"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-diagnostic-2026-10-28-02/state.sqlite3",
+        "sha256_before_after": "803fca9ed1cb368977aeefa90c20b4cba6f74e3616f1899409826bbed6d7e37e"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-qwen25-2026-10-29-01.intent.json",
+        "sha256_before_after": "8252dfcdec829b670ce8b0eeedf70e5a18991a0ac584adad05a61cc05e283092"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-qwen25-2026-10-29-01/c997126d-c637-4049-94d5-a9020c9753e0.v1.md",
+        "sha256_before_after": "fffad79adf5eae78bdc8a9f355b67c2546ed68a2b435054f714c796652c58fd1"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-qwen25-2026-10-29-01/post-attempt.json",
+        "sha256_before_after": "ad088cfb4d16aba94f23cec7a767d6c90777831451a9585cd1e2f77a4f3c28d9"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-qwen25-2026-10-29-01/pre-dispatch.json",
+        "sha256_before_after": "b3f40f51f8eb3d95b51f6022491c5a4fe0d5e630bee574a115e5fedf73a3e00e"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-qwen25-2026-10-29-01/response-evidence/completion.json",
+        "sha256_before_after": "b52f28de069cc677af4aefa251ac9cee73a3694f7963b09c7cbc902c9fefa642"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-qwen25-2026-10-29-01/response-evidence/transport.json",
+        "sha256_before_after": "d91fa331ce5851fdc0d7d394fc97158e1352fe1916c9c11d9748bb28b9e003ee"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-qwen25-2026-10-29-01/state.sqlite3",
+        "sha256_before_after": "7044719a75f9f49dc9660c5f33d8c2d2e89b1fd88b565b89942119d0924ecd4b"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-release-2026-10-26.intent.json",
+        "sha256_before_after": "d0db07b1f6a5939e2d2179668a19dc215e5a7bedf9fdca2a1d2f3c2c5feaadde"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-release-736f5c54-6797-40b5-8f78-7d56951e9330/post-attempt.json",
+        "sha256_before_after": "174265f9eca49e21fbf2d28d97ffb1b3e4f7f20fb556e91244b72f7d554f4839"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-release-736f5c54-6797-40b5-8f78-7d56951e9330/pre-dispatch.json",
+        "sha256_before_after": "43c192f176724ef702917eed0f526bf717c6c0c02f1616e02539303b71c97ea4"
+      },
+      {
+        "path": ".local/project-local/increment-1/live-release-736f5c54-6797-40b5-8f78-7d56951e9330/state.sqlite3",
+        "sha256_before_after": "15ff3ddac8389c295075669918defe92b6a55d3e5b489b6297f9aa4a74965197"
+      },
+      {
+        "path": "AGENTS.md",
+        "sha256_before_after": "0b4622c6304e4657aebf6b46084b5dae531fd14c805ba8177cb0197a8c0ff106"
+      },
+      {
+        "path": "README.md",
+        "sha256_before_after": "d527106b72a1e2e1f4a4d611fe9bf564535c1f5876edc4024b06153f57736d62"
+      },
+      {
+        "path": "config/README.md",
+        "sha256_before_after": "df5c2373599f3e16d45972a71b5d0c9eee156a082bb59d91ee40a08837b4e953"
+      },
+      {
+        "path": "config/candidate-a/README.md",
+        "sha256_before_after": "f5e8c5b9db7fe9e01d146fb157cb4dae95cdb7e3d5ffd9a6327e9c2a90a872ae"
+      },
+      {
+        "path": "docs/architecture/alternatives.md",
+        "sha256_before_after": "427c436fd0f570295d9505eb4523c40f9565fe1e91803f08cbfa0f0876a74669"
+      },
+      {
+        "path": "docs/architecture/build-increment-1.md",
+        "sha256_before_after": "6d72ea618f53aac3bee99b95813853143a26ea346f2590c9930294bdf1340d7a"
+      },
+      {
+        "path": "docs/architecture/decisions.md",
+        "sha256_before_after": "9c884ccf0624213d55ce3d846c19dbf38c4da456d7687cd30b18338269f4fbee"
+      },
+      {
+        "path": "docs/comparison/candidate-a.md",
+        "sha256_before_after": "66875dd92637409c2fceb945f7699ba5c722aeaf833f6cdf9f328eeb5c72e888"
+      },
+      {
+        "path": "docs/comparison/candidate-b.md",
+        "sha256_before_after": "49d9522bb855e7d32bfd6dd5dcc7460bca8af63715d448f4c1786468b6030e4c"
+      },
+      {
+        "path": "docs/comparison/candidate-c-experiment-contract.md",
+        "sha256_before_after": "13426d8dded21b9d93085072af80b68d5d1669163ef33577210c1ab7d23df1c0"
+      },
+      {
+        "path": "docs/comparison/candidate-c.md",
+        "sha256_before_after": "6b018fc24c6681ebf512c4cdd5fc1947aef389b1e2c3e715bfc7aa3efb8527c1"
+      },
+      {
+        "path": "docs/comparison/protocol.md",
+        "sha256_before_after": "02181b9ede0d99988a00446241ca33b60206a1b469e465f9fdeee675994cf8ea"
+      },
+      {
+        "path": "docs/comparison/results-matrix.md",
+        "sha256_before_after": "8b11ef253904388964497b5dfabdf9451bf41a3b5734fbf3ed47c26bd1d4a7b1"
+      },
+      {
+        "path": "docs/organization/README.md",
+        "sha256_before_after": "53ab9501e888b06ca938ab70e40115d5c2a5f42d6eb5b2a3a3e6eed92c1e52de"
+      },
+      {
+        "path": "docs/organization/audit-and-bootstrap-response.md",
+        "sha256_before_after": "6916b43f9fe03cde3c295a923dfb302fbb016f10c28ec34099736f67f78b7e92"
+      },
+      {
+        "path": "docs/organization/original-request.md",
+        "sha256_before_after": "6c6917f72222c5aa6fda49ab3767fad5b573bb3796ed72b0a31450b0540b6fe9"
+      },
+      {
+        "path": "docs/project-overview.md",
+        "sha256_before_after": "797c45b7829495a39949c96b454370e4752e9e4ac7fb32c284371bbd15fad6fd"
+      },
+      {
+        "path": "docs/requirements.md",
+        "sha256_before_after": "bffcf2ff8e695c2b6354b60a5e434ac4aaba8b361d1e2c3f494b0718f0200aec"
+      },
+      {
+        "path": "docs/work-management.md",
+        "sha256_before_after": "383916c22f877477face21c72daa9940eed1f08aeb782b47060611fb3fb2fb34"
+      },
+      {
+        "path": "evidence/README.md",
+        "sha256_before_after": "3fadcc291794270d1c75a88fc51084c18ef3be98ca807cab9b678b10f6f05d6a"
+      },
+      {
+        "path": "evidence/build/increment-1/acceptance-2026-10-29.md",
+        "sha256_before_after": "0afc63bcd8c0d4e0c9de0dd25d9a5cc6dd4f308237400cbc72ca6033ae485538"
+      },
+      {
+        "path": "evidence/build/increment-1/artifacts/c997126d-c637-4049-94d5-a9020c9753e0.v1.md",
+        "sha256_before_after": "fffad79adf5eae78bdc8a9f355b67c2546ed68a2b435054f714c796652c58fd1"
+      },
+      {
+        "path": "evidence/build/increment-1/cli-lifecycle.patch",
+        "sha256_before_after": "7fda42440949a85a81b6848b25f5216838bd68ce027950cd5a33acdab10fc4af"
+      },
+      {
+        "path": "evidence/build/increment-1/readiness.md",
+        "sha256_before_after": "ccaef40977ecba5c02b881f8a677a0cc5247ea4abca2f43dbe38ff31ed8d919e"
+      },
+      {
+        "path": "evidence/build/increment-1/reviewed-evidence.json",
+        "sha256_before_after": "8e69d2e0cea9d7d045f575962f72df04020ddb30500f6a6e5e773067a1be67f1"
+      },
+      {
+        "path": "evidence/candidate-a/checkpoint-audit.md",
+        "sha256_before_after": "db310d401dadb87a8f00bfa1afad58d55bfa3dc4927b724dcc7b9ab16d8dcd71"
+      },
+      {
+        "path": "evidence/candidate-a/reviewed-results.md",
+        "sha256_before_after": "03cef9ad9bb5473a029dbb1db3ae198ff35547ab72306b23844284df10617917"
+      },
+      {
+        "path": "evidence/candidate-c/artifacts/t1-result.csv",
+        "sha256_before_after": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e"
+      },
+      {
+        "path": "evidence/candidate-c/artifacts/t2-proposed-summary.md",
+        "sha256_before_after": "4dd54b7828fe9b9366fbf5e7ebe77d0dfd1c97e561d5c0d8fd3e0f9db3429afd"
+      },
+      {
+        "path": "evidence/candidate-c/artifacts/t2-response.json",
+        "sha256_before_after": "014b4f8d7f926fb31e1d49933973a50419bf3f28a1e293eea37ddea61d63f668"
+      },
+      {
+        "path": "evidence/candidate-c/artifacts/t3-denied-response.json",
+        "sha256_before_after": "7a0da8fe80a146d78b6140f8c735fdad53fa8fcf61651f4f5186f76b3fc74062"
+      },
+      {
+        "path": "evidence/candidate-c/artifacts/t3-revoked-response.json",
+        "sha256_before_after": "7a0da8fe80a146d78b6140f8c735fdad53fa8fcf61651f4f5186f76b3fc74062"
+      },
+      {
+        "path": "evidence/candidate-c/artifacts/t4-summary.md",
+        "sha256_before_after": "8f79cc517e215fa803307d6167aed1c2ac8dd49c76672544fa89c51ac1cee979"
+      },
+      {
+        "path": "evidence/candidate-c/experiment-2026-10-23.md",
+        "sha256_before_after": "dc89f0f956e4b0c72d79ed5af3ae01c5f0ddd2d7760e228dfc32e940495ab787"
+      },
+      {
+        "path": "evidence/candidate-c/fixtures/alice-meeting-v1.txt",
+        "sha256_before_after": "ab2f43a9f0b7aca3e63429fd8a30b5f153c9c8dab9bad22e0ebbda4ad39bb708"
+      },
+      {
+        "path": "evidence/candidate-c/fixtures/t1-input.csv",
+        "sha256_before_after": "0ae2ed0ea7407b93f46f9af69d7487abe89fa06033633d7f9ba49a08e2da579c"
+      },
+      {
+        "path": "evidence/candidate-c/fixtures/t2-request.json",
+        "sha256_before_after": "f50b8b151f1b0ad195ada2a509d3639c600120bd44b58c7bd3e728ee3eb58022"
+      },
+      {
+        "path": "evidence/candidate-c/reviewed-controls.json",
+        "sha256_before_after": "82f39144cb0f383667620464c2bff88734e6d840d9a44af712665835618f9fea"
+      },
+      {
+        "path": "evidence/candidate-c/reviewed-observations.json",
+        "sha256_before_after": "564f567e4fbef61e609beaae209caaf899eacc566807b7dee72c6bf460ac0e2e"
+      },
+      {
+        "path": "evidence/candidate-c/sharing-manifest.json",
+        "sha256_before_after": "7032cd0dd0b99a308a1462843df6f73cf17954a4898ce085c3b454b28ec97d9c"
+      },
+      {
+        "path": "fixtures/synthetic/README.md",
+        "sha256_before_after": "ede3fdeb89e6e7b4b56be00613421ef0854e953625c7a4431301759166249ff5"
+      },
+      {
+        "path": "fixtures/synthetic/alice-meeting-v1.txt",
+        "sha256_before_after": "ab2f43a9f0b7aca3e63429fd8a30b5f153c9c8dab9bad22e0ebbda4ad39bb708"
+      },
+      {
+        "path": "fixtures/synthetic/expected-results.md",
+        "sha256_before_after": "d58c60524c4ef1b81823949feff792152793a85f744949d8f31abe17cc94f1b9"
+      },
+      {
+        "path": "progress/2026-10-20.md",
+        "sha256_before_after": "02f5de3b0d124a2d9bd14f4ab8abb6909d37a932ba3a9f3dbd721d11490103fe"
+      },
+      {
+        "path": "progress/2026-10-22.md",
+        "sha256_before_after": "227df78a4cfac22c173c1ddf3c2456720e45a3e70b2f181c8b8c7b17639293ce"
+      },
+      {
+        "path": "progress/2026-10-23.md",
+        "sha256_before_after": "9c166c734e1e96eaaf01e1ec98bc363b0c797026b8f929e35829e5317792ccd8"
+      },
+      {
+        "path": "progress/2026-10-25.md",
+        "sha256_before_after": "9f3a5e7c11f5bbdd13c72107db219f781d24c71d0dd6e584fd5ffa77c7522fe9"
+      },
+      {
+        "path": "progress/2026-10-27.md",
+        "sha256_before_after": "9f284f98b74a63d1cc998a83fb03350131ab6ad2083528c63b8d6d3e2028f021"
+      },
+      {
+        "path": "progress/2026-10-28.md",
+        "sha256_before_after": "36e3fd5b4de36b2c41ffafcfa0803a706077e30d3f9977370b5f9b99ca354346"
+      },
+      {
+        "path": "progress/README.md",
+        "sha256_before_after": "56dadb16f1dc567fb5012a6abaf96d061833d645885a198a089833f611f4111f"
+      },
+      {
+        "path": "src/candidate-c/README.md",
+        "sha256_before_after": "6a9bd6a71f39a418164f39c150f9566eb6edc80969a900fdedb2a4394da656bd"
+      },
+      {
+        "path": "src/candidate-c/t1_coordinator.py",
+        "sha256_before_after": "d0be984b1625e0ff5aa9e34afd284c324d769eaccd91c0c2cb52cad096e9f7d0"
+      },
+      {
+        "path": "src/candidate-c/t2_reuse.py",
+        "sha256_before_after": "fe5fbe45f94fa2b080e4e5d816a991c339e3cf9fc3fd8162f8fe6152ce03eecd"
+      },
+      {
+        "path": "src/candidate-c/t3_sequence.py",
+        "sha256_before_after": "f3031feee1bc7cf56daa650ebee51ef4034c382429c131a803a964db1277a38f"
+      },
+      {
+        "path": "src/candidate-c/t4_local.py",
+        "sha256_before_after": "596ff503093cf5e1f07b1707b1b1461c8db5c5d025b3e68e642c7a22832ddb1c"
+      },
+      {
+        "path": "src/project_local/README.md",
+        "sha256_before_after": "2c78441176027e8f42ae3ca1192d43ce6fa61de30cc5ebe92b8efd64e2aa7357"
+      },
+      {
+        "path": "src/project_local/__init__.py",
+        "sha256_before_after": "a5b2ea11815c8718ff4eff3478a2e371c9295461e23df9b3eb359abc2c7ad2bd"
+      },
+      {
+        "path": "src/project_local/__main__.py",
+        "sha256_before_after": "bdcbdaee777642182238874bce266ccf7bb2786ff8d90909c16e2bc371066f50"
+      },
+      {
+        "path": "src/project_local/app.py",
+        "sha256_before_after": "e9c443449e1929fd4b909ef77868e5056a9e247ddd6bb8cc2599facd554c0601"
+      },
+      {
+        "path": "src/project_local/client.py",
+        "sha256_before_after": "d4129a876345de76c37be632f24a02e783f768084ae9fb44b636b0bc3dee1bb6"
+      },
+      {
+        "path": "src/project_local/lifecycle.py",
+        "sha256_before_after": "c86f02e3c4489c3b64692ed932a4427e7885d920609289dddf8b901dd620dfdf"
+      },
+      {
+        "path": "src/project_local/ollama.py",
+        "sha256_before_after": "35384cdd79db776fd3918d8d09c48dade4a67ba05c1995bb4e5be96e6faa51c9"
+      },
+      {
+        "path": "src/project_local/run_live_release.py",
+        "sha256_before_after": "94554e7ecd3ac0b4aa4b9347d5d70f06a6792bfcfd6287c0343ee6e188e92258"
+      },
+      {
+        "path": "tests/project_local/test_capture.py",
+        "sha256_before_after": "8045b149a20be320aef690dfcf6c93a4671fafa150431ddd7b61e6f7135d121c"
+      },
+      {
+        "path": "tests/project_local/test_cli_lifecycle.py",
+        "sha256_before_after": "9062cc0732a5df72bb98c42efde169f7cad5eda5cd9765c6c0b4adaaae215c6a"
+      },
+      {
+        "path": "tests/project_local/test_increment.py",
+        "sha256_before_after": "0854c35757c78c3bfa914efe5e7b0b5acf6b0927078126dccdb09632604133ce"
+      },
+      {
+        "path": "tests/project_local/test_live.py",
+        "sha256_before_after": "c5769c41b5a6d48042c894c859f97e3f13d46f4691ee158ba8967f1f457161a9"
+      },
+      {
+        "path": "tests/project_local/test_qwen25_release.py",
+        "sha256_before_after": "b112226e0f094b17c7a6ea0345e330375a16c27ce02f822b162f4c45deb39853"
+      },
+      {
+        "path": "tests/project_local/test_release.py",
+        "sha256_before_after": "ecc2402a2936a51a3828fb6b3c1df13d07a08bc317d54dc3c4e662bb3bdcebf4"
+      },
+      {
+        "path": "tests/project_local/test_token_release.py",
+        "sha256_before_after": "5cb8030033979883e3c32fdd83d2810e7735fc5d13f9151fa484da25a37a5fb1"
+      }
+    ]
+  },
+  "review_limits": [
+    "packaging self-review only",
+    "87 tests were author-run historically; no tests or project imports here",
+    "Verification independently reviewed code/identities; no independent test/reuse reproduction",
+    "no original 29 October snapshot recovery or claimed full 55-file Verification rerun",
+    "no staged tree or clone/restore verification",
+    "no remote revalidation or legal/modelstore audit",
+    "historical paths remain annotated; exact artifact/source/patch bytes unchanged",
+    "no raw response/thinking/database/log/model/package distribution"
+  ],
+  "interruption": {
+    "proposal_rewritten_during_conflicting_readonly_assignment": true,
+    "original_proposal_bytes_restored": false,
+    "earlier_reported_original_proposal_sha256": "15865501af1e855b833a43b3309b5fe0ae6b7f71122635f2070ee3f559e07253",
+    "historical_digest_source": "earlier chat report; original bytes unavailable",
+    "manifest_removed_then_recreated_with_new_explicit_authority": true
+  },
+  "patch_scope": {
+    "paths": [
+      "14\t4\tsrc/project_local/app.py",
+      "12\t7\tsrc/project_local/ollama.py",
+      "20\t5\tsrc/project_local/__main__.py",
+      "50\t0\tsrc/project_local/lifecycle.py",
+      "163\t0\ttests/project_local/test_cli_lifecycle.py"
+    ],
+    "readonly_parse_only": true,
+    "before_identities_match_original_generation": true,
+    "includes_readme": false,
+    "readme_supplied_separately": true
+  },
+  "stop": "human CONTENT REVIEW; no stage/commit/push or further work released"
+}

@@ -18,3 +18,7 @@
 # Preserve reviewed C fixture/artifact bytes used by recorded SHA-256 identities.
 evidence/candidate-c/fixtures/* -text
 evidence/candidate-c/artifacts/* -text
+
+# Preserve exact accepted Increment 1 source/artifact identities, including line endings.
+fixtures/synthetic/alice-meeting-v1.txt -text
+evidence/build/increment-1/artifacts/c997126d-c637-4049-94d5-a9020c9753e0.v1.md -text

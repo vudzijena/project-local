@@ -11,6 +11,9 @@
 !/config/
 !/src/
 !/scripts/
+!/tests/
+/tests/*
+!/tests/project_local/
 
 # Existing runtime/install/presentation areas stay untouched and untracked.
 /candidate-a/
@@ -105,3 +108,17 @@ Desktop.ini
 ~$*
 *.swp
 *.tmp
+
+# Reviewed Increment 1 sharing files only; all other build/runtime material stays ignored.
+!/evidence/build/
+/evidence/build/*
+!/evidence/build/increment-1/
+/evidence/build/increment-1/*
+!/evidence/build/increment-1/delivery-proposal-2026-10-29.md
+!/evidence/build/increment-1/acceptance-2026-10-29.md
+!/evidence/build/increment-1/reviewed-evidence.json
+!/evidence/build/increment-1/sharing-manifest.json
+!/evidence/build/increment-1/cli-lifecycle.patch
+!/evidence/build/increment-1/artifacts/
+/evidence/build/increment-1/artifacts/*
+!/evidence/build/increment-1/artifacts/c997126d-c637-4049-94d5-a9020c9753e0.v1.md
