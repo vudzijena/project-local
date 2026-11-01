@@ -1,5 +1,17 @@
 # Project Local
 
+## Current status supersession — 1 November 2026
+
+Increment 3 is human-ACCEPTED within deterministic selection for the two registered
+goal/input pairs, permission-first checks and valid exact-result reuse before new
+work. I1/I2 remain accepted within their scopes; A/B/C remain CLOSED. Both original
+approvals are expired, not renewed by acceptance. Earlier dated status is historical.
+No complete-system/final-architecture qualification or live-work release follows.
+See [current acceptance](progress/README.md#increment-3-accepted-within-scope--1-november-2026),
+[Increment 3 evidence](evidence/increment-3/readiness.md) and
+[sharing inventory](evidence/increment-3/sharing-manifest.json).
+Current assignment is package preparation only; stop for human CONTENT REVIEW.
+
 ## Current status supersession — 30 October 2026
 
 Increment 2 is human-ACCEPTED within registered synthetic CSV totals, explicit

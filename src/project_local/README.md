@@ -1,3 +1,21 @@
+# Increment 3 accepted within scope — sharing note, 1 November 2026
+
+The human owner accepted deterministic selection for the two registered goal/input
+pairs, permission first and valid approved exact-result reuse before new work.
+Earlier pending-Verification/owner-demo text below is historical. On 1 November
+both original approvals are expired: I1 2026-10-30T14:00:03.220317Z and I2
+2026-10-31T15:23:04.327618Z. Do not renew, bypass or clear state to repeat examples.
+The owner's current demonstration reports blocking/clarification, not new native
+positive work. New-CSV and no-prior-summary branches retain isolated-test evidence;
+no new live summary is demonstrated or authorized. Original absolute cwd examples
+mean an operator-selected checkout root; a clone has no historical runtime state.
+See [current acceptance](../../progress/README.md#increment-3-accepted-within-scope--1-november-2026)
+and [reviewed evidence](../../evidence/increment-3/reviewed-evidence.json).
+Full system/final architecture remain unqualified. Only package preparation is
+assigned; stop for human CONTENT REVIEW, without execution or Git delivery.
+
+---
+
 # Increment 2 accepted within scope — sharing annotation, 30 October 2026
 
 The human owner ACCEPTED the registered synthetic CSV totals/review/approval/
@@ -118,6 +136,77 @@ No tests, live calls, model download or service change is authorized by this REA
 ---
 
 # Increment 1 walkthrough preparation
+
+## Increment 3 goal selector (implementation, pending Verification/acceptance)
+
+One exact-goal entry point checks permission and existing approved results before
+selecting new processing. No model-based intent classification or automatic live
+release is included. Existing commands below retain their original scope.
+Only the two case-sensitive goal/input pairs shown below are accepted; missing,
+empty, cross-goal, malformed-v1, ambiguous or unknown pairs require clarification
+before protected reads. No request-kind, processor/model or path override.
+
+```powershell
+python -B -m src.project_local --actor alice --goal "total registered supplies CSV" --input supplies-v1 request
+python -B -m src.project_local --actor alice --goal "summarize registered meeting" --input ALICE-MEETING-V1 request
+```
+
+These are usage examples, not a new live-call authorization. Existing I1/I2 stores
+are read-only through this route. Eligible results return exact bytes; invalid,
+expired, unapproved or unresolved prior results block without fallback. A summary
+with no prior result returns `approval_required` and `selected_route=local-ai`,
+without an active model client, preflight, network call or generation. The
+historical accepted summary approval is not renewed or bypassed.
+
+Only a CSV with no prior result executes the fixed Decimal processor, producing
+an unapproved draft. Its new isolated state uses the unchanged CSV schema at
+`.local/project-local/increment-3/csv/`. The earlier I2-child proposal was corrected
+under the frozen contract; no accepted store is migrated or merged. New I3 work
+is checked first, then accepted I2; an ineligible current record blocks rather
+than falling through to older results. Nonempty stores missing metadata and
+incomplete accounting also block. `malformed-v1` remains an I2 negative fixture,
+not an additional selector input. No caller-selected paths are accepted.
+
+For a new selector CSV ID use the same `--goal` with `review`, `status`, `approve`,
+`repeat` or `revoke`, and omit `--input`. Approval requires the existing reviewed
+hashes, explicit confirmation and future aware expiry. The selector refuses to
+approve/revoke earlier accepted state. `request_work` reports new work for this
+request separately from historical stored counters. Synthetic alice/bob selection
+is a trusted operator convention, not strong identity authentication.
+
+Read-only store adapters validate approved reuse before constructing the CSV
+processor. A metadata-only Qwen2.5 descriptor is not an active model client.
+New-summary approval-required identifies the fixed release and dispatches nothing.
+`request_work` separates reuse, calculations, model initialization/dispatch/response
+and runtime model-metadata calls. Local SQLite metadata lookups remain permitted.
+
+Owner demonstration after Verification: run the two request examples one at a
+time and inspect the returned decision reason/bytes. Existing valid I2 approval
+may be reused; existing expired I1 approval MUST block rather than become a new
+summary. No original approval is renewed. New-CSV/no-prior and simulated summary
+reuse are covered with isolated I3 test stores; these are not new live AI evidence.
+If a new CSV draft is created, inspect actual source/output/hashes using:
+
+```powershell
+python -B -m src.project_local --actor alice --goal "total registered supplies CSV" review <ACTUAL_ID>
+python -B -m src.project_local --actor alice --goal "total registered supplies CSV" status <ACTUAL_ID>
+```
+
+STOP for actual owner review and explicit approval of those exact bytes before
+any approve command. Tests use SIMULATED approvals only. No live summary step is
+released, even if no prior summary exists. Missing old state is not reconstructed.
+
+Author deterministic checks, using the existing Python with no installation:
+
+```powershell
+python -B -m unittest discover -s tests/project_local -p test_selection.py -v
+python -B -m unittest discover -s tests/project_local -v
+```
+
+See [I3 readiness](../../evidence/increment-3/readiness.md) for actual checks,
+conservative shared budget and handoff. No owner demo or acceptance is claimed
+by author tests. No Git operation or AI/runtime metadata call is authorized.
+Live summaries, broad routing, recovery and production qualification are excluded.
 
 This is provisional implementation for the 25 October 2026 increment contract.
 Python standard library only. The CLI has **no live model transport**. Its optional

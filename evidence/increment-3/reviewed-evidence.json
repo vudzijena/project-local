@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-01",
+  "evidence_class": "Concise reviewed historical fictional projection; packaging self-review, not runtime replay or independent reproduction",
+  "acceptance": {
+    "source": "direct owner acceptance recorded by MASTER in progress/README.md and docs/architecture/decisions.md",
+    "date": "2026-11-01",
+    "scope": "two exact registered goal/input pairs; permission first and valid approved exact-result reuse before new processing",
+    "complete_system_or_final_architecture_qualified": false
+  },
+  "exact_mapping": [
+    {
+      "goal": "total registered supplies CSV",
+      "input": "supplies-v1",
+      "lookup": "I3 current csv, then accepted I2 store, read-only; invalid prior blocks without older fallback",
+      "no_prior": "existing Decimal processor in isolated I3 csv store; unapproved draft31.50"
+    },
+    {
+      "goal": "summarize registered meeting",
+      "input": "ALICE-MEETING-V1",
+      "lookup": "fixed Qwen2.5 I1 metadata-only read-only context; invalid prior blocks",
+      "no_prior": "identify fixed local-AI release and require separate live approval; no client/metadata/generation"
+    }
+  ],
+  "observers": {
+    "author": "Implementation and Integration continuation authored current132 tests and native smoke captures; earlier Design-author15/121 report remains historical partial work",
+    "verification": {
+      "chat": "01a166a1-c341-7503-8891-4c564a96a9f4",
+      "turn": "01a19826-c794-75a2-8ccb-e4d93aaa35fe",
+      "source": "MASTER current acceptance record",
+      "independent_checks": [
+        "current code/test identities",
+        "139/139 protected hashes"
+      ],
+      "tests_rerun": false,
+      "recommendation_at_review": "technical readiness with no code blocker; then-pending owner demonstration/acceptance",
+      "gate_resolution": "later direct owner-reported demonstration and acceptance, not retrospective unconditional Verification acceptance"
+    },
+    "owner": {
+      "source": "owner-reported CLI demonstration, faithfully recorded by MASTER; no raw owner transcript newly obtained",
+      "date": "2026-11-01",
+      "reported_observations": [
+        "unauthorized user blocked",
+        "unknown goal clarification",
+        "expired CSV approval blocked without regeneration",
+        "expired summary/context blocked"
+      ],
+      "independently_replayed": false,
+      "positive_native_new_work_demonstrated": false,
+      "approval_renewed": false
+    },
+    "delivery": "Read/hash/content/projection checks only; compared captured historical CSV reuse bytes with existing shared I2 artifact; no app import, test or CLI execution, DB query or fresh139-runtime-file recheck"
+  },
+  "author_tests": {
+    "final_total_passed": 132,
+    "existing": 106,
+    "selector": 26,
+    "final_full_seconds": 7.224,
+    "final_targeted_seconds": 2.278,
+    "prior_continuation_targeted": 25,
+    "prior_continuation_full": 131,
+    "historical_partial_design_report": {
+      "focused": 15,
+      "full": 121,
+      "preservation": 84,
+      "superseded_for_current_code": true
+    },
+    "failure_history": "No executed failing run reported. Source inspection found I2-child state conflict and later unexpected actor/input metadata ambiguity; corrected within approved contract before final tests. Original partial work and collision history preserved.",
+    "traps": "9 symbol-level active-AI/network traps per current selector test; additional calculation/constructor/App.request instrumentation as recorded; all simulated approvals and summary texts are test fixtures, not owner authority"
+  },
+  "author_native_smoke": {
+    "date": "2026-10-30",
+    "observer": "author-run four separate actual CLI subprocesses, not owner demonstration or independent reproduction",
+    "parent_operation_bound_seconds": 60,
+    "instrumentation": "temporary child-only sitecustomize/PYTHONPATH; 6 underlying AI/network traps plus calculate/CSV-processor guards and protected-read wrapper; no host-wide monitoring",
+    "operations": [
+      {
+        "ordinal": 0,
+        "arguments": [
+          "--actor",
+          "bob",
+          "--goal",
+          "total registered supplies CSV",
+          "--input",
+          "supplies-v1",
+          "request"
+        ],
+        "exit": 2,
+        "status": "blocked",
+        "reason": "Denied: missing or unauthorized fictional profile.",
+        "audit": {
+          "ai_network_calls": {
+            "HTTPConnection": 0,
+            "OllamaClient": 0,
+            "SubstituteClient": 0,
+            "create_connection": 0,
+            "exchange": 0,
+            "preflight": 0
+          },
+          "calculations": 0,
+          "csv_processor_initializations": 0,
+          "protected_reads": 0
+        },
+        "origin_audit": ".local/project-local/increment-3/native-cli-audit-0.json"
+      },
+      {
+        "ordinal": 1,
+        "arguments": [
+          "--actor",
+          "alice",
+          "--goal",
+          "unknown",
+          "--input",
+          "supplies-v1",
+          "request"
+        ],
+        "exit": 2,
+        "status": "blocked",
+        "reason": "Clarification required: choose an exact supported goal and registered input.",
+        "audit": {
+          "ai_network_calls": {
+            "HTTPConnection": 0,
+            "OllamaClient": 0,
+            "SubstituteClient": 0,
+            "create_connection": 0,
+            "exchange": 0,
+            "preflight": 0
+          },
+          "calculations": 0,
+          "csv_processor_initializations": 0,
+          "protected_reads": 0
+        },
+        "origin_audit": ".local/project-local/increment-3/native-cli-audit-1.json"
+      },
+      {
+        "ordinal": 2,
+        "arguments": [
+          "--actor",
+          "alice",
+          "--goal",
+          "total registered supplies CSV",
+          "--input",
+          "supplies-v1",
+          "request"
+        ],
+        "exit": 0,
+        "status": "reused",
+        "reason": "Permitted exact approved CSV result; no new processing.",
+        "audit": {
+          "ai_network_calls": {
+            "HTTPConnection": 0,
+            "OllamaClient": 0,
+            "SubstituteClient": 0,
+            "create_connection": 0,
+            "exchange": 0,
+            "preflight": 0
+          },
+          "calculations": 0,
+          "csv_processor_initializations": 0,
+          "protected_reads": 2
+        },
+        "origin_audit": ".local/project-local/increment-3/native-cli-audit-2.json",
+        "id": "cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9",
+        "selected_route": "approved-result",
+        "request_work": {
+          "calculations": 0,
+          "model_dispatches": 0,
+          "model_initializations": 0,
+          "model_responses": 0,
+          "reuse": 1,
+          "runtime_metadata_calls": 0
+        },
+        "returned_artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+        "matches_existing_shared_i2_artifact": true
+      },
+      {
+        "ordinal": 3,
+        "arguments": [
+          "--actor",
+          "alice",
+          "--goal",
+          "summarize registered meeting",
+          "--input",
+          "ALICE-MEETING-V1",
+          "request"
+        ],
+        "exit": 2,
+        "status": "blocked",
+        "reason": "Approval expired or its context is invalid.",
+        "audit": {
+          "ai_network_calls": {
+            "HTTPConnection": 0,
+            "OllamaClient": 0,
+            "SubstituteClient": 0,
+            "create_connection": 0,
+            "exchange": 0,
+            "preflight": 0
+          },
+          "calculations": 0,
+          "csv_processor_initializations": 0,
+          "protected_reads": 0
+        },
+        "origin_audit": ".local/project-local/increment-3/native-cli-audit-3.json"
+      }
+    ],
+    "historical_csv_reuse_before_expiry": true,
+    "new_native_csv_or_live_summary_demonstrated": false,
+    "summary_generation_or_metadata_calls": 0
+  },
+  "preservation_reported": {
+    "initial_design_map": {
+      "path": "evidence/increment-3/preservation-baseline.json",
+      "entries": 84,
+      "scope": "historical prior partial-work map, kept unchanged/local; excluded from sharing inventory"
+    },
+    "continuation": {
+      "observer": "author historical report, independently rechecked by Verification per MASTER",
+      "snapshot_files": 146,
+      "protected_unchanged": 139,
+      "original_i1_i2_runtime_files": 59,
+      "i1_runtime_files": 36,
+      "i2_runtime_files": 23,
+      "unexpected_changes": [],
+      "no_added_removed_original_runtime_files": true,
+      "origin_summary": ".local/project-local/increment-3/resume-preservation-final.json"
+    }
+  },
+  "approved_bytes_and_expiries": {
+    "i1_source_sha256": "ab2f43a9f0b7aca3e63429fd8a30b5f153c9c8dab9bad22e0ebbda4ad39bb708",
+    "i1_artifact_sha256": "fffad79adf5eae78bdc8a9f355b67c2546ed68a2b435054f714c796652c58fd1",
+    "i1_expiry_utc": "2026-10-30T14:00:03.220317Z",
+    "i2_source_sha256": "0ae2ed0ea7407b93f46f9af69d7487abe89fa06033633d7f9ba49a08e2da579c",
+    "i2_artifact_path": "evidence/increment-2/artifacts/cbbe5dfc-2e0f-4da3-aba3-a8bffcf098e9.v1.csv",
+    "i2_artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+    "i2_expiry_utc": "2026-10-31T15:23:04.327618Z",
+    "both_expired_by_owner_demonstration": true,
+    "renewed_or_bypassed": false,
+    "no_new_approved_i3_artifact": true
+  },
+  "coverage_limits": [
+    "native positive historical CSV reuse is separate from current expired-owner blocking",
+    "new CSV/no-prior summary routes rely on isolated tests, not new native positive work",
+    "no new live summary, owner-positive summary quality or platform-credit limit",
+    "trusted local operator/SQLite and cooperative deadlines; no broad authentication/privacy/host containment",
+    "no concurrency/interrupted recovery/worker cessation/restore/independent runtime reproduction",
+    "no general goal classification or final-system/architecture qualification"
+  ],
+  "history_and_budget": {
+    "detailed_history": "evidence/increment-3/readiness.md",
+    "partial_work_preserved": true,
+    "author_handoff_charge": 26,
+    "verification_charge": 3,
+    "MASTER_acceptance_charge": 3,
+    "prior_recorded_total": 32,
+    "original_shared_allowance": 90,
+    "unknown_owner_demonstration_other_effort": "not zero; reduce remaining before further released work",
+    "checkpoint": 45,
+    "hard_stop": 90,
+    "no_fresh_allowance": true
+  },
+  "excluded_material": [
+    "databases/journals/live approval state",
+    "full historical preservation inventories and raw captures",
+    "temporary hooks/logs/cache/models/credentials/env files",
+    "candidate runtime, original DOCX/presentation and external package"
+  ],
+  "stop": "owner CONTENT REVIEW; no implementation/runtime activity/staging/commit/push released"
+}

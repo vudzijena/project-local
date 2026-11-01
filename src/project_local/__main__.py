@@ -22,6 +22,7 @@ def main(argv=None):
     mode.add_argument("--live", action="store_true", help="explicit owner-released single live attempt")
     mode.add_argument("--release", choices=(QWEN25_RELEASE_ID,), help="fixed offline real-result lifecycle; never generation")
     mode.add_argument("--task", choices=("csv-totals",), help="registered Decimal CSV task; no AI")
+    mode.add_argument("--goal", help="exact supported goal; reuse first, then deterministic route selection")
     parser.add_argument("--input", help="CSV request only: supplies-v1 or malformed-v1; never a file path")
     parser.add_argument("--live-state", type=Path, help="separate live-* state directory under increment-1")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -37,7 +38,7 @@ def main(argv=None):
             sub.add_argument("--expires", required=True)
             sub.add_argument("--confirm", required=True)
     args = parser.parse_args(argv)
-    if args.command == "request" and args.kind is None:
+    if args.command == "request" and args.kind is None and args.goal is None:
         args.kind = "csv-totals" if args.task else "summary"
     input_id = "supplies-v1" if args.input is None else args.input
     app = None
@@ -45,6 +46,23 @@ def main(argv=None):
         # Fail denied profiles before even opening metadata.
         if args.actor != "alice":
             raise Blocked("Denied: missing or unauthorized fictional profile.")
+        if args.goal is not None:
+            from . import selection
+            if args.live_state is not None or args.command == "preflight":
+                raise Blocked("Goal selector allows no runtime metadata or live state.")
+            if args.command == "request":
+                if args.kind is not None:
+                    raise Blocked("Goal selector accepts no request-kind override.")
+                result = selection.request(args.actor, args.goal, args.input)
+            else:
+                if args.input is not None:
+                    raise Blocked("Lifecycle uses stored input; no input override.")
+                result = selection.lifecycle(args.actor, args.goal, args.command, args.id,
+                    source_sha=getattr(args, "source_sha256", None),
+                    artifact_sha=getattr(args, "artifact_sha256", None),
+                    expires=getattr(args, "expires", None), confirmation=getattr(args, "confirm", None))
+            print(json.dumps(result, indent=2))
+            return 0
         context_row = None
         if args.input is not None and not args.task:
             raise Blocked("Registered input selection requires the CSV task.")

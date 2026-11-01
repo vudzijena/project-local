@@ -217,3 +217,57 @@ inventory and checks for CONTENT REVIEW within the remaining shared Increment 2
 budget. No staging, commit or push is authorized. MASTER's bounded handoff defines
 paths/actions; preserve runtime state and approved bytes. Later Git delivery needs
 separate human approval. Earlier dated pre-acceptance records remain historical.
+
+## Increment 3 scope approved — 30 October 2026
+
+Authority/source: direct owner approval in MASTER of Design and Research's proposal
+(turn `01a18dc2-20ea-7e70-8ae9-1af7a605e4e6`). APPROVED: deterministic selection
+for the two existing tasks, permission checks first and valid approved reuse before
+new work. Rationale: advance single-entry use, reuse before computation and
+appropriate ordinary/local-AI routing without reopening candidate research.
+No prior-result and invalid/unapproved/unresolved prior-result cases must remain
+distinct; blocked work does not silently become new computation.
+
+The [Increment 3 contract](build-increment-3.md) freezes boundaries, eight acceptance
+checks, paths, owners and stop conditions. Implementation and Integration owns
+detailed work directly; MASTER coordinates and records only. New 90 shared active
+minutes including Verification/demo/reporting, checkpoint 45, hard stop 90.
+ZERO live application AI and ZERO runtime metadata calls; new summaries stop at
+the live-approval gate. No schema/dependency change, original-state rewrite,
+candidate work, installation or Git operations. A/B/C remain CLOSED; I1/I2 remain
+accepted and delivered. Original expiries/evidence remain intact. This starting
+design is still provisional; no general orchestration or full-system acceptance.
+
+## Increment 3 accepted within scope — 1 November 2026
+
+Authority/source: direct human owner acceptance in MASTER after the owner's CLI
+demonstration, Verification's recommendation and 132 author-run passing tests.
+MASTER owns this bounded acceptance reconciliation only. ACCEPTED: deterministic
+selection for the two existing tasks, permission first and eligible approved reuse
+before new work, within the [approved contract](build-increment-3.md).
+
+Verification review turn `01a19826-c794-75a2-8ccb-e4d93aaa35fe` found no code
+blocker and recommended technical readiness pending owner demonstration/decision;
+it reviewed the 132-test evidence without rerunning tests and independently checked
+139 protected hashes and implementation/test identities. The owner's current
+report confirms denial, unknown-goal clarification and expired CSV and summary/
+context blocking; expired CSV produced no regeneration. Owner observations were
+not independently replayed. Positive new-work branches remain isolated-test
+evidence, with simulated approvals distinct from owner authority; no new live
+summary is demonstrated or authorized. Historical native approved CSV reuse
+remains dated evidence, not currently valid approval.
+
+See [readiness](../../evidence/increment-3/readiness.md) and the
+[acceptance checkpoint](../../progress/README.md#increment-3-accepted-within-scope--1-november-2026)
+for observer, branch-coverage, preservation and budget limits. Original I1 expiry
+`2026-10-30T14:00:03.220317Z` and I2 expiry `2026-10-31T15:23:04.327618Z` are
+unchanged; no approval/state/artifact is renewed or rewritten. Preserve prior
+history, failures, fences, evidence and unresolved gates. A/B/C remain CLOSED;
+the Python/SQLite design remains provisional and the full system unaccepted.
+
+The next handoff is bounded Repository and Delivery inventory/content preparation,
+subject to separate owner assignment and remaining-time reconciliation. This
+decision authorizes no implementation, live AI/runtime metadata or Git operations;
+MASTER records and coordinates only. The shared allowance remains 90 minutes,
+checkpoint 45, with 32 recorded after this reconciliation and at most 58 remaining
+less unrecorded human/other active effort; no fresh allowance follows acceptance.

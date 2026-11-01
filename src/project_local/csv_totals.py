@@ -95,10 +95,15 @@ def calculate(rows):
 
 
 class CsvApp(App):
+    @property
+    def state_root(self):
+        # Default I2 boundary; the internal I3 subclass supplies its assigned root.
+        return WORK
+
     def __init__(self, work=WORK, clock=utcnow, *, create=False, readonly=False):
         work = Path(work).resolve()
-        if not work.is_relative_to(WORK.resolve()):
-            raise Blocked("CSV state must remain under isolated increment-2 state.")
+        if not work.is_relative_to(self.state_root.resolve()):
+            raise Blocked("CSV state must remain under its assigned isolated state root.")
         self.input_id = "supplies-v1"
         fresh = not (work / "state.sqlite3").exists()
         if fresh and (not create or readonly):

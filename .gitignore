@@ -122,3 +122,6 @@ Desktop.ini
 !/evidence/build/increment-1/artifacts/
 /evidence/build/increment-1/artifacts/*
 !/evidence/build/increment-1/artifacts/c997126d-c637-4049-94d5-a9020c9753e0.v1.md
+
+# Historical I3 runtime-file hash inventory stays local; share reviewed summary only.
+/evidence/increment-3/preservation-baseline.json
