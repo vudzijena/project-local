@@ -1,0 +1,589 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-02",
+  "state": "I5 accepted; fourteen-path package including owner-authorized two-document I4 closure annex; CONTENT REVIEW",
+  "baseline_head": "9c3784f528fa9eedaac7204b8fe8194d60c8bb9c",
+  "attribution": {
+    "author": "Implementation and Integration ran tests and interrupted isolated children; simulated approvals do not approve real artifacts",
+    "verification": "MASTER records review 01a19db1-84f5-73b2-9157-b1e2a3b94bdc in chat 01a166a1-c341-7503-8891-4c564a96a9f4: independently checked identities, 204 hashes and capture consistency; no test rerun or independent interruption",
+    "human_owner": "accepted bounded I5; no separate runtime demonstration or actual artifact approval claimed",
+    "delivery": "read-only source/capture/hash/AST/preservation/exclusion checks; selected safe projection; no app import, execution, tests or DB query; no independent reproduction"
+  },
+  "author_runs": [
+    {
+      "file": ".local/project-local/increment-5/full-regression-final.txt",
+      "sha256": "38dc038347fbe1af717ced04cb6127baff128d33e1ca30743d07878a6aacd494",
+      "result": "155 PASS / 15.436s; 132 existing +23 I5"
+    },
+    {
+      "file": ".local/project-local/increment-5/real-child-final.txt",
+      "sha256": "2f6b5c05a1758f428372ba143ecb77febc5a9fb0a668c8be66a9850050465636",
+      "result": "2 affected real-child PASS / 5.251s after test-only capture/assertion additions"
+    }
+  ],
+  "code_working_sha256": {
+    "src/project_local/__main__.py": "6d00cb962b8123095d7ad66129f13d89ddfc5fbc63ab7cddcbb62d0808b5dec7",
+    "src/project_local/checkpoint.py": "e26943332774cdd22a59cc43f280b8ee71a41924e29a8aa29fc7ec4d1ff3b22c",
+    "tests/project_local/checkpoint_worker.py": "051fc7476aca097e225b1b0fd94c1f7744c1e8ed4b6b9235a7b5ed0c0614fa3e",
+    "tests/project_local/test_checkpoint.py": "2ba36daccf0c9dab892105ab832dc87f49fe11fdd74745d87839dafba5d68229"
+  },
+  "child_observations": [
+    {
+      "boundary": "checkpoint_persisted",
+      "writer_pid": 3848,
+      "alive_before_kill": true,
+      "writer_exit_after_kill": 1,
+      "recovery_pid": 26788,
+      "task_id": "45b46d67-e879-48d2-8acf-0fa4df61db29",
+      "checkpoint_artifact_utf8": "item,quantity,unit_price,line_total\nnotebooks,3,4.50,13.50\npens,10,1.20,12.00\nfolders,2,3.00,6.00\nTOTAL,,,31.50\n",
+      "published_artifact_utf8": "item,quantity,unit_price,line_total\nnotebooks,3,4.50,13.50\npens,10,1.20,12.00\nfolders,2,3.00,6.00\nTOTAL,,,31.50\n",
+      "checkpoint_artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+      "checkpoint_metadata": {
+        "artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+        "binding": {
+          "actor": "alice",
+          "arithmetic": "Decimal",
+          "artifact_version": 1,
+          "checkpoint_version": 1,
+          "format": "csv",
+          "input_id": "supplies-v1",
+          "policy_version": "fictional-alice-csv-only-v1",
+          "processing_route": "ordinary-python-decimal",
+          "processor_version": "decimal-csv-totals-v1",
+          "purpose": "csv-totals-review",
+          "recovery_route": "supplies-checkpoint-v1",
+          "scope": "alice-only",
+          "source_sha256": "0ae2ed0ea7407b93f46f9af69d7487abe89fa06033633d7f9ba49a08e2da579c",
+          "source_version": "SYNTHETIC-SUPPLIES-V1",
+          "task": "csv-totals"
+        },
+        "bytes": 112,
+        "checkpoint_version": 1,
+        "id": "45b46d67-e879-48d2-8acf-0fa4df61db29"
+      },
+      "checkpoint_metadata_sha256": "a0eae17258ae76bdd690d88b2cb307a828120c70dc672d51051d5d007f470564",
+      "stored_after_recovery": {
+        "approval": null,
+        "dispatches": 0,
+        "id": "45b46d67-e879-48d2-8acf-0fa4df61db29",
+        "responses": 0,
+        "status": "draft"
+      },
+      "active_contenders": [
+        {
+          "audit": {
+            "ai_network_calls": {
+              "HTTPConnection": 0,
+              "OllamaClient": 0,
+              "SubstituteClient": 0,
+              "create_connection": 0,
+              "exchange": 0,
+              "preflight": 0
+            },
+            "calculations": 0,
+            "pid": 5452,
+            "protected_reads": 0,
+            "publications": 0,
+            "store_openings": 0
+          },
+          "pid": 5452,
+          "result": {
+            "reason": "Task writer active; no new work or recovery permitted.",
+            "status": "blocked"
+          }
+        },
+        {
+          "audit": {
+            "ai_network_calls": {
+              "HTTPConnection": 0,
+              "OllamaClient": 0,
+              "SubstituteClient": 0,
+              "create_connection": 0,
+              "exchange": 0,
+              "preflight": 0
+            },
+            "calculations": 0,
+            "pid": 22884,
+            "protected_reads": 0,
+            "publications": 0,
+            "store_openings": 0
+          },
+          "pid": 22884,
+          "result": {
+            "reason": "Task writer active; no new work or recovery permitted.",
+            "status": "blocked"
+          }
+        }
+      ],
+      "recovery_audit": {
+        "ai_network_calls": {
+          "HTTPConnection": 0,
+          "OllamaClient": 0,
+          "SubstituteClient": 0,
+          "create_connection": 0,
+          "exchange": 0,
+          "preflight": 0
+        },
+        "calculations": 0,
+        "pid": 26788,
+        "protected_reads": 1,
+        "publications": 1,
+        "store_openings": 1
+      },
+      "idempotent_audit": {
+        "ai_network_calls": {
+          "HTTPConnection": 0,
+          "OllamaClient": 0,
+          "SubstituteClient": 0,
+          "create_connection": 0,
+          "exchange": 0,
+          "preflight": 0
+        },
+        "calculations": 0,
+        "pid": 11692,
+        "protected_reads": 2,
+        "publications": 0,
+        "store_openings": 1
+      },
+      "events": [
+        {
+          "entries": [
+            "preflight",
+            "OllamaClient",
+            "SubstituteClient",
+            "exchange",
+            "HTTPConnection",
+            "create_connection"
+          ],
+          "event": "guards_installed",
+          "pid": 3848
+        },
+        {
+          "event": "calculate",
+          "pid": 3848
+        },
+        {
+          "artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+          "event": "paused",
+          "id": "45b46d67-e879-48d2-8acf-0fa4df61db29",
+          "phase": "checkpoint_persisted",
+          "pid": 3848
+        },
+        {
+          "entries": [
+            "preflight",
+            "OllamaClient",
+            "SubstituteClient",
+            "exchange",
+            "HTTPConnection",
+            "create_connection"
+          ],
+          "event": "guards_installed",
+          "pid": 5452
+        },
+        {
+          "entries": [
+            "preflight",
+            "OllamaClient",
+            "SubstituteClient",
+            "exchange",
+            "HTTPConnection",
+            "create_connection"
+          ],
+          "event": "guards_installed",
+          "pid": 22884
+        },
+        {
+          "entries": [
+            "preflight",
+            "OllamaClient",
+            "SubstituteClient",
+            "exchange",
+            "HTTPConnection",
+            "create_connection"
+          ],
+          "event": "guards_installed",
+          "pid": 26788
+        },
+        {
+          "event": "publish",
+          "pid": 26788
+        },
+        {
+          "entries": [
+            "preflight",
+            "OllamaClient",
+            "SubstituteClient",
+            "exchange",
+            "HTTPConnection",
+            "create_connection"
+          ],
+          "event": "guards_installed",
+          "pid": 11692
+        }
+      ],
+      "source_capture": ".local/project-local/increment-5/interruption-checkpoint_persisted-3848.json",
+      "source_capture_sha256": "93470d10f85e92d89ed6618564190efbe80ed4175a5bef83324ab87c79b6c876",
+      "recovery_action": "published_checkpoint_bytes",
+      "idempotent_action": "already_complete",
+      "result_approved": false,
+      "persisted_calculations": 1,
+      "idempotent_snapshot_unchanged": "author assertion in inspected test; capture does not contain full snapshots",
+      "killed_writer_final_audit": "not available; persisted guards/events only"
+    },
+    {
+      "boundary": "published",
+      "writer_pid": 39156,
+      "alive_before_kill": true,
+      "writer_exit_after_kill": 1,
+      "recovery_pid": 29036,
+      "task_id": "958ee1ef-3bef-41d5-a463-32a5664972f0",
+      "checkpoint_artifact_utf8": "item,quantity,unit_price,line_total\nnotebooks,3,4.50,13.50\npens,10,1.20,12.00\nfolders,2,3.00,6.00\nTOTAL,,,31.50\n",
+      "published_artifact_utf8": "item,quantity,unit_price,line_total\nnotebooks,3,4.50,13.50\npens,10,1.20,12.00\nfolders,2,3.00,6.00\nTOTAL,,,31.50\n",
+      "checkpoint_artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+      "checkpoint_metadata": {
+        "artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+        "binding": {
+          "actor": "alice",
+          "arithmetic": "Decimal",
+          "artifact_version": 1,
+          "checkpoint_version": 1,
+          "format": "csv",
+          "input_id": "supplies-v1",
+          "policy_version": "fictional-alice-csv-only-v1",
+          "processing_route": "ordinary-python-decimal",
+          "processor_version": "decimal-csv-totals-v1",
+          "purpose": "csv-totals-review",
+          "recovery_route": "supplies-checkpoint-v1",
+          "scope": "alice-only",
+          "source_sha256": "0ae2ed0ea7407b93f46f9af69d7487abe89fa06033633d7f9ba49a08e2da579c",
+          "source_version": "SYNTHETIC-SUPPLIES-V1",
+          "task": "csv-totals"
+        },
+        "bytes": 112,
+        "checkpoint_version": 1,
+        "id": "958ee1ef-3bef-41d5-a463-32a5664972f0"
+      },
+      "checkpoint_metadata_sha256": "91fefd69110299b2a62d2192997761879fdc4d6419a4bca93d9829fc4b9f4bd1",
+      "stored_after_recovery": {
+        "approval": null,
+        "dispatches": 0,
+        "id": "958ee1ef-3bef-41d5-a463-32a5664972f0",
+        "responses": 0,
+        "status": "draft"
+      },
+      "active_contenders": [
+        {
+          "audit": {
+            "ai_network_calls": {
+              "HTTPConnection": 0,
+              "OllamaClient": 0,
+              "SubstituteClient": 0,
+              "create_connection": 0,
+              "exchange": 0,
+              "preflight": 0
+            },
+            "calculations": 0,
+            "pid": 23644,
+            "protected_reads": 0,
+            "publications": 0,
+            "store_openings": 0
+          },
+          "pid": 23644,
+          "result": {
+            "reason": "Task writer active; no new work or recovery permitted.",
+            "status": "blocked"
+          }
+        },
+        {
+          "audit": {
+            "ai_network_calls": {
+              "HTTPConnection": 0,
+              "OllamaClient": 0,
+              "SubstituteClient": 0,
+              "create_connection": 0,
+              "exchange": 0,
+              "preflight": 0
+            },
+            "calculations": 0,
+            "pid": 16432,
+            "protected_reads": 0,
+            "publications": 0,
+            "store_openings": 0
+          },
+          "pid": 16432,
+          "result": {
+            "reason": "Task writer active; no new work or recovery permitted.",
+            "status": "blocked"
+          }
+        }
+      ],
+      "recovery_audit": {
+        "ai_network_calls": {
+          "HTTPConnection": 0,
+          "OllamaClient": 0,
+          "SubstituteClient": 0,
+          "create_connection": 0,
+          "exchange": 0,
+          "preflight": 0
+        },
+        "calculations": 0,
+        "pid": 29036,
+        "protected_reads": 2,
+        "publications": 0,
+        "store_openings": 1
+      },
+      "idempotent_audit": {
+        "ai_network_calls": {
+          "HTTPConnection": 0,
+          "OllamaClient": 0,
+          "SubstituteClient": 0,
+          "create_connection": 0,
+          "exchange": 0,
+          "preflight": 0
+        },
+        "calculations": 0,
+        "pid": 37816,
+        "protected_reads": 2,
+        "publications": 0,
+        "store_openings": 1
+      },
+      "events": [
+        {
+          "entries": [
+            "preflight",
+            "OllamaClient",
+            "SubstituteClient",
+            "exchange",
+            "HTTPConnection",
+            "create_connection"
+          ],
+          "event": "guards_installed",
+          "pid": 39156
+        },
+        {
+          "event": "calculate",
+          "pid": 39156
+        },
+        {
+          "event": "publish",
+          "pid": 39156
+        },
+        {
+          "artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+          "event": "paused",
+          "id": "958ee1ef-3bef-41d5-a463-32a5664972f0",
+          "phase": "published",
+          "pid": 39156
+        },
+        {
+          "entries": [
+            "preflight",
+            "OllamaClient",
+            "SubstituteClient",
+            "exchange",
+            "HTTPConnection",
+            "create_connection"
+          ],
+          "event": "guards_installed",
+          "pid": 23644
+        },
+        {
+          "entries": [
+            "preflight",
+            "OllamaClient",
+            "SubstituteClient",
+            "exchange",
+            "HTTPConnection",
+            "create_connection"
+          ],
+          "event": "guards_installed",
+          "pid": 16432
+        },
+        {
+          "entries": [
+            "preflight",
+            "OllamaClient",
+            "SubstituteClient",
+            "exchange",
+            "HTTPConnection",
+            "create_connection"
+          ],
+          "event": "guards_installed",
+          "pid": 29036
+        },
+        {
+          "entries": [
+            "preflight",
+            "OllamaClient",
+            "SubstituteClient",
+            "exchange",
+            "HTTPConnection",
+            "create_connection"
+          ],
+          "event": "guards_installed",
+          "pid": 37816
+        }
+      ],
+      "source_capture": ".local/project-local/increment-5/interruption-published-39156.json",
+      "source_capture_sha256": "b405da9fb6ae4aefaa3e6a6aaec1c8ef5898323e39f18b00c483db1ad50a5964",
+      "recovery_action": "matched_published_output",
+      "idempotent_action": "already_complete",
+      "result_approved": false,
+      "persisted_calculations": 1,
+      "idempotent_snapshot_unchanged": "author assertion in inspected test; capture does not contain full snapshots",
+      "killed_writer_final_audit": "not available; persisted guards/events only"
+    }
+  ],
+  "preservation": {
+    "author_historical": "204/204 protected hashes; independently checked by Verification as recorded by MASTER",
+    "delivery_current_vs_author_baseline": {
+      "unchanged": 202,
+      "changed": [
+        "docs/architecture/decisions.md",
+        "progress/README.md"
+      ],
+      "explanation": "later reviewed MASTER I4 closure/I5 scope and acceptance records; not runtime drift"
+    },
+    "runtime_inventories": {
+      "1": {
+        "files": 36,
+        "unchanged": 36,
+        "added": 0,
+        "removed": 0,
+        "method": "known fictional runtime bytes hashed only; no database opened/queried or runtime contents copied"
+      },
+      "2": {
+        "files": 23,
+        "unchanged": 23,
+        "added": 0,
+        "removed": 0,
+        "method": "known fictional runtime bytes hashed only; no database opened/queried or runtime contents copied"
+      },
+      "3": {
+        "files": 14,
+        "unchanged": 14,
+        "added": 0,
+        "removed": 0,
+        "method": "known fictional runtime bytes hashed only; no database opened/queried or runtime contents copied"
+      },
+      "4": {
+        "files": 41,
+        "unchanged": 41,
+        "added": 0,
+        "removed": 0,
+        "method": "known fictional runtime bytes hashed only; no database opened/queried or runtime contents copied"
+      }
+    }
+  },
+  "checks": {
+    "code_identities": "4/4 matched author identities",
+    "python_ast": "4 parsed; 23 new test methods; no execution",
+    "capture_relations": "2/2 body, canonical metadata, identity, draft/NULL approval, active contenders, event and audit relations passed",
+    "author_output": "retained final full and targeted summaries inspected, not rerun",
+    "negative_exclusion_probes": [
+      ".local/project-local/increment-5/state.sqlite3",
+      ".local/project-local/increment-4/friend-copy-2026-11-01.zip",
+      "evidence/increment-5/state.sqlite3",
+      "evidence/increment-5/state.sqlite3-wal",
+      "evidence/increment-5/state.sqlite3-shm",
+      "evidence/increment-5/application.log",
+      "evidence/increment-5/raw.zip",
+      "evidence/increment-5/.env",
+      "evidence/increment-5/credentials/private.key",
+      "evidence/increment-5/__pycache__/checkpoint.pyc",
+      "candidate-c/state.db",
+      "models/private.gguf",
+      "presentation/private.pptx",
+      "evidence/raw/capture.json",
+      "evidence/increment-5/runtime/state.json"
+    ],
+    "negative_exclusion_result": "15/15 ignored",
+    "git_diff_check": "passed at preparation",
+    "index": "empty and byte-identical to starting index",
+    "received_files_preserved": "117/117 at preparation baseline, including 11 original eligible changes and retained I5 evidence; no received bytes edited",
+    "local_links": {
+      "checked": 60,
+      "anchors": 7,
+      "missing": 0,
+      "fresh_checkout_deferred_dependencies": 0,
+      "method": "each local link target belongs to baseline tracked files or the exact fourteen-path manifest"
+    },
+    "new_sharing_content": "UTF8/JSON, NUL, trailing whitespace and path/credential-pattern checks passed; manual selected fictional-field review",
+    "scope": "14 exact paths: 12 I5/shared +2 labelled I4 closure annex; 4 modified +10 untracked; no other eligible paths",
+    "working_repository_hashes": "13/13 payload working and expected repository identities checked; manifest self excluded",
+    "historical_absolute_paths": "3 prior cwd examples in received source README retained; new packaging records contain none"
+  },
+  "limits": [
+    "current Windows laptop; one task; cooperating commands; two declared interruption windows",
+    "No power-loss/disk durability, distributed fencing, general stale workers/noncooperating edits or host-wide containment",
+    "Killed writer final counters unavailable; persisted guard/events only",
+    "Initial failed focused run full output not retained; readiness preserves thirteen errors and fixes",
+    "No independent human reproduction; I4 closed with limitations/not passed, execution conflicts and effort unresolved",
+    "No renewed prior approvals or artifact approval; recovered outputs unapproved",
+    "Raw databases/state/logs/captures/maps/archives excluded; selected fictional observations only"
+  ],
+  "budget": {
+    "starting_recorded_minutes": 44,
+    "annex_charge_minutes": 5,
+    "total_recorded_minutes": 49,
+    "at_most_remaining_minutes": 71,
+    "checkpoint": 60,
+    "hard_stop": 120,
+    "checkpoint_after_further_recorded_minutes": 11,
+    "uncertainty": "less unrecorded human/other active effort; I4 unresolved ledger separate",
+    "charge_includes": "inspection, annex packaging, checks and report through 20:15:35 UTC; charge excess if exceeded"
+  },
+  "scope_history": [
+    {
+      "state": "initial twelve-path proposal",
+      "finding": "Two mixed status/decision payloads contain I4 closure and reference two untracked I4-only documents. Decide separate I4 delivery or expressly approved closure annex before staging."
+    },
+    {
+      "state": "owner approved annex on 2 November 2026",
+      "decision": "Add only docs/architecture/build-increment-4.md and evidence/increment-4/readiness.md as unchanged closure annex; existing mixed I4/I5 progress/decisions included. No additional I4 raw/runtime evidence."
+    }
+  ],
+  "I4_closure_annex": {
+    "paths": [
+      "docs/architecture/build-increment-4.md",
+      "evidence/increment-4/readiness.md"
+    ],
+    "status": "CLOSED WITH LIMITATIONS / NOT PASSED",
+    "independent_human_reproduction": "UNMET",
+    "treatment": "unchanged original historical documents; later closure in progress/decisions; no rerun or additional raw/runtime evidence"
+  },
+  "budget_history": [
+    {
+      "starting_recorded_minutes": 36,
+      "delivery_charge_minutes": 8,
+      "total_recorded_minutes": 44,
+      "at_most_remaining_minutes": 76,
+      "checkpoint": 60,
+      "hard_stop": 120,
+      "checkpoint_after_further_recorded_minutes": 16,
+      "uncertainty": "less unrecorded human/other active effort; I4 unresolved ledger separate",
+      "charge_includes": "reading, review, packaging, checks and final report through 19:42:42 UTC; charge excess if exceeded"
+    }
+  ],
+  "annex_preparation_checks": {
+    "exact_paths": 14,
+    "modified": 4,
+    "untracked": 10,
+    "staged": 0,
+    "working_and_expected_repository_payload_hashes": "13/13 matched; manifest self excluded",
+    "known_starting_files": 259,
+    "unchanged_except_three_packaging_records": 256,
+    "annex_document_bytes": "both unchanged from previously reviewed identities",
+    "runtime": "all known I1–I5 runtime bytes preserved; I1–I4 inventory counts 36/23/14/41 unchanged",
+    "negative_ignore_probes": "15/15 passed",
+    "git_diff_check": "passed",
+    "index": "empty and byte-identical; no writes",
+    "only_changed_by_delivery_this_turn": [
+      "evidence/increment-5/delivery-proposal-2026-11-02.md",
+      "evidence/increment-5/reviewed-evidence.json",
+      "evidence/increment-5/sharing-manifest.json"
+    ],
+    "application_tests_and_runtime_calls": "none"
+  }
+}

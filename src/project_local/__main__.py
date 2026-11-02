@@ -23,12 +23,14 @@ def main(argv=None):
     mode.add_argument("--release", choices=(QWEN25_RELEASE_ID,), help="fixed offline real-result lifecycle; never generation")
     mode.add_argument("--task", choices=("csv-totals",), help="registered Decimal CSV task; no AI")
     mode.add_argument("--goal", help="exact supported goal; reuse first, then deterministic route selection")
+    mode.add_argument("--checkpoint-csv", action="store_true", help="isolated Windows CSV checkpoint/recovery; no AI")
     parser.add_argument("--input", help="CSV request only: supplies-v1 or malformed-v1; never a file path")
     parser.add_argument("--live-state", type=Path, help="separate live-* state directory under increment-1")
     commands = parser.add_subparsers(dest="command", required=True)
     request = commands.add_parser("request")
     request.add_argument("--kind")
     commands.add_parser("preflight")
+    commands.add_parser("recover")
     for command in ("review", "repeat", "status", "revoke", "approve"):
         sub = commands.add_parser(command)
         sub.add_argument("id")
@@ -38,7 +40,7 @@ def main(argv=None):
             sub.add_argument("--expires", required=True)
             sub.add_argument("--confirm", required=True)
     args = parser.parse_args(argv)
-    if args.command == "request" and args.kind is None and args.goal is None:
+    if args.command == "request" and args.kind is None and args.goal is None and not args.checkpoint_csv:
         args.kind = "csv-totals" if args.task else "summary"
     input_id = "supplies-v1" if args.input is None else args.input
     app = None
@@ -46,6 +48,23 @@ def main(argv=None):
         # Fail denied profiles before even opening metadata.
         if args.actor != "alice":
             raise Blocked("Denied: missing or unauthorized fictional profile.")
+        if args.command == "recover" and not args.checkpoint_csv:
+            raise Blocked("Explicit recovery requires isolated --checkpoint-csv mode.")
+        if args.checkpoint_csv:
+            from .checkpoint import Recovery
+            if args.live_state is not None or args.command == "preflight":
+                raise Blocked("Checkpoint mode permits no live state or runtime metadata.")
+            if args.command == "request":
+                if args.kind is not None or args.input not in (None, "supplies-v1"):
+                    raise Blocked("Checkpoint request permits only fixed supplies-v1, no kind override.")
+            elif args.input is not None:
+                raise Blocked("Checkpoint lifecycle uses fixed stored input, no override.")
+            approval = ({"source_sha": args.source_sha256, "artifact_sha": args.artifact_sha256,
+                         "expires": args.expires, "confirmation": args.confirm}
+                        if args.command == "approve" else {})
+            result = Recovery().execute(args.actor, args.command, getattr(args, "id", None), **approval)
+            print(json.dumps(result, indent=2))
+            return 0
         if args.goal is not None:
             from . import selection
             if args.live_state is not None or args.command == "preflight":

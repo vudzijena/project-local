@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-02",
+  "state": "fourteen-path CONTENT REVIEW; two-document I4 closure annex explicitly owner-authorized",
+  "baseline_head": "9c3784f528fa9eedaac7204b8fe8194d60c8bb9c",
+  "branch": "main",
+  "authority": "Human authorized Repository and Delivery preparation and two-document I4 closure annex only; no implementation/staging/commit/push",
+  "counts": {
+    "payload_paths_including_manifest": 14,
+    "modified": 4,
+    "new": 10,
+    "hashed_payloads_excluding_self": 13,
+    "I5_and_shared_paths": 12,
+    "I4_closure_annex_paths": 2,
+    "total_eligible_working_changes_expected": 14
+  },
+  "hash_policy": "Working bytes preserved. Existing text attributes normalize CRLF to LF; expected repository SHA256/size and Git blob OID checked read-only using git hash-object without -w. Own size/hash omitted; external manifest SHA256 reported at handoff. No staged-tree claim.",
+  "files": [
+    {
+      "path": "docs/architecture/build-increment-4.md",
+      "working_bytes": 4586,
+      "working_sha256": "2225aeb4e8e851c31b465d6cf969b36bc264a996cb1f1baab6bc9c1c7af91a08",
+      "purpose": "I4 original contract; unchanged historical document; CLOSED WITH LIMITATIONS / NOT PASSED; independent human reproduction UNMET",
+      "scope": "I4 closure annex",
+      "git_status": "??",
+      "expected_repository_bytes": 4586,
+      "expected_repository_sha256": "2225aeb4e8e851c31b465d6cf969b36bc264a996cb1f1baab6bc9c1c7af91a08",
+      "expected_git_blob_oid": "492d3154d6d417bbbb00c269f2dd5b7bada081e0"
+    },
+    {
+      "path": "docs/architecture/build-increment-5.md",
+      "purpose": "Frozen eight-check I5 contract and author mapping/history; unchanged received bytes",
+      "scope": "I5",
+      "git_status": "??",
+      "working_bytes": 10870,
+      "working_sha256": "7a528a60d10362db075dc1b13a5b12ecae6f423c8b53913d5ab8f17089ab496e",
+      "expected_repository_bytes": 10870,
+      "expected_repository_sha256": "7a528a60d10362db075dc1b13a5b12ecae6f423c8b53913d5ab8f17089ab496e",
+      "expected_git_blob_oid": "bf5c84348d77d18aeb80304ad510745e6a28c7d3"
+    },
+    {
+      "path": "docs/architecture/decisions.md",
+      "purpose": "Mixed MASTER I4 closure and I5 scope/acceptance; I4 closure context expressly authorized by owner",
+      "scope": "shared I5 acceptance and owner-authorized I4 closure context",
+      "git_status": "M",
+      "working_bytes": 26368,
+      "working_sha256": "46e770936a545647c9766af60f1aceeaa182d6b9d70da84dde3c68a044d5d2b4",
+      "expected_repository_bytes": 26368,
+      "expected_repository_sha256": "46e770936a545647c9766af60f1aceeaa182d6b9d70da84dde3c68a044d5d2b4",
+      "expected_git_blob_oid": "d8d685e5bf364251250efef4cc5405d1e4e41c7f"
+    },
+    {
+      "path": "evidence/increment-4/readiness.md",
+      "working_bytes": 12350,
+      "working_sha256": "5b57bba8870fe8e1d8d36336b1aae0e3005770c867fc73e644d09d80668ddc89",
+      "purpose": "I4 original preparation/macOS report; unchanged historical document; CLOSED WITH LIMITATIONS / NOT PASSED; independent human reproduction UNMET",
+      "scope": "I4 closure annex",
+      "git_status": "??",
+      "expected_repository_bytes": 12350,
+      "expected_repository_sha256": "5b57bba8870fe8e1d8d36336b1aae0e3005770c867fc73e644d09d80668ddc89",
+      "expected_git_blob_oid": "97cb34446e9635cd3cc17f281ab62ed9047d857d"
+    },
+    {
+      "path": "evidence/increment-5/delivery-proposal-2026-11-02.md",
+      "purpose": "Owner-authorized annex scope, content-review handoff, preservation/exclusion and budget",
+      "scope": "I5",
+      "git_status": "??",
+      "working_bytes": 14610,
+      "working_sha256": "dae48a9d2395533d7131d5d4fe6841170e484c7dd9c17c8a69f4fdcc9b4cf98c",
+      "expected_repository_bytes": 14610,
+      "expected_repository_sha256": "dae48a9d2395533d7131d5d4fe6841170e484c7dd9c17c8a69f4fdcc9b4cf98c",
+      "expected_git_blob_oid": "a5a2c09efc8e3d7e714afc006deada5cffcb8569"
+    },
+    {
+      "path": "evidence/increment-5/readiness.md",
+      "purpose": "Received author execution/failure/repair/preservation history",
+      "scope": "I5",
+      "git_status": "??",
+      "working_bytes": 14019,
+      "working_sha256": "672e67d847ffe0156febde32462507f172f2c38037c2a6a5590db379fa942d11",
+      "expected_repository_bytes": 14019,
+      "expected_repository_sha256": "672e67d847ffe0156febde32462507f172f2c38037c2a6a5590db379fa942d11",
+      "expected_git_blob_oid": "d3a0c025f61f0e37918cb4e1e1486f94cfb585db"
+    },
+    {
+      "path": "evidence/increment-5/reviewed-evidence.json",
+      "purpose": "Delivery safe selected fictional child evidence, observer attribution and checks",
+      "scope": "I5",
+      "git_status": "??",
+      "working_bytes": 21895,
+      "working_sha256": "4e233dc4dbdd368184e54a798f7c72ac7072bb0abb01271a2f1553eca3d1d4b2",
+      "expected_repository_bytes": 21895,
+      "expected_repository_sha256": "4e233dc4dbdd368184e54a798f7c72ac7072bb0abb01271a2f1553eca3d1d4b2",
+      "expected_git_blob_oid": "79c0e9ed75931a6fc5fd52f6fe65ba8bb1b28a6b"
+    },
+    {
+      "path": "evidence/increment-5/sharing-manifest.json",
+      "purpose": "Exact fourteen-path inventory including labelled two-document I4 closure annex; own hash/size omitted",
+      "scope": "I5",
+      "git_status": "??"
+    },
+    {
+      "path": "progress/README.md",
+      "purpose": "Mixed MASTER I4 closure and I5 acceptance/current status; I4 closure context expressly authorized by owner",
+      "scope": "shared I5 acceptance and owner-authorized I4 closure context",
+      "git_status": "M",
+      "working_bytes": 28953,
+      "working_sha256": "53628ab6e4bab12d874d67fd422a6dea8cff72ceaa04c68a6d2ce11e3d1e3331",
+      "expected_repository_bytes": 28953,
+      "expected_repository_sha256": "53628ab6e4bab12d874d67fd422a6dea8cff72ceaa04c68a6d2ce11e3d1e3331",
+      "expected_git_blob_oid": "c41aed7876a970f0cff2a265ae52c5b9be5a0a0c"
+    },
+    {
+      "path": "src/project_local/README.md",
+      "purpose": "Received I5 operator instructions; pre-acceptance wording retained as history",
+      "scope": "I5",
+      "git_status": "M",
+      "working_bytes": 24614,
+      "working_sha256": "4e80592564d91278b8d73ae0cffac784dae880d93303464c9751ddc72f6c5a64",
+      "expected_repository_bytes": 24614,
+      "expected_repository_sha256": "4e80592564d91278b8d73ae0cffac784dae880d93303464c9751ddc72f6c5a64",
+      "expected_git_blob_oid": "2d80877f2e3902164d2850f961cda63a1a909a50"
+    },
+    {
+      "path": "src/project_local/__main__.py",
+      "purpose": "Accepted I5 CLI integration; no Delivery changes",
+      "scope": "I5",
+      "git_status": "M",
+      "working_bytes": 8646,
+      "working_sha256": "6d00cb962b8123095d7ad66129f13d89ddfc5fbc63ab7cddcbb62d0808b5dec7",
+      "expected_repository_bytes": 8646,
+      "expected_repository_sha256": "6d00cb962b8123095d7ad66129f13d89ddfc5fbc63ab7cddcbb62d0808b5dec7",
+      "expected_git_blob_oid": "676b62931126923bf940f343f5e087ad39274244"
+    },
+    {
+      "path": "src/project_local/checkpoint.py",
+      "purpose": "Accepted isolated Windows checkpoint/recovery implementation; no Delivery changes",
+      "scope": "I5",
+      "git_status": "??",
+      "working_bytes": 13985,
+      "working_sha256": "e26943332774cdd22a59cc43f280b8ee71a41924e29a8aa29fc7ec4d1ff3b22c",
+      "expected_repository_bytes": 13985,
+      "expected_repository_sha256": "e26943332774cdd22a59cc43f280b8ee71a41924e29a8aa29fc7ec4d1ff3b22c",
+      "expected_git_blob_oid": "75ef478b459a8dc3ca2e1462d0f7069fc48ec7e9"
+    },
+    {
+      "path": "tests/project_local/checkpoint_worker.py",
+      "purpose": "Author private guarded real-child fault fixture",
+      "scope": "I5",
+      "git_status": "??",
+      "working_bytes": 3816,
+      "working_sha256": "051fc7476aca097e225b1b0fd94c1f7744c1e8ed4b6b9235a7b5ed0c0614fa3e",
+      "expected_repository_bytes": 3816,
+      "expected_repository_sha256": "051fc7476aca097e225b1b0fd94c1f7744c1e8ed4b6b9235a7b5ed0c0614fa3e",
+      "expected_git_blob_oid": "8e54176d08c2c28703718c03911fc896c5179058"
+    },
+    {
+      "path": "tests/project_local/test_checkpoint.py",
+      "purpose": "23 author tests; actual child interruptions separate from simulated negatives/approvals",
+      "scope": "I5",
+      "git_status": "??",
+      "working_bytes": 22722,
+      "working_sha256": "2ba36daccf0c9dab892105ab832dc87f49fe11fdd74745d87839dafba5d68229",
+      "expected_repository_bytes": 22722,
+      "expected_repository_sha256": "2ba36daccf0c9dab892105ab832dc87f49fe11fdd74745d87839dafba5d68229",
+      "expected_git_blob_oid": "8fdf8550371266ecb5e135d9fc567c97d07c0490"
+    }
+  ],
+  "excluded": "No runtime DB/WAL/SHM, raw state/logs/captures/maps, archives, operator attachments, secrets, models or install material. No ignored file force-added.",
+  "scope_history": [
+    {
+      "state": "initial twelve-path provisional manifest",
+      "finding": "Mixed progress/decision files include reviewed I4 closure; their links require deferred I4 docs on fresh checkout. Owner must decide scope before delivery."
+    },
+    {
+      "state": "superseded by direct owner annex authorization",
+      "finding": "Two I4 documents now explicit payloads; no remaining deferred I4 document, raw evidence or runtime inclusion."
+    }
+  ],
+  "I4_closure_annex": {
+    "paths": [
+      "docs/architecture/build-increment-4.md",
+      "evidence/increment-4/readiness.md"
+    ],
+    "status": "CLOSED WITH LIMITATIONS / NOT PASSED",
+    "independent_human_reproduction": "UNMET",
+    "additional_I4_runtime_or_raw_evidence": false
+  }
+}

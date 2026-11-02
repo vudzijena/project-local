@@ -16,6 +16,81 @@ assigned; stop for human CONTENT REVIEW, without execution or Git delivery.
 
 ---
 
+# Increment 5: isolated Windows CSV checkpoint recovery (pending review)
+
+This new explicit mode does not alter accepted I1–I3 stores. I4 remains CLOSED
+WITH LIMITATIONS / NOT PASSED; this is not independent human reproduction.
+Use existing Python from repository root, current Windows laptop only. Fixed
+supplies-v1 input, one task/store under `.local/project-local/increment-5/supplies-v1`.
+No arbitrary path/model/processor selection or AI/runtime metadata calls.
+
+```powershell
+python -B -m src.project_local --actor alice --checkpoint-csv request
+```
+
+Normal result is draft/unapproved, line totals13.50/12.00/6.00,total31.50;
+calculations1, model dispatches/responses0/0. Save ACTUAL returned task ID.
+Repeated request does not recalculate an existing incomplete/unapproved task.
+If a process was interrupted, only this explicit command attempts recovery:
+
+```powershell
+python -B -m src.project_local --actor alice --checkpoint-csv recover
+```
+
+After saved checkpoint/before publication: publishes saved EXACT bytes. After
+publication/before completion recording: recognizes matching output and finalizes
+same task without publishing again. Both return draft, approved false, calculations1.
+Repeated recover is already_complete with same task/bytes and no new calculation,
+publication or database change. No automatic startup recovery/retry. Inspect with:
+
+```powershell
+python -B -m src.project_local --actor alice --checkpoint-csv status <ACTUAL_ID>
+python -B -m src.project_local --actor alice --checkpoint-csv review <ACTUAL_ID>
+```
+
+Review actual source, CSV, hashes and provenance. STOP for human quality review and
+explicit approval; recovery never grants approval. Only after owner review/input:
+
+```powershell
+python -B -m src.project_local --actor alice --checkpoint-csv approve <ACTUAL_ID> --source-sha256 <REVIEWED_SOURCE_HASH> --artifact-sha256 <REVIEWED_ARTIFACT_HASH> --expires <FUTURE_TIME_WITH_TIMEZONE> --confirm "I reviewed and approve these exact bytes"
+python -B -m src.project_local --actor alice --checkpoint-csv repeat <ACTUAL_ID>
+```
+
+Placeholders are NOT executable values. Test approvals are SIMULATED, never owner
+approval of an actual artifact. Approval/reuse uses existing exact hashes/context/
+expiry/permission checks. Approved/revoked tasks cannot be recovered/downgraded;
+use normal reuse/review rules. One task only: no CLI reset/new-path command.
+
+A Windows kernel byte-range lock spans preparation/publication/recovery (and
+lifecycle operations). While writer active, another request/recovery is refused
+before opening store/reading protected content. Do not remove lock files or infer
+ownership from PID/age. A lock file remaining after exit is normal; kernel handle
+ownership, not file existence, decides. Only cooperating commands in this copy
+are covered, not distributed/noncooperating writes or general stale-worker fencing.
+
+Missing/corrupt checkpoint, source/context drift, mismatched/partial output,
+unknown/multiple/orphaned accounting or unsafe state BLOCKS without overwriting or
+recalculation. Completed output missing also blocks; don't manually clear state to
+force a retry. Preserve evidence and report blockers. Crash during calculation or
+partial-file publication is outside the two declared recovery windows and blocks
+safely; fsync/SQLite commit is not arbitrary power-loss or disk-durability proof.
+Existing cooperative60s calculation/10s SQLite bounds are not OS interruption.
+
+Author tests (isolated new I5 state, real isolated child termination, never services):
+
+```powershell
+python -B -m unittest discover -s tests/project_local -p test_checkpoint.py -v
+python -B -m unittest discover -s tests/project_local -v
+```
+
+Fault hooks are private test callbacks, not production flags/environment controls.
+[Contract](../../docs/architecture/build-increment-5.md) and
+[author evidence](../../evidence/increment-5/readiness.md) distinguish actual child
+tests, simulated invalid-state/approval fixtures, preservation and limits. Separate
+Verification/human acceptance pending; no broad recovery/reproduction claim.
+
+---
+
 # Increment 2 accepted within scope — sharing annotation, 30 October 2026
 
 The human owner ACCEPTED the registered synthetic CSV totals/review/approval/

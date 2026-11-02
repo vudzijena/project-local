@@ -271,3 +271,92 @@ decision authorizes no implementation, live AI/runtime metadata or Git operation
 MASTER records and coordinates only. The shared allowance remains 90 minutes,
 checkpoint 45, with 32 recorded after this reconciliation and at most 58 remaining
 less unrecorded human/other active effort; no fresh allowance follows acceptance.
+
+## Increment 4 current attempt closed with limitations — 2 November 2026
+
+Authority/source: direct owner instruction in MASTER. Decision: CLOSE this attempt
+WITH LIMITATIONS, NOT PASSED under the original second-person reproduction
+[contract](build-increment-4.md). Independent human reproduction remains unmet;
+no rerun is authorized. Increments 1–3 remain accepted and A/B/C CLOSED; no final
+architecture/system qualification follows. MASTER owns recording and handoff only.
+
+Rationale: Verification review `01a19954-0d94-7d40-ae97-ce83f858c6d2` recommends
+preserving operator-directed, agent-executed technical evidence, not second-person
+reproduction. Correct CSV/hash/reuse/denial/revocation observations are retained.
+Conflicting manual-execution versus Cursor-execution accounts, personal-review
+attestations, missing operator/observer identity, assistance, extra mkdir/reuse
+steps and Terminal-window deviation remain disclosed. Logs/counters do not prove
+human identity or host-wide containment. The archive's missing executed source,
+guard and manifest leave package identity and post-execution original preservation
+unestablished independently. Preserve the original contract and all evidence;
+do not retrospectively weaken criteria or transform absence into a pass.
+
+See the [closure checkpoint](../../progress/README.md#increment-4-attempt-closed-with-limitations--2-november-2026)
+for evidence identities, observer distinctions and unresolved accounting. Known
+charges are 19 preparation +5 Verification +3 MASTER closure, not an established
+complete total; the approximately 29-minute execution window has no reliable
+active/idle split. Command runtime is not human active effort. Remaining budget
+and checkpoint compliance remain unresolved under the unchanged 90-minute cap.
+
+Next handoff: Design and Research proposes one bounded development task using
+existing requirements and accepted I1–I3 findings, with scope/acceptance/budget/stops.
+Keep reproduction as an unmet evaluation gate, without reopening I4 or undertaking
+a new research cycle. This closure releases no implementation, new experiment,
+approval renewal, staging, commit or push; further work needs human approval.
+
+## Increment 5 scope approved — 2 November 2026
+
+Authority/source: direct human owner approval in MASTER of Design and Research's
+proposal (turn `01a19d84-b89f-78c0-8e15-7700f4a17627`). APPROVED: isolated CSV
+artifact-checkpoint recovery through explicit recovery commands and single-task
+writer exclusion. Rationale: advance R8, supported by R6/R9, by continuing a
+validated prepared result at two declared interruption windows without repeating
+its computation. The [contract](build-increment-5.md) preserves the eight approved
+acceptance checks, precise scope, assigned paths, owners and stops.
+
+Detailed work belongs directly to Implementation and Integration; MASTER records
+and hands off only, with no implementation or Git operations. New allowance:
+120 shared active minutes, checkpoint 60, initial evidence target 90, stop 120;
+MASTER scope/handoff charge 3, at most 117 remaining before implementation, less
+unrecorded effort. ZERO live AI/runtime model metadata calls. No dependency,
+accepted-store migration, automatic redispatch/recalculation/approval, broader
+recovery or distributed fencing is approved. Actual isolated child interruption
+evidence is required; fabricated rows do not establish recovery.
+
+I1–I3 remain accepted. I4 remains CLOSED WITH LIMITATIONS, not passed under its
+second-person contract; human reproduction remains unmet with no rerun authorized.
+Preserve its conflicts, deviations, Verification findings and unresolved ledger.
+All original approvals, expiries and evidence remain unchanged. A/B/C remain
+CLOSED; no final architecture or complete-system acceptance follows this decision.
+
+## Increment 5 accepted within scope — 2 November 2026
+
+Authority/source: direct human owner acceptance in MASTER, based on Verification
+review `01a19db1-84f5-73b2-9157-b1e2a3b94bdc`. ACCEPTED within the
+[contract](build-increment-5.md): isolated CSV checkpoint recovery, explicit
+recovery commands and single-task writer exclusion. MASTER records and hands off
+only. Rationale: author evidence supports all eight checks, including two actual
+child-process interruption windows, exact-byte recovery without recalculation,
+idempotence, active-writer refusal, invalid-state blocking and unapproved outputs.
+
+155 author-run tests passed, followed by two affected real-child checks after
+test-only capture/assertion additions. Verification independently reviewed code/
+test identities, 204 preservation hashes and retained evidence/hash consistency;
+it did not rerun tests or independently execute interruption. Preserve disclosed
+gaps: killed writers lack final audit counters and instead have persisted guard/
+event observations; the initial failed run's complete output was not retained.
+See [readiness](../../evidence/increment-5/readiness.md) and
+[acceptance/status](../../progress/README.md#increment-5-accepted-within-scope--2-november-2026).
+
+Qualification is current Windows laptop/single task/cooperating commands/two
+declared windows only. No artifact approval, general recovery, power-loss durability,
+distributed fencing, independent human reproduction or final architecture/system
+acceptance follows. Keep recovered artifacts unapproved; original approvals,
+expiries, state and historical evidence remain untouched. I1–I3 remain accepted;
+I4 remains closed with limitations/not passed and reproduction unmet; A/B/C closed.
+
+Delivery handoff is an exact inventory/content proposal with safe reviewed child
+evidence, hash/preservation/exclusion checks and an owner-review stop, subject to
+separate preparation authority. No implementation or Git operations in MASTER.
+Owner-carried 33/120 plus conservative MASTER charge 3 gives 36 recorded, at most
+84 remaining less unrecorded active effort; checkpoint 60 and stop 120 unchanged.

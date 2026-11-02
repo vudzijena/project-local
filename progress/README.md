@@ -1,6 +1,6 @@
 # Current Project Local coordination status
 
-Recorded: 1 November 2026. See the Increment 3 acceptance checkpoint below and preserved
+Recorded: 2 November 2026. See the Increment 5 acceptance and Increment 4 closure checkpoints below and preserved
 [meeting checkpoint](2026-10-27.md),
 preserved [build preparation checkpoint](2026-10-25.md)
 and preserved [candidate closeout](2026-10-23.md).
@@ -17,6 +17,12 @@ The [20 October snapshot](2026-10-20.md) remains historical.
   by the human owner on 29 October 2026; Increment 2 ACCEPTED within approved
   scope on 30 October 2026; Increment 3 ACCEPTED within approved scope on
   1 November 2026. The full system is not accepted.
+- Increment 4 current attempt: CLOSED WITH LIMITATIONS, NOT PASSED under the
+  original second-person reproduction contract. Independent human reproduction
+  remains unmet. No rerun is authorized.
+- Increment 5 ACCEPTED within isolated CSV checkpoint recovery, explicit recovery
+  and single-task writer exclusion scope on 2 November 2026. No artifact approval
+  or broader recovery qualification follows.
 - Organizational direction and the seven-new/three-modified-file repository
   foundation are approved, committed and pushed at
   `6778073e783071900a80a1bd157d0cef40564871`. Repository and Delivery verified
@@ -26,8 +32,9 @@ The [20 October snapshot](2026-10-20.md) remains historical.
   by the owner. Implementation and Integration is established; bounded implementation,
   authorized Qwen3 diagnostics, capture repair, Qwen2.5 trial, owner approval/reuse
   and CLI completion have occurred. Increments 1, 2 and 3 are accepted within
-  their bounded scopes; no further implementation, broader work or
-  live call is authorized. Human specialist ownership remains unassigned.
+  their bounded scopes, as is Increment 5. Increment 4 remains closed with
+  limitations. No further implementation, broader work or live call is authorized.
+  Human specialist ownership remains unassigned.
 - B T1 reconciliation is complete, committed and pushed as
   `fd8205a54e707d0e534ae73f523b2c390807e44c`
   (`Reconcile Candidate B T1 evidence`); main and origin/main were aligned after
@@ -46,6 +53,17 @@ The [20 October snapshot](2026-10-20.md) remains historical.
   subcontrols UNKNOWN; T6 untested/UNKNOWN. No independent reproduction is claimed.
 
 ## Next authorized action
+
+Current owner instruction, 2 November: record Increment 5 acceptance within the
+[contract](../docs/architecture/build-increment-5.md), its evidence and limitations,
+then return a short delivery handoff and time charge. MASTER records and coordinates
+only, without implementation or Git operations. Recommended next action is a
+bounded Repository and Delivery package inventory/content proposal, subject to
+separate owner assignment; no preparation or Git delivery is released here.
+Original I5 shared allowance remains 120, checkpoint 60, hard stop 120. Increment 4
+remains closed with limitations and human reproduction unmet; no rerun.
+Earlier delivery/setup assignments below retain their historical dates; they
+do not release further work after this checkpoint.
 
 Closeout is delivered at `13677f53a90dd1845f04516883f4ad9310709fda`, as
 reported by the owner; clean local HEAD and cached origin/main matched during setup.
@@ -268,3 +286,146 @@ in this reconciliation. Repository and Delivery handoff: propose exact code/test
 contract/status/evidence inventory and safe reviewed projections, preserve original
 bytes/expiry/history and exclusions, then content review. That preparation and all
 later staging/commit/push require separate authorization; none is released here.
+
+## Increment 4 attempt closed with limitations — 2 November 2026
+
+Authority/source: direct owner instruction in MASTER to close this attempt without
+passing it under the original second-person reproduction contract. MASTER owns
+this status reconciliation. CLOSED WITH LIMITATIONS / NOT PASSED; independent
+human reproduction remains an UNMET evaluation gate. Increments 1–3 remain
+accepted within their scopes; A/B/C remain CLOSED. No rerun is authorized.
+
+Preserved sources: [original contract](../docs/architecture/build-increment-4.md),
+[preparation and macOS supplement](../evidence/increment-4/readiness.md), supplied
+`OPERATOR-RECORD.md` and `localB.zip`, and Verification review turn
+`01a19954-0d94-7d40-ae97-ce83f858c6d2` in chat
+`01a166a1-c341-7503-8891-4c564a96a9f4`. Attachments remain local originals,
+unchanged and outside the sharing set; no archive state/database was copied.
+Read-only SHA-256 identities at closure:
+
+- OPERATOR-RECORD.md: `4754bec9f7582b6e57fdf50d9bbd60b06ba591cc779bb80684fca78a478d4163`.
+- localB.zip: `b89cc14cbc9f9f86187ec6fd5defaab8feaad343958d69827fec49c073a521eb`.
+
+Verification supports a technical sequence across 15 logged invocations: new
+unapproved draft, review/approval, identical reuse, denial/clarification,
+revocation and blocked reuse. Recorded totals are 13.50/12.00/6.00, total 31.50;
+Verification independently hashed the archived CSV and found the recorded hash
+matched. Captures report calculation count remaining 1, no additional calculation
+on reuse, zero protected reads on denied/revoked requests and six zero AI/network
+counters. These are captured process-level observations, not independently rerun
+execution or host-wide containment. Technical evidence is retained, not discarded
+or promoted into independent human reproduction.
+
+Conflicting execution accounts remain explicit: an earlier proposed account said
+the person executed commands and personally reviewed the CSV; the supplied record
+calls that only partly accurate and instead records Cursor typing/running commands
+under operator direction. Personal review/approval and non-implementer status are
+human attestations, distinct from who executed commands. Preserve both accounts;
+do not silently choose the more favorable one. Operator name/pseudonym and observer
+role remain missing; fictional actor alice is not human operator identity. The
+original contract explicitly prohibits agent execution substituting for the friend.
+
+Preserve deviations: added mkdir step, repeated successful reuse and owner-relayed
+agent assistance. Separate CLI processes satisfy the separate-process criterion;
+no observed physical Terminal-window closure remains a walkthrough deviation,
+not by itself failure of that criterion. Captured package_ok reports an integrity
+check, but the supplied archive lacks executed source, guard and manifest;
+Verification could not independently establish executed-package identity or
+post-execution original-project preservation from those attachments. Preparation's
+163-file preservation check is earlier evidence, not a post-execution check.
+
+Budget remains UNRESOLVED: 19 minutes charged for preparation/macOS supplement,
+5 for Verification (interruption excluded), and a conservative 3 for this MASTER
+read/closure/handoff give 27 recorded known charges. Execution spans about 29
+wall-clock minutes with active human review/help versus idle unrecorded;
+2.273301 seconds of command runtime is NOT total active effort. Earlier unrecorded
+coordination remains unknown. No reliable remaining allowance or 45-minute
+checkpoint compliance can be established; the original 90-minute cap is not
+extended or reset. Record this uncertainty rather than manufacture a reconciled
+total. The closure charge is an accounting entry, not proof budget compliance.
+
+No implementation, rerun, approval renewal, state change, staging, commit or push
+occurred in MASTER. Source records, conflicting claims, captures, deviations,
+original expiries and unresolved findings remain untouched. Design handoff:
+propose one next bounded development task from existing requirements/I1–I3,
+with explicit scope, acceptance, effort/call limits and stops; keep independent
+human reproduction as an unmet gate. Do not repair/relabel/rerun I4 or waive its
+contract through the next proposal. Human approval is required before new work.
+
+## Increment 5 scope approved — 2 November 2026
+
+Authority/source: direct owner approval in MASTER of Design's proposal, turn
+`01a19d84-b89f-78c0-8e15-7700f4a17627`. Approved isolated CSV checkpoint recovery,
+explicit recovery commands and single-task writer exclusion, with all eight
+[acceptance checks and boundaries](../docs/architecture/build-increment-5.md).
+Detailed implementation goes directly to Implementation and Integration; this
+MASTER assignment records scope and returns the handoff, not implementation.
+No result or acceptance is claimed. Broader recovery remains out of scope.
+
+New I5 ledger: 120 shared active minutes; MASTER conservatively charges 3 for
+scope reading/records/handoff, at most 117 remaining before detailed work, less
+unrecorded human/other effort. Checkpoint 60, initial evidence target 90, stop 120;
+no renewed phase allowance. ZERO live AI/runtime model metadata. Prior I4 budget
+uncertainty is preserved, not transferred into a fabricated reconciled total.
+I1–I3 remain accepted; I4 closed with limitations, reproduction unmet; A/B/C closed.
+No previous approval, expiry, artifact or historical evidence is changed. No Git
+operation, new live release or full-system/final-architecture acceptance follows.
+
+## Increment 5 accepted within scope — 2 November 2026
+
+Authority/source: direct human owner acceptance in MASTER based on Verification's
+recommendation. MASTER records acceptance and a delivery handoff only. ACCEPTED:
+isolated CSV artifact-checkpoint recovery through explicit recovery commands and
+single-task writer exclusion, within the [contract](../docs/architecture/build-increment-5.md).
+This accepts no artifact and grants no output approval, approval renewal or live
+release. Increments 1–3 remain accepted; I4 CLOSED WITH LIMITATIONS / NOT PASSED,
+independent human reproduction unmet; A/B/C remain CLOSED.
+
+Evidence: [author readiness](../evidence/increment-5/readiness.md). Verification
+chat `01a166a1-c341-7503-8891-4c564a96a9f4`, turn
+`01a19db1-84f5-73b2-9157-b1e2a3b94bdc`, found no blocking issue across the eight
+checks and recommended readiness for owner acceptance. Recorded full author suite:
+155 tests passed; after test-only evidence/assertion additions, the two affected
+real-child checks passed again. These are author-run observations, not independently
+executed tests. Verification independently checked current code/test identities,
+204/204 protected hashes and retained captures' byte/hash, status, event and counter
+consistency. It did not execute tests or independently reproduce interruption.
+
+Two actual isolated child-process interruption windows were observed by the author:
+after persisted checkpoint/before publication, and after publication/before
+completion recording. Fresh processes recovered exact prepared bytes, same task,
+calculation count one, and unapproved draft/approval NULL. Each scenario recorded
+one calculation and one publication overall; post-publication recovery added zero
+publications. Repeated recovery was a no-op with unchanged snapshots. Active
+request/recovery contenders were refused before store openings/protected reads;
+negative state checks blocked without overwrite or recalculation. Existing approval
+and reuse checks remain separate. No real owner artifact was approved by these
+tests or by increment acceptance.
+
+Qualification stays LIMITED to the current Windows laptop, one task, cooperating
+commands and the two declared process-interruption windows. No general recovery,
+power-loss/disk durability, distributed fencing, general stale-worker protection,
+noncooperating-edit defense, service cancellation, host-wide containment, independent
+human reproduction or final-system qualification is established. Zero live AI and
+zero runtime model metadata calls remain the boundary. Cooperating-command process
+guards/events are scoped evidence, not a host-wide monitor. A terminated writer
+cannot emit final audit counters: persisted guard/event evidence is retained rather
+than fabricated end-of-process counts. The initial failed test run's complete output
+was not retained; preserve this gap and recorded failure/fix history. Verification
+did not consider these disclosed gaps blockers to the bounded claim.
+
+Preserve original approvals, expiries, artifacts, accepted stores, failed attempts,
+fences, I4 execution conflicts/deviations/unresolved accounting and all historical
+evidence. Recovery outputs remain unapproved; this reconciliation changes none of
+their bytes or state. Earlier pre-acceptance handoffs remain dated history.
+
+Shared I5 budget supplied by owner: 33/120 recorded, at most 87 remaining before
+this step. Charge MASTER conservatively 3 minutes for reading/reconciliation/
+handoff: 36/120 recorded, at most 84 remaining LESS unrecorded human/other active
+effort. Checkpoint 60, hard stop 120 unchanged; no new allowance. I4's unresolved
+ledger remains separate. No implementation, tests, runtime calls or Git operations
+performed in MASTER. Delivery handoff: propose exact implementation/test/contract/
+status/evidence inventory, reviewed safe projections of the two child captures and
+observer distinctions, preservation/exclusion/hash checks and content-review stop.
+Do not copy runtime databases or silently strengthen recovery/reproduction claims.
+Preparation, staging, commit and push each await applicable owner authorization.
