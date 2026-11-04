@@ -1,3 +1,50 @@
+# Increment 6 desktop owner walkthrough — awaiting review/acceptance
+
+From PowerShell at `C:\Users\User\Project-Local`, run:
+
+```powershell
+python -B -m src.project_local.desktop
+```
+
+Existing Python/Tk only; no installation or AI. State is isolated at
+`.local/project-local/increment-6/desktop`. Author tests use other disposable I6
+paths and have not created this owner store. Profile selection is fictional,
+trusted-operator convention, not authentication. This is supplies CSV only.
+
+1. Launch: **Ready**, blank source/draft, no processing. Select Alice and click
+   **Request totals**. Expect **Calculated**, draft/unapproved, calculations 1,
+   model dispatches/responses 0. The established editable CSV is stored below the
+   isolated state directory; the window itself displays read-only text.
+2. Click **Review selected**. Inspect the registered source, line totals and
+   **TOTAL,,,31.50**, both full SHA-256 values, and scroll through provenance.
+   Record the selected task ID/hashes. Scope approval is not artifact approval.
+3. Only if you personally decide to approve these exact reviewed bytes: check
+   the attestation, manually type `I reviewed and approve these exact bytes`,
+   provide a timezone-aware future ISO timestamp (or **Set expiry +24h**, which
+   only fills a value), then click **Approve reviewed bytes**. Inspect approved
+   status and saved expiry. Do not perform this step merely because author tests
+   passed. Selection changes clear confirmation; review again before approval.
+4. Close/reopen: expect Ready and no automatic action. Click **Load saved status**
+   to inspect persisted status/expiry. **Repeat approved** should say Reused,
+   display identical approved bytes/hash, calculations still 1, model counters 0.
+5. When deliberately testing revocation of this disposable task, click **Revoke**;
+   repeating must block without recalculation. Select Bob and request/load/review:
+   denial must show no protected content. Switching profiles clears pending review.
+
+Record observed results, any assistance and your actual approval decision/expiry
+separately. Author automated approvals are **SIMULATED test approvals**, never
+owner authority. Expiry/tamper/context-invalid blocking has deterministic author
+coverage; do not edit accepted stores to reproduce it. Recovery controls and live
+summaries are outside this window. Verification and owner acceptance remain open;
+I4 remains CLOSED WITH LIMITATIONS / NOT PASSED. The actual author window was
+checked on Windows/Python 3.13.2/Tk 8.6.15; other-platform reproduction and complete
+accessibility qualification are not claimed.
+
+---
+
+Historical backend/operator instructions follow unchanged. They are not an I6
+release of live generation or another increment's controls.
+
 # Increment 3 accepted within scope — sharing note, 1 November 2026
 
 The human owner accepted deterministic selection for the two registered goal/input

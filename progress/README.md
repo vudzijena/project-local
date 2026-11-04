@@ -1,6 +1,6 @@
 # Current Project Local coordination status
 
-Recorded: 2 November 2026. See the Increment 5 acceptance and Increment 4 closure checkpoints below and preserved
+Recorded: 3 November 2026. See the Increment 6 acceptance, Increment 5 acceptance and Increment 4 closure checkpoints below and preserved
 [meeting checkpoint](2026-10-27.md),
 preserved [build preparation checkpoint](2026-10-25.md)
 and preserved [candidate closeout](2026-10-23.md).
@@ -23,6 +23,8 @@ The [20 October snapshot](2026-10-20.md) remains historical.
 - Increment 5 ACCEPTED within isolated CSV checkpoint recovery, explicit recovery
   and single-task writer exclusion scope on 2 November 2026. No artifact approval
   or broader recovery qualification follows.
+- Increment 6 ACCEPTED within its CSV-only local desktop UI scope on 3 November
+  2026, using existing backend checks and isolated I6 state.
 - Organizational direction and the seven-new/three-modified-file repository
   foundation are approved, committed and pushed at
   `6778073e783071900a80a1bd157d0cef40564871`. Repository and Delivery verified
@@ -33,7 +35,8 @@ The [20 October snapshot](2026-10-20.md) remains historical.
   authorized Qwen3 diagnostics, capture repair, Qwen2.5 trial, owner approval/reuse
   and CLI completion have occurred. Increments 1, 2 and 3 are accepted within
   their bounded scopes, as is Increment 5. Increment 4 remains closed with
-  limitations. No further implementation, broader work or live call is authorized.
+  limitations. Increment 6 detailed work is limited to its approved contract and
+  direct Implementation assignment; no broader work or live call is authorized.
   Human specialist ownership remains unassigned.
 - B T1 reconciliation is complete, committed and pushed as
   `fd8205a54e707d0e534ae73f523b2c390807e44c`
@@ -54,14 +57,9 @@ The [20 October snapshot](2026-10-20.md) remains historical.
 
 ## Next authorized action
 
-Current owner instruction, 2 November: record Increment 5 acceptance within the
-[contract](../docs/architecture/build-increment-5.md), its evidence and limitations,
-then return a short delivery handoff and time charge. MASTER records and coordinates
-only, without implementation or Git operations. Recommended next action is a
-bounded Repository and Delivery package inventory/content proposal, subject to
-separate owner assignment; no preparation or Git delivery is released here.
-Original I5 shared allowance remains 120, checkpoint 60, hard stop 120. Increment 4
-remains closed with limitations and human reproduction unmet; no rerun.
+Current owner instruction, 3 November: record Increment 6 acceptance and provide
+a Repository and Delivery handoff for a bounded package proposal. Preparation and
+Git delivery await separate authorization. No implementation or rerun is released.
 Earlier delivery/setup assignments below retain their historical dates; they
 do not release further work after this checkpoint.
 
@@ -429,3 +427,54 @@ status/evidence inventory, reviewed safe projections of the two child captures a
 observer distinctions, preservation/exclusion/hash checks and content-review stop.
 Do not copy runtime databases or silently strengthen recovery/reproduction claims.
 Preparation, staging, commit and push each await applicable owner authorization.
+
+## Increment 6 scope approved — 2 November 2026
+
+Authority: direct human owner approval in MASTER of Design proposal turn
+`01a19dfa-dda2-7c50-9d18-9aa1e0e5b1ca`. Approved CSV-only local desktop UI,
+existing backend checks, isolated I6 state and all eight
+[acceptance checks/boundaries](../docs/architecture/build-increment-6.md).
+Implementation and Integration owns detailed work under direct assignment;
+MASTER records the contract and returns a handoff only. Existing Tkinter/GUI
+availability is not checked or assumed here; stop if unavailable, do not install.
+No backend policy, schema or accepted-state changes are released.
+
+Owner reports I5 and the I4 closure annex committed/pushed at
+`cf0bce69a32209e100d3fbe13fe96fc73af2350d`; Repository and Delivery verified
+reviewed contents, local/live remote agreement and clean tree. This is attributed
+delivery evidence, not a fresh MASTER Git check. I5 final effort reported 57/120,
+less unrecorded effort; its ledger stays separate from this new increment.
+
+New I6 shared allowance 120 active minutes, checkpoint 60, initial evidence target
+90, stop 120. MASTER charges 3 for read/scope records/handoff, at most 117 remaining
+before detailed work, less unrecorded human/other effort; no per-phase renewal.
+ZERO live AI and runtime model metadata calls. I1–I3/I5 accepted; I4 closed with
+limitations/not passed, reproduction unmet; A/B/C closed. Broader recovery and
+full-system/final-architecture qualification remain unresolved. Preserve approvals,
+expiries, original state/evidence and historical conflicts. No actual artifact
+approval, implementation, prerequisite test or Git operation occurred in MASTER.
+
+## Increment 6 accepted within scope — 3 November 2026
+
+Direct owner acceptance in MASTER under the [desktop CSV contract](../docs/architecture/build-increment-6.md).
+The owner personally completed the walkthrough and reports that approval, reuse
+after reopening without recalculation, and blocking after revocation all passed.
+Walkthrough date/time and active duration, assistance, task ID, reviewed hashes,
+chosen expiry and separate selection-invalidation observation: unrecorded in this
+handoff. No additional owner-observed cases or approval authority are inferred.
+
+[Author evidence](../evidence/increment-6/readiness.md): 52 passing affected checks
+(37 backend and 15 desktop), not a full legacy rerun; author test approvals were
+simulated. Verification turn `01a19ed4-8c8b-7853-b232-79e577f0c05d` found no blocker
+to the walkthrough, independently rehashed 258 protected files, five final code/
+instruction files and nine screenshots, and reviewed evidence without replaying
+tests or opening the app. Owner observations are distinct from both reviews.
+
+I4 remains closed with limitations; independent human reproduction, broader
+recovery, comprehensive accessibility and production authentication remain
+unqualified. Preserve original state, approvals, expiry and evidence. Shared
+ledger: 37/120 through Verification plus a conservative 3-minute MASTER charge,
+40/120 recorded; at most 80 remain less unrecorded walkthrough/other effort.
+Checkpoint 60 and hard stop 120 unchanged; reconcile unknown effort before further
+work. Delivery handoff: propose exact inventory, reviewed synthetic UI evidence,
+hash and exclusion checks, then stop for content review. No Git operations here.

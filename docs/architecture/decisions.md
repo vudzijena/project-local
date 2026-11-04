@@ -360,3 +360,39 @@ evidence, hash/preservation/exclusion checks and an owner-review stop, subject t
 separate preparation authority. No implementation or Git operations in MASTER.
 Owner-carried 33/120 plus conservative MASTER charge 3 gives 36 recorded, at most
 84 remaining less unrecorded active effort; checkpoint 60 and stop 120 unchanged.
+
+## Increment 6 scope approved — 2 November 2026
+
+Authority/source: direct human owner approval in MASTER of Design and Research
+proposal `01a19dfa-dda2-7c50-9d18-9aa1e0e5b1ca`. APPROVED: CSV-only local desktop
+UI using existing authoritative backend checks and isolated I6 state. Rationale:
+advance R1's understandable starting point/review/status without adding processing
+capability or implying a UI solves independent reproduction. The
+[contract](build-increment-6.md) preserves all eight approved checks/boundaries.
+
+Detailed implementation belongs to Implementation and Integration under direct
+assignment; MASTER records/hands off only, no implementation or Git operations.
+Check existing Tkinter/GUI prerequisites during implementation; stop if missing,
+no installations/dependency fallback. No backend policy/schema changes, new tasks,
+summary generation, network listener, autonomous loop or new recovery controls.
+
+New 120 shared active minutes, checkpoint 60, initial evidence target 90, stop 120.
+MASTER scope/record/handoff charge 3; at most 117 remaining less unrecorded effort.
+ZERO live AI/runtime model metadata calls. Preserve all prior artifacts, approvals,
+expiries, failures, fences and evidence. I1–I3 and I5 remain accepted; I4 closed
+with limitations/not passed and independent human reproduction unmet; broader
+recovery unresolved, A/B/C closed. No artifact approval or full-system/final-
+architecture qualification follows. Later delivery needs separate authorization.
+
+## Increment 6 accepted within scope — 3 November 2026
+
+Direct owner acceptance in MASTER: CSV-only desktop UI with existing backend
+checks and isolated I6 state. The owner personally reports successful approval,
+reuse after reopening without recalculation and blocking after revocation.
+Walkthrough timing/duration and assistance are unrecorded. Keep this distinct
+from 52 author-run checks with simulated approvals and Verification's independent
+read-only evidence/hash review (turn `01a19ed4-8c8b-7853-b232-79e577f0c05d`),
+which did not replay execution. See the [acceptance checkpoint](../../progress/README.md#increment-6-accepted-within-scope--3-november-2026)
+for provenance, gaps, budget and delivery handoff. No new artifact approval or
+broader qualification follows. I4 remains closed with limitations. Package
+preparation and Git delivery require separate authorization.

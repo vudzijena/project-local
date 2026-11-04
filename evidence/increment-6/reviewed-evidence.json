@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-03",
+  "scope": "Accepted Windows Tk desktop UI for registered fictional supplies CSV only",
+  "owner_walkthrough": {
+    "source": "progress/README.md, owner acceptance in MASTER",
+    "reported_pass": [
+      "approval",
+      "reuse after reopening without recalculation",
+      "blocking after revocation"
+    ],
+    "unrecorded": [
+      "walkthrough date/time",
+      "active duration",
+      "assistance",
+      "task ID",
+      "reviewed hashes",
+      "chosen expiry",
+      "separate selection-invalidation observation"
+    ]
+  },
+  "author_checks": {
+    "passing": 52,
+    "backend": 37,
+    "desktop": 15,
+    "approval": "simulated in tests",
+    "coverage": "affected suites only; I3/I5 suites not rerun",
+    "earlier_failure": "One combined-run failure caused by harness root override persisting into UI suite; override restored before UI checks and retest passed. Original failure retained locally.",
+    "retained_retest_sha256": "666121e4c973111509be4b70b4509b753b929ef20f273fc58c1c789876a079c6"
+  },
+  "verification": {
+    "turn": "01a19ed4-8c8b-7853-b232-79e577f0c05d",
+    "independently_rehashed": {
+      "protected_files": 258,
+      "final_code_and_instruction_files": 5,
+      "screenshots": 9
+    },
+    "finding": "No blocker to owner walkthrough",
+    "execution": "Reviewed evidence without replaying tests or opening the app"
+  },
+  "delivery_review": {
+    "code_hashes": {
+      "src/project_local/desktop.py": "e27b9a230a6e151ccf4612ef975125c980ee3d2d90e9b71ddb66be9cca0fb243",
+      "src/project_local/desktop_model.py": "02145f5fdd7166712960552401a28d1d07a3ef33a29f18c935cb594954667dd9",
+      "src/project_local/README.md": "8c58a21ab468ee33a6f913ec784c1aa6ee1cf4ac8485d1bfa4db1c51ce3fefad",
+      "tests/project_local/test_desktop.py": "2b7393b73be52206478cabe94fa3ac648c42be11d602a849de20a74fe0365a7a",
+      "tests/project_local/desktop_window_worker.py": "bc940e919c8f9e12a45d4fec60c1b3157aba2c89a1beec156eb4de95a1543233"
+    },
+    "original_screenshot_hashes": {
+      "01-ready-no-processing.jpg": "a89a50ce27221d04b7be2dbc29912f874edb34853913e9a77c23accb62697f18",
+      "02-calculated-unapproved.jpg": "177b04de652ff89074be43eb4d88f3e9047063d6f41e495def12fcb476314fbc",
+      "03-source-draft-review.jpg": "93152be66fbd3d61244cbfdda7f275b19ffa22829e7f7d40af3d019b98e8951b",
+      "04-pending-checkbox-no-approval.jpg": "3811031d2de242566150df38669a5511cddfef7731b63d0de995730ee4351475",
+      "05-profile-change-cleared.jpg": "3a8fcbf194e93913f0457f82be42a0700161de9aa070da07a73083f97b833c3f",
+      "06-denied-no-content.jpg": "813c48dfcb4263decc6f903174a06b1d4afa1e1c3ff72f3913e9f41c3a0d46a4",
+      "07-reopened-no-automatic-action.jpg": "7d3661179d689389078d789fdcd89b037cfc4b9e78514dd34726bf0175bc2022",
+      "08-saved-draft-status-no-calculation.jpg": "9ab32947c053694e9e46c490999b45da7be2f16e7562b4bc9ba17b3421f67752",
+      "09-reviewed-full-hashes-final-layout.jpg": "2b894c3241a4e20ecef46c088fc32352390b785e642a0337b51469f23c4881bb"
+    },
+    "selected_unmodified_author_captures": [
+      {
+        "file": "06-denied-no-content.jpg",
+        "sha256": "813c48dfcb4263decc6f903174a06b1d4afa1e1c3ff72f3913e9f41c3a0d46a4",
+        "observation": "Fictional Bob denied, source and output panes empty."
+      },
+      {
+        "file": "09-reviewed-full-hashes-final-layout.jpg",
+        "sha256": "2b894c3241a4e20ecef46c088fc32352390b785e642a0337b51469f23c4881bb",
+        "observation": "Fictional Alice draft, totals 31.50, full hashes, one stored calculation and zero model dispatches/responses."
+      }
+    ],
+    "limits": "Selected images depict author interaction with disposable synthetic state. Test logs, raw captures and runtime state stay local. No replay in Delivery."
+  }
+}

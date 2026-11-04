@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-03",
+  "state": "content review",
+  "baseline_head": "cf0bce69a32209e100d3fbe13fe96fc73af2350d",
+  "paths": 14,
+  "hashed_payloads": 13,
+  "files": [
+    {
+      "path": "docs/architecture/build-increment-6.md",
+      "purpose": "Accepted eight-check contract and author mapping",
+      "bytes": 10649,
+      "working_sha256": "02e481acd718118c7510ec0edf739383c0fcd7a0ff9afedf942372cca1dce3c0",
+      "expected_git_blob_oid": "69440f427c0510da73003381b0f2cbd386222699"
+    },
+    {
+      "path": "docs/architecture/decisions.md",
+      "purpose": "MASTER scope and acceptance decision",
+      "bytes": 28753,
+      "working_sha256": "720388baf09d2af8c2c28a2734984e5b1115a20493a46fd5e0e64189fc363608",
+      "expected_git_blob_oid": "9e564251ca5d31e2eaacba90178fbe558f1dea8a"
+    },
+    {
+      "path": "evidence/increment-6/06-denied-no-content.jpg",
+      "purpose": "Author capture of fictional denial",
+      "bytes": 128058,
+      "working_sha256": "813c48dfcb4263decc6f903174a06b1d4afa1e1c3ff72f3913e9f41c3a0d46a4",
+      "expected_git_blob_oid": "19ebea5280fd43ddaf62e38477f4e4066c4be6a0"
+    },
+    {
+      "path": "evidence/increment-6/09-reviewed-full-hashes-final-layout.jpg",
+      "purpose": "Author capture of reviewed synthetic draft",
+      "bytes": 152432,
+      "working_sha256": "2b894c3241a4e20ecef46c088fc32352390b785e642a0337b51469f23c4881bb",
+      "expected_git_blob_oid": "11004ea603cd72266de73f963a512ffa3a5ddda9"
+    },
+    {
+      "path": "evidence/increment-6/delivery-proposal-2026-11-03.md",
+      "purpose": "Inventory, checks and review handoff",
+      "bytes": 3021,
+      "working_sha256": "7e263aa492b7039445effb4d3c04c9cae227d7553bef92e76b586bf6267d0ace",
+      "expected_git_blob_oid": "8f18a2ab3245ebbbcef9d1534f5220a3f61bfd1f"
+    },
+    {
+      "path": "evidence/increment-6/readiness.md",
+      "purpose": "Historical author results, failures and limits",
+      "bytes": 10296,
+      "working_sha256": "efab1a8ff4c5c57364645d78ccd19b55e5eaa463b203c4a1878f496f4be5219d",
+      "expected_git_blob_oid": "51f1c91e1342790243b9d2f8844e0d6b17d2951d"
+    },
+    {
+      "path": "evidence/increment-6/reviewed-evidence.json",
+      "purpose": "Attributed synthetic UI evidence",
+      "bytes": 3769,
+      "working_sha256": "437bc0dd8ff5204614801edda5abcbfad6d74b0631aee51465bf297444a4a663",
+      "expected_git_blob_oid": "a7e2a123d0f2817b79757461671feb6656be3c0e"
+    },
+    {
+      "path": "evidence/increment-6/sharing-manifest.json",
+      "purpose": "Exact inventory and hashes"
+    },
+    {
+      "path": "progress/README.md",
+      "purpose": "MASTER acceptance and owner walkthrough attribution",
+      "bytes": 32165,
+      "working_sha256": "bd07ba3ddad83590e78934355998da7c2d8c4afe29c163161f77f27daa8f536d",
+      "expected_git_blob_oid": "b3a587b9e36c35a5096078f4107b6e8c857d0a26"
+    },
+    {
+      "path": "src/project_local/README.md",
+      "purpose": "Desktop operator instructions",
+      "bytes": 27382,
+      "working_sha256": "8c58a21ab468ee33a6f913ec784c1aa6ee1cf4ac8485d1bfa4db1c51ce3fefad",
+      "expected_git_blob_oid": "84fb23ef2182190b1db7fed0aa9c3c623d59e1f1"
+    },
+    {
+      "path": "src/project_local/desktop.py",
+      "purpose": "Tk desktop entry point and UI",
+      "bytes": 9857,
+      "working_sha256": "e27b9a230a6e151ccf4612ef975125c980ee3d2d90e9b71ddb66be9cca0fb243",
+      "expected_git_blob_oid": "5ef411e0f6673c9ce56e9ee02340ab3cb1931150"
+    },
+    {
+      "path": "src/project_local/desktop_model.py",
+      "purpose": "Desktop controller and isolated CSV adapter",
+      "bytes": 7481,
+      "working_sha256": "02145f5fdd7166712960552401a28d1d07a3ef33a29f18c935cb594954667dd9",
+      "expected_git_blob_oid": "7a8896975d8e6c0c5cf0649dce9122f1232b9948"
+    },
+    {
+      "path": "tests/project_local/desktop_window_worker.py",
+      "purpose": "Mapped-window author fixture",
+      "bytes": 2955,
+      "working_sha256": "bc940e919c8f9e12a45d4fec60c1b3157aba2c89a1beec156eb4de95a1543233",
+      "expected_git_blob_oid": "335138a544c565dc847bc11bc0438b2ea6e7a72c"
+    },
+    {
+      "path": "tests/project_local/test_desktop.py",
+      "purpose": "Affected desktop author checks",
+      "bytes": 13460,
+      "working_sha256": "2b7393b73be52206478cabe94fa3ac648c42be11d602a849de20a74fe0365a7a",
+      "expected_git_blob_oid": "b4146918283495ccd40f6987696750fb929d8298"
+    }
+  ]
+}
