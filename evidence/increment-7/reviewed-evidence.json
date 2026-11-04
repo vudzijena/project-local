@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-03",
+  "scope": "Accepted I7 fixed CSV procedure, supplies-v1 and office-v1 only",
+  "approval_boundaries": {
+    "procedure": "Reviewed manifest digest and future expiry admit new work. Revocation blocks later admission and does not cancel admitted work.",
+    "result": "Each result starts as a draft and requires separate exact-byte approval. Eligible existing reuse is checked before new-work procedure admission."
+  },
+  "owner_walkthrough": {
+    "source": "MASTER acceptance checkpoint in progress/README.md",
+    "reported": [
+      "Procedure revocation blocked new office calculation while approved supplies remained reusable.",
+      "After procedure reapproval, office draft totaled 30.50. Repeat blocked before separate result approval and returned the same CSV without recalculation after approval."
+    ],
+    "unrecorded": [
+      "walkthrough time and duration",
+      "assistance",
+      "procedure digest and expiry",
+      "result task IDs, hashes and expiries",
+      "numeric counters"
+    ]
+  },
+  "author": {
+    "passed": 89,
+    "counts": {
+      "I2": 19,
+      "I3": 26,
+      "I5": 23,
+      "I6": 15,
+      "I7": 6
+    },
+    "approvals": "Simulated procedure and result approvals, including mapped Tk window test",
+    "initial_failure": "One mapped-window case failed when automation closed the dialog during placement. Retest waited for Map and passed.",
+    "retest_log_sha256": "5298a21166dbfcd06f87a5794ded55c4726f0d83a26e6d0e1addfece4e97641f",
+    "outer_external_model_guard_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "verification": {
+    "turn": "01a1a425-ff4b-7cd2-99af-6462d28bc91e",
+    "independent_checks": [
+      "fixture arithmetic",
+      "source identities",
+      "299 protected hashes"
+    ],
+    "execution": "Reviewed evidence without test replay or app launch. Recommended readiness for owner walkthrough."
+  },
+  "delivery": {
+    "office_line_totals": [
+      "9.00",
+      "4.50",
+      "17.00"
+    ],
+    "office_total": "30.50",
+    "starting_snapshot_matches": 297,
+    "expected_differences": [
+      "docs/architecture/decisions.md",
+      "progress/README.md",
+      "src/project_local/csv_totals.py",
+      "src/project_local/desktop.py",
+      "src/project_local/desktop_model.py"
+    ],
+    "prior_runtime_files_hash_and_inventory_matches": 188,
+    "author_source_fixture_identities_matched": 7,
+    "test_execution": "None"
+  },
+  "limits": [
+    "I4 closed with limitations / not passed. Independent human reproduction remains unmet.",
+    "Windows Tk and fictional profiles. Comprehensive accessibility, production authentication and broader recovery remain unqualified.",
+    "Raw logs, captures, preservation maps and runtime stores remain local."
+  ]
+}

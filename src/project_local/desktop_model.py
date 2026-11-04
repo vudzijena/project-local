@@ -19,10 +19,14 @@ class DesktopCsvApp(CsvApp):
 
 
 class DesktopBackend:
+    boundary = WORK
+    app_type = DesktopCsvApp
+    input_id = "supplies-v1"
+
     def __init__(self, work=None):
-        self.work = Path(work if work is not None else WORK / "desktop").resolve()
-        if not self.work.is_relative_to(WORK.resolve()):
-            raise Blocked("Desktop state must remain isolated under increment-6.")
+        self.work = Path(work if work is not None else self.boundary / "desktop").resolve()
+        if not self.work.is_relative_to(self.boundary.resolve()):
+            raise Blocked("Desktop state must remain under its assigned increment.")
 
     def permission(self, actor):
         App.permission(self, actor)  # same existing pure permission check, no store open
@@ -38,10 +42,10 @@ class DesktopBackend:
         self.permission(actor)
         if not (self.work / "state.sqlite3").exists():
             return []
-        with closing(DesktopCsvApp(self.work, readonly=True)) as app:
+        with closing(self.app_type(self.work, readonly=True)) as app:
             app.metadata()
             rows = app.db.execute("SELECT r.id FROM requests r JOIN totals_runs t ON t.id=r.id "
-                                  "WHERE r.actor=? AND t.input_id='supplies-v1' ORDER BY r.rowid DESC", (actor,)).fetchall()
+                                  "WHERE r.actor=? AND t.input_id=? ORDER BY r.rowid DESC", (actor, self.input_id)).fetchall()
             return [self.status(app, actor, row["id"]) for row in rows]
 
     def run(self, actor, command, request_id=None, **approval):
@@ -51,13 +55,13 @@ class DesktopBackend:
         if command != "request" and not request_id:
             raise Blocked("Select a saved task first.")
         readonly = command in ("review", "status", "repeat")
-        with closing(DesktopCsvApp(self.work, create=command == "request", readonly=readonly)) as app:
+        with closing(self.app_type(self.work, create=command == "request", readonly=readonly)) as app:
             if command != "request":
                 app.row(actor, request_id)
-                if app.input_id != "supplies-v1":
-                    raise Blocked("Desktop is restricted to registered supplies-v1.")
+                if app.input_id != self.input_id:
+                    raise Blocked("Task does not match the selected registered input.")
             if command == "request":
-                result = app.request(actor, "csv-totals", "supplies-v1")
+                result = app.request(actor, "csv-totals", self.input_id)
             elif command == "approve":
                 result = app.approve(actor, request_id, **approval)
             else:
@@ -74,6 +78,8 @@ class ReviewedBytes:
 
 
 class DesktopModel:
+    empty_message = "No saved I6 task. Request totals to create an unapproved draft."
+
     def __init__(self, backend=None):
         self.backend = backend if backend is not None else DesktopBackend()
         self.actor = "alice"
@@ -118,7 +124,7 @@ class DesktopModel:
             self.outcome = "Saved status loaded — no processing or approval performed."
         else:
             self.selected, self.status = None, None
-            self.outcome = "No saved I6 task. Request totals to create an unapproved draft."
+            self.outcome = self.empty_message
         return tasks
 
     def request(self):

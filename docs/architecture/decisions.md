@@ -396,3 +396,35 @@ which did not replay execution. See the [acceptance checkpoint](../../progress/R
 for provenance, gaps, budget and delivery handoff. No new artifact approval or
 broader qualification follows. I4 remains closed with limitations. Package
 preparation and Git delivery require separate authorization.
+
+## Increment 7 scope approved — 3 November 2026
+
+Direct owner approval in MASTER adopts Design proposal `01a1a417-ff13-75a2-8415-34f966f8f624`.
+The [contract](build-increment-7.md) fixes one approved CSV procedure for two
+registered synthetic inputs, separate procedure/result approvals, isolated I7
+state and the existing Decimal processor. This addresses R2/R10 without
+transferring artifact approval. Permission precedes protected reads; eligible
+result reuse precedes procedure eligibility and new calculation. All five checks
+and proposed stops are retained. Owner-supplied delivered baseline:
+`8f00163761dcf0913aa5ac80e2bc1470cd3ff05b`.
+
+Implementation and Integration owns detailed work. MASTER records only: 5 of 120
+shared active minutes charged (3 interrupted attempt + 2 resumed verification);
+at most 115 remain less unrecorded effort.
+Checkpoint 60, initial evidence target 90, hard stop 120. Zero live AI, model
+metadata or external calls. I4 remains closed with limitations; independent human
+reproduction remains unmet. No implementation, artifact approval or Git delivery
+follows from this recording step.
+
+## Increment 7 accepted within scope — 3 November 2026
+
+Direct owner acceptance in MASTER under the [contract](build-increment-7.md).
+The owner reports procedure revocation blocked new office calculation while
+approved supplies reuse remained available. After reapproval, the office draft
+totaled 30.50, repeat blocked before separate result approval, and approved repeat
+returned the same CSV without recalculation. The [acceptance checkpoint](../../progress/README.md#increment-7-acceptance-checkpoint--3-november-2026)
+records missing walkthrough details and separates these observations from 89
+author-run tests and Verification's independent read-only review. No new approval
+or broader qualification follows. I4 remains closed with limitations and
+independent human reproduction unmet. Repository and Delivery handoff is proposal
+only; preparation and Git delivery await separate authorization.

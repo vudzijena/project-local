@@ -1,0 +1,130 @@
+{
+  "date": "2026-11-03",
+  "state": "content review",
+  "baseline_head": "8f00163761dcf0913aa5ac80e2bc1470cd3ff05b",
+  "paths": 14,
+  "hashed_payloads": 13,
+  "files": [
+    {
+      "path": "docs/architecture/build-increment-7.md",
+      "purpose": "Approved five-check contract",
+      "bytes": 4252,
+      "working_sha256": "a76bb6d4476f25149638987d8d3aa822b02f1b8301ddd743a5336f5af7238904",
+      "repository_bytes": 4252,
+      "repository_sha256": "a76bb6d4476f25149638987d8d3aa822b02f1b8301ddd743a5336f5af7238904",
+      "expected_git_blob_oid": "596c9d7776c616d83113eec1103fe4a61e6d288c"
+    },
+    {
+      "path": "docs/architecture/decisions.md",
+      "purpose": "MASTER scope and acceptance",
+      "bytes": 30783,
+      "working_sha256": "b20047f5b6e5ff87b6bb99127b68ff7874e2de982e3541b4eb47a428a91f3b41",
+      "repository_bytes": 30783,
+      "repository_sha256": "b20047f5b6e5ff87b6bb99127b68ff7874e2de982e3541b4eb47a428a91f3b41",
+      "expected_git_blob_oid": "44958647f4b38d5aec3220fce13b7edc07ffc7d8"
+    },
+    {
+      "path": "evidence/increment-7/delivery-proposal-2026-11-03.md",
+      "purpose": "Exact inventory and review handoff",
+      "bytes": 2905,
+      "working_sha256": "836753915e3041280f32131979ecc8c7585df620c6faf38c3d25ed8cdb8d56e4",
+      "repository_bytes": 2905,
+      "repository_sha256": "836753915e3041280f32131979ecc8c7585df620c6faf38c3d25ed8cdb8d56e4",
+      "expected_git_blob_oid": "94a9db3b07a18f8ba9e05a992278ecaaa6a62dfb"
+    },
+    {
+      "path": "evidence/increment-7/readiness.md",
+      "purpose": "Author results, earlier failure and limits",
+      "bytes": 7400,
+      "working_sha256": "259a4441a7d035ed3584347f71d9500a2373258a8d48c3429009511686e56a06",
+      "repository_bytes": 7400,
+      "repository_sha256": "259a4441a7d035ed3584347f71d9500a2373258a8d48c3429009511686e56a06",
+      "expected_git_blob_oid": "55a079a2353ff385ca268079ea1f85a017c04d1b"
+    },
+    {
+      "path": "evidence/increment-7/reviewed-evidence.json",
+      "purpose": "Concise synthetic evidence and attribution",
+      "bytes": 2782,
+      "working_sha256": "b26f13cb05a6e37a3dccc35afd2b53a2aa569a4f55bb4094acd204a49068ceed",
+      "repository_bytes": 2782,
+      "repository_sha256": "b26f13cb05a6e37a3dccc35afd2b53a2aa569a4f55bb4094acd204a49068ceed",
+      "expected_git_blob_oid": "8c5f2cbe206893f32dc410aadf504cec33125350"
+    },
+    {
+      "path": "evidence/increment-7/sharing-manifest.json",
+      "purpose": "Inventory, sizes and hashes"
+    },
+    {
+      "path": "fixtures/synthetic/increment-7/office-v1.csv",
+      "purpose": "Registered fictional office input",
+      "bytes": 65,
+      "working_sha256": "01e3b2c068144517ff8349b19e4ec8540f971545d3b0ea579d099373bb7ff52d",
+      "repository_bytes": 65,
+      "repository_sha256": "01e3b2c068144517ff8349b19e4ec8540f971545d3b0ea579d099373bb7ff52d",
+      "expected_git_blob_oid": "b07ae841bb7908ca5eb9d46088b4dd677bbb407e"
+    },
+    {
+      "path": "progress/README.md",
+      "purpose": "MASTER acceptance and walkthrough attribution",
+      "bytes": 34063,
+      "working_sha256": "f10ce20563940365d42e8f437994644c8a86d8da25d6ae5fe5d0426b372b44b6",
+      "repository_bytes": 34063,
+      "repository_sha256": "f10ce20563940365d42e8f437994644c8a86d8da25d6ae5fe5d0426b372b44b6",
+      "expected_git_blob_oid": "8cde0cf6ded754ce55d49bc07eac7a46b273bee3"
+    },
+    {
+      "path": "src/project_local/csv_totals.py",
+      "purpose": "CSV adapter extension points",
+      "bytes": 10880,
+      "working_sha256": "6889aec71772ad68c879a435e5b1d10814295878ae76468b7607969f2bdc2709",
+      "repository_bytes": 10880,
+      "repository_sha256": "6889aec71772ad68c879a435e5b1d10814295878ae76468b7607969f2bdc2709",
+      "expected_git_blob_oid": "c3e93ed09ad4cc9577e77822766235aa24132b8a"
+    },
+    {
+      "path": "src/project_local/desktop.py",
+      "purpose": "Frame access for I7 controls",
+      "bytes": 9884,
+      "working_sha256": "59cb5e360af62490601032dac025984ee35fe2f3485dfa7c56458cf4c3880478",
+      "repository_bytes": 9884,
+      "repository_sha256": "59cb5e360af62490601032dac025984ee35fe2f3485dfa7c56458cf4c3880478",
+      "expected_git_blob_oid": "7d2f7505c380c8f46a9b2058609501d33129b6ce"
+    },
+    {
+      "path": "src/project_local/desktop_model.py",
+      "purpose": "Desktop adapter configuration",
+      "bytes": 7624,
+      "working_sha256": "feecb76ea8ade8345f644eae6d3634e30ab9e8351e9d0c5bf60ea5d8bbb384ff",
+      "repository_bytes": 7624,
+      "repository_sha256": "feecb76ea8ade8345f644eae6d3634e30ab9e8351e9d0c5bf60ea5d8bbb384ff",
+      "expected_git_blob_oid": "a11c79c0acb05dfde26fdcea4123a6d0f462e9ed"
+    },
+    {
+      "path": "src/project_local/procedure.py",
+      "purpose": "Procedure admission and separate result lifecycle",
+      "bytes": 7692,
+      "working_sha256": "7c0e54f5895a754dc145a9dfbdb4ff876b91f298b9453af7c935321ed57b3a24",
+      "repository_bytes": 7692,
+      "repository_sha256": "7c0e54f5895a754dc145a9dfbdb4ff876b91f298b9453af7c935321ed57b3a24",
+      "expected_git_blob_oid": "3c3ddd38b7e78d82391b739008421fc7cc38a72e"
+    },
+    {
+      "path": "src/project_local/procedure_desktop.py",
+      "purpose": "I7 desktop entry point and controls",
+      "bytes": 6068,
+      "working_sha256": "1a57efeae58002f7ae1361a525eecd1fbf25e1af306c47f5de29455515bc3b35",
+      "repository_bytes": 6068,
+      "repository_sha256": "1a57efeae58002f7ae1361a525eecd1fbf25e1af306c47f5de29455515bc3b35",
+      "expected_git_blob_oid": "332f0334f841a76ec29a775094f7dd6f22ce9b08"
+    },
+    {
+      "path": "tests/project_local/test_procedure.py",
+      "purpose": "Author procedure and mapped-window checks",
+      "bytes": 11987,
+      "working_sha256": "c3ce4ad80c3f9380774372e1eb0931e6b527db5b7e6871f3bdde64b69979f689",
+      "repository_bytes": 11987,
+      "repository_sha256": "c3ce4ad80c3f9380774372e1eb0931e6b527db5b7e6871f3bdde64b69979f689",
+      "expected_git_blob_oid": "571bd39698c3ff6a24d9a16f34555791b3b65b99"
+    }
+  ]
+}

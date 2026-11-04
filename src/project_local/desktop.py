@@ -29,6 +29,7 @@ class DesktopWindow:
         self.saved_status = tk.StringVar(value="Approval status: not loaded")
         self.counters = tk.StringVar(value="Stored calculations / model dispatches / responses: not loaded")
         outer = ttk.Frame(root, padding=16)
+        self.outer = outer
         outer.pack(fill="both", expand=True)
         outer.columnconfigure(0, weight=1)
         outer.rowconfigure(6, weight=1)

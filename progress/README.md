@@ -57,7 +57,37 @@ The [20 October snapshot](2026-10-20.md) remains historical.
 
 ## Next authorized action
 
-Current owner instruction, 3 November: record Increment 6 acceptance and provide
+Increment 7 is ACCEPTED within the [two-input CSV contract](../docs/architecture/build-increment-7.md).
+The next handoff is a bounded Repository and Delivery package proposal; preparation
+and Git delivery require separate authorization. I4 remains closed with limitations;
+independent human reproduction remains unmet.
+
+### Increment 7 acceptance checkpoint — 3 November 2026
+
+Direct owner acceptance in MASTER. Owner-reported walkthrough: revoking the
+procedure blocked new office calculation while approved supplies remained reusable.
+After procedure reapproval, office draft totaled 30.50; repeat blocked before
+separate result approval, then returned the same CSV without recalculation after
+approval. Walkthrough time/duration, assistance, procedure digest and expiry,
+result task IDs/hashes/expiries and numeric counters are unrecorded in this handoff.
+No additional owner-observed cases are inferred.
+
+[Author evidence](../evidence/increment-7/readiness.md): 89 affected tests passed;
+author approvals were simulated and the initial mapped-window failure is retained.
+Verification turn `01a1a425-ff4b-7cd2-99af-6462d28bc91e` recommended readiness for
+the owner walkthrough, independently checked fixture arithmetic, source identities
+and 299 protected hashes, and did not replay tests or open the app. These are
+distinct from owner observations. Preserve separate approval lifecycles, original
+state and evidence. Procedure revocation blocks new admission; it does not cancel
+admitted work. No wider qualification follows.
+
+Shared budget: 16/120 through Verification plus 2 conservative MASTER recording
+minutes = 18/120 recorded, at most 102 remaining less unrecorded effort. Checkpoint
+60 and hard stop 120 unchanged. Delivery: propose exact inventory and reviewed
+synthetic evidence, verify hashes/exclusions and stop for content review. No
+implementation or Git operations in MASTER.
+
+Earlier owner instruction, 3 November: record Increment 6 acceptance and provide
 a Repository and Delivery handoff for a bounded package proposal. Preparation and
 Git delivery await separate authorization. No implementation or rerun is released.
 Earlier delivery/setup assignments below retain their historical dates; they

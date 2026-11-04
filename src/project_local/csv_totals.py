@@ -95,6 +95,18 @@ def calculate(rows):
 
 
 class CsvApp(App):
+    schema_version = 2
+
+    @property
+    def registered_inputs(self):
+        return INPUTS
+
+    def initialize_extra(self):
+        """Optional tables in a fresh, separately versioned store."""
+
+    def admit_new(self, actor):
+        """Optional admission check after prior-result lookup."""
+
     @property
     def state_root(self):
         # Default I2 boundary; the internal I3 subclass supplies its assigned root.
@@ -108,16 +120,17 @@ class CsvApp(App):
         fresh = not (work / "state.sqlite3").exists()
         if fresh and (not create or readonly):
             raise Blocked("Existing CSV state required; no implicit creation.")
-        super().__init__(work, INPUTS[self.input_id].path, clock=clock,
+        super().__init__(work, self.registered_inputs[self.input_id].path, clock=clock,
                          existing=not fresh, readonly=readonly)
         if fresh:
             # New I2 database only: no ALTER/migration of an existing schema.
             self.db.execute("""CREATE TABLE totals_runs (
                 id TEXT PRIMARY KEY, input_id TEXT NOT NULL,
                 calculations INTEGER NOT NULL, generated_sha256 TEXT)""")
-            self.db.execute("PRAGMA user_version=2")
+            self.initialize_extra()
+            self.db.execute(f"PRAGMA user_version={self.schema_version}")
             self.db.commit()
-        elif self.db.execute("PRAGMA user_version").fetchone()[0] != 2:
+        elif self.db.execute("PRAGMA user_version").fetchone()[0] != self.schema_version:
             self.close()
             raise Blocked("CSV state schema mismatch; no migration.")
 
@@ -127,7 +140,7 @@ class CsvApp(App):
             raise Blocked("Unknown CSV request kind or registered input.")
 
     def binding(self, actor, source):
-        registered = INPUTS[self.input_id]
+        registered = self.registered_inputs[self.input_id]
         return {"actor": actor, "scope": "alice-only", "purpose": "csv-totals-review",
                 "task": "csv-totals", "input_id": self.input_id,
                 "source_sha256": digest(source), "source_version": registered.version,
@@ -138,12 +151,12 @@ class CsvApp(App):
     def row(self, actor, request_id):
         row = super().row(actor, request_id)  # permission before metadata/content
         run = self.db.execute("SELECT * FROM totals_runs WHERE id=?", (request_id,)).fetchone()
-        if run is None or run["input_id"] not in INPUTS:
+        if run is None or run["input_id"] not in self.registered_inputs:
             raise Blocked("Unknown registered CSV processing context.")
         self.input_id = run["input_id"]
-        self.source = INPUTS[self.input_id].path
+        self.source = self.registered_inputs[self.input_id].path
         expected = self.binding(actor, b"")
-        expected["source_sha256"] = INPUTS[self.input_id].sha256
+        expected["source_sha256"] = self.registered_inputs[self.input_id].sha256
         if json.loads(row["binding"]) != expected:
             raise Blocked("CSV processing context invalidated; no recalculation.")
         return row
@@ -161,10 +174,11 @@ class CsvApp(App):
             (actor, input_id)).fetchone()
         if prior is not None:
             return self.repeat(actor, prior["id"])  # no fallback calculation
+        self.admit_new(actor)
         self.input_id = input_id
-        self.source = INPUTS[input_id].path
+        self.source = self.registered_inputs[input_id].path
         source = self.read(self.source)
-        if digest(source) != INPUTS[input_id].sha256:
+        if digest(source) != self.registered_inputs[input_id].sha256:
             raise Blocked("Registered CSV source bytes changed; no calculation.")
         rows = validate(source)
         request_id = str(uuid.uuid4())
@@ -201,7 +215,7 @@ class CsvApp(App):
 
     def review(self, actor, request_id):
         result = super().review(actor, request_id)
-        if result["source_sha256"] != INPUTS[self.input_id].sha256:
+        if result["source_sha256"] != self.registered_inputs[self.input_id].sha256:
             raise Blocked("Registered CSV source bytes changed; review blocked.")
         return dict(result, **self.details(actor, request_id))
 
