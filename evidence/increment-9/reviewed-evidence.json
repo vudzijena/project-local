@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-05",
+  "scope": "Accepted isolated synthetic artifact inspection restore",
+  "restored_output": {
+    "status": "inspection_only",
+    "approved_reuse_eligible": false,
+    "approval_current_validity": "not established",
+    "original_expiry": "2026-11-06T16:29:59.789544+00:00",
+    "artifact_sha256": "271b1b7d5b4ee6559c0dd4a8369c44ab754d1392e742346a514240f4283b55d0",
+    "source_sha256": "01e3b2c068144517ff8349b19e4ec8540f971545d3b0ea579d099373bb7ff52d",
+    "provenance": "artifacts/owner-export/provenance.json",
+    "historical_result_approval": "artifacts/owner-export/approval-history.json"
+  },
+  "owner_walkthrough": {
+    "source": "MASTER acceptance in progress/README.md, owner-supplied screenshots and terminal output",
+    "reported": [
+      "All five restored files matched exported package hashes.",
+      "CSV total 30.50, matching provenance and original approval expiry.",
+      "Output reported inspection_only, reuse eligibility false and current validity not established.",
+      "Repeat restore blocked on destination collision, before/after hashes unchanged."
+    ],
+    "assistance": "Step-by-step chat guidance, reported by the owner",
+    "active_time": "unrecorded",
+    "precise_start_end": "unrecorded",
+    "acceptance_handoff_task_identity_and_full_hash_list": "not supplied in owner acceptance instruction; Delivery separately reads package identities below"
+  },
+  "author": {
+    "I9_tests": 5,
+    "I8_regressions": 4,
+    "approvals": "SIMULATED procedure and result approvals",
+    "expiry_separate_case": "2026-11-05T06:17:40.414816+00:00",
+    "retained_manifest_sha256": "75701dc5de766560046390f795fed76d1ee74f4a62635e283c258cbf38db22cd",
+    "observations": "Fresh child process restored five exact files after temporary source cleanup. Process-scoped guards reported zero store opens, calculations, model/network calls. This evidence belongs to the simulated case."
+  },
+  "verification": {
+    "turn": "01a1ac7a-4bdc-7581-b39e-1c2f627ac519",
+    "independent_review": "Compared five retained author-case restored files byte for byte and rehashed 333 protected files including pins. No tests, restore or lookup replay. Recommended readiness before owner walkthrough."
+  },
+  "delivery": {
+    "received_files": "preserved",
+    "author_starting_protected_hashes_matched": 332,
+    "later_expected_difference": "MASTER acceptance in progress/README.md",
+    "prior_runtime_paths_hashes_matched": 203,
+    "pinned_sources": {
+      "docs/architecture/decisions.md": "024f697c3edc825e3cced2d032286e4ea4d51791e20373c8b5c407f4193f833a",
+      "evidence/increment-7/reviewed-evidence.json": "b26f13cb05a6e37a3dccc35afd2b53a2aa569a4f55bb4094acd204a49068ceed"
+    },
+    "owner_package_sha256": "9b9b64810cc50641b073ea90ce43d4b3a90729db047d11847bcc8c357fc198fc",
+    "owner_task_id_from_package": "7c18ea74-48f3-4fe1-b638-6037d96a41cc",
+    "owner_package_files": {
+      "manifest.json": {
+        "bytes": 504,
+        "sha256": "9b9b64810cc50641b073ea90ce43d4b3a90729db047d11847bcc8c357fc198fc"
+      },
+      "source.csv": {
+        "bytes": 65,
+        "sha256": "01e3b2c068144517ff8349b19e4ec8540f971545d3b0ea579d099373bb7ff52d"
+      },
+      "result.csv": {
+        "bytes": 106,
+        "sha256": "271b1b7d5b4ee6559c0dd4a8369c44ab754d1392e742346a514240f4283b55d0"
+      },
+      "provenance.json": {
+        "bytes": 627,
+        "sha256": "a0ed78b4cc6c8a90ce5e59d23a674fc0894d0394699359219d9e5e00f5175c3b"
+      },
+      "approval-history.json": {
+        "bytes": 863,
+        "sha256": "77bb516ab9e4c39ad4e78b0b37673b488a3531355522c00373c99d54dba80d0a"
+      }
+    },
+    "owner_package_vs_existing_restored_copy": "5/5 exact byte matches checked read-only during packaging",
+    "execution": "No tests, restore, lookup or UI replay in Delivery"
+  },
+  "limits": [
+    "Owner and author approvals/expiries are separate cases. Historical status_at_export is preserved and grants no current reuse eligibility.",
+    "Inspection-only output preserves original expiry without renewal. Full-state restore and independent human reproduction remain unmet.",
+    "I4 remains CLOSED WITH LIMITATIONS / NOT PASSED.",
+    "Current Windows cooperating commands and exact synthetic package only. Retained digest is operator supplied; no signature, host-wide isolation, hostile editing or power-loss qualification.",
+    "Screenshots and terminal transcripts are attributed owner evidence in MASTER; raw captures remain excluded."
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "date": "2026-11-05",
+  "state": "content review",
+  "baseline_head": "bf6a147dd1dae6183b1b7d93c620182b32a263a1",
+  "paths": 14,
+  "hashed_payloads": 13,
+  "pinned_sources": {
+    "docs/architecture/decisions.md": "024f697c3edc825e3cced2d032286e4ea4d51791e20373c8b5c407f4193f833a",
+    "evidence/increment-7/reviewed-evidence.json": "b26f13cb05a6e37a3dccc35afd2b53a2aa569a4f55bb4094acd204a49068ceed"
+  },
+  "synthetic_artifact_copies": [
+    "evidence/increment-9/artifacts/owner-export/manifest.json",
+    "evidence/increment-9/artifacts/owner-export/source.csv",
+    "evidence/increment-9/artifacts/owner-export/result.csv",
+    "evidence/increment-9/artifacts/owner-export/provenance.json",
+    "evidence/increment-9/artifacts/owner-export/approval-history.json"
+  ],
+  "files": [
+    {
+      "path": "docs/architecture/build-increment-9.md",
+      "purpose": "Approved five-check inspection-restore contract",
+      "bytes": 4245,
+      "sha256": "08788c94f58e49db655a08c3fd3c8557201a76604c6625d5f5939772253907ff",
+      "expected_git_blob_oid": "00b186250237d232ab1317fdcbf59540cf338d0a"
+    },
+    {
+      "path": "evidence/increment-9/artifacts/owner-export/approval-history.json",
+      "purpose": "Exact owner synthetic export copy for inspection only; approval-history.json",
+      "bytes": 863,
+      "sha256": "77bb516ab9e4c39ad4e78b0b37673b488a3531355522c00373c99d54dba80d0a",
+      "expected_git_blob_oid": "1bfc2214cc205a9b89086f2740d603a2423b2fbe"
+    },
+    {
+      "path": "evidence/increment-9/artifacts/owner-export/manifest.json",
+      "purpose": "Exact owner synthetic export copy for inspection only; manifest.json",
+      "bytes": 504,
+      "sha256": "9b9b64810cc50641b073ea90ce43d4b3a90729db047d11847bcc8c357fc198fc",
+      "expected_git_blob_oid": "a829ee14d69172f17c2be0c2be846064874d3f8c"
+    },
+    {
+      "path": "evidence/increment-9/artifacts/owner-export/provenance.json",
+      "purpose": "Exact owner synthetic export copy for inspection only; provenance.json",
+      "bytes": 627,
+      "sha256": "a0ed78b4cc6c8a90ce5e59d23a674fc0894d0394699359219d9e5e00f5175c3b",
+      "expected_git_blob_oid": "f02e06e142a9deb41d52031d542cacbe5bfbb270"
+    },
+    {
+      "path": "evidence/increment-9/artifacts/owner-export/result.csv",
+      "purpose": "Exact owner synthetic export copy for inspection only; result.csv",
+      "bytes": 106,
+      "sha256": "271b1b7d5b4ee6559c0dd4a8369c44ab754d1392e742346a514240f4283b55d0",
+      "expected_git_blob_oid": "ee91ff6d910f9f141612db92bc186a41e61c36b3"
+    },
+    {
+      "path": "evidence/increment-9/artifacts/owner-export/source.csv",
+      "purpose": "Exact owner synthetic export copy for inspection only; source.csv",
+      "bytes": 65,
+      "sha256": "01e3b2c068144517ff8349b19e4ec8540f971545d3b0ea579d099373bb7ff52d",
+      "expected_git_blob_oid": "b07ae841bb7908ca5eb9d46088b4dd677bbb407e"
+    },
+    {
+      "path": "evidence/increment-9/delivery-proposal-2026-11-05.md",
+      "purpose": "Exact inventory, preservation checks and content-review stop",
+      "bytes": 4489,
+      "sha256": "470dc9428ccd4613ae73bbca3d5fc58159f741784dde051bfe162021ccfca85d",
+      "expected_git_blob_oid": "a057dc5c43bf9ed410334f0b5936643a5d1c4e1d"
+    },
+    {
+      "path": "evidence/increment-9/readiness.md",
+      "purpose": "Original author results, simulated approval case and limitations",
+      "bytes": 8415,
+      "sha256": "1d85ac1795d1c2d26992d2d5bb2516a7c2100af78b2beae20685ef2a6afc87ba",
+      "expected_git_blob_oid": "d0c5dab8d7ade6405fef182315ccabfc18178643"
+    },
+    {
+      "path": "evidence/increment-9/reviewed-evidence.json",
+      "purpose": "Reviewed evidence, historical approvals and observer attribution",
+      "bytes": 4495,
+      "sha256": "8ea58b51899246d248efa46a7d05ebca2953c39fc97239596eb26d4040fa24f9",
+      "expected_git_blob_oid": "a2d0d550d7b3c102ac0dd312596033b791a85f12"
+    },
+    {
+      "path": "evidence/increment-9/sharing-manifest.json",
+      "purpose": "Exact paths, payload sizes and working/repository hashes"
+    },
+    {
+      "path": "progress/README.md",
+      "purpose": "MASTER scope, acceptance, owner evidence and I8 closeout history",
+      "bytes": 39776,
+      "sha256": "7602ec94369a09c695064612bfa0efbb18fb98f7fe39cbf0e359258d32cccb00",
+      "expected_git_blob_oid": "0bb8abfa007be6d78b7279fcc9bb67bf36c1fb15"
+    },
+    {
+      "path": "src/project_local/inspection_restore.py",
+      "purpose": "Accepted fixed export and inspection-only restore CLI",
+      "bytes": 9809,
+      "sha256": "b7b59fe1b328d290644362cdcebffb09852ef6b38ff9014a6c731e3074b56c1e",
+      "expected_git_blob_oid": "6b7267c53f27298e4837afe19ba0ffd3489fea84"
+    },
+    {
+      "path": "src/project_local/restore_source.py",
+      "purpose": "Disposable source adapter and existing UI integration",
+      "bytes": 1652,
+      "sha256": "21715c3788a16a109e4ba7e84571029aae09a23e8dbdec73fb2c52569e8a9c38",
+      "expected_git_blob_oid": "b5147e7e2053a5982d82c502478c69a4446d4a95"
+    },
+    {
+      "path": "tests/project_local/test_inspection_restore.py",
+      "purpose": "Five author checks with simulated approvals",
+      "bytes": 11208,
+      "sha256": "55bd0f5256f29eb4091bf4cf4a80293bf085582ddbb22522afdd253dee6021f0",
+      "expected_git_blob_oid": "26804ac8f2057a5234e839c622c23388ccf5c1b2"
+    }
+  ]
+}

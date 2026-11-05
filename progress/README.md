@@ -57,11 +57,63 @@ The [20 October snapshot](2026-10-20.md) remains historical.
 
 ## Next authorized action
 
+Increment 9 ACCEPTED within its [isolated CSV inspection-restore contract](../docs/architecture/build-increment-9.md)
+on 5 November 2026. Repository and Delivery handoff: propose the exact package
+inventory and reviewed synthetic evidence, verify hashes/exclusions and stop for
+content review. Preparation and Git delivery require separate authorization.
+
+### Increment 9 acceptance checkpoint — 5 November 2026
+
+Direct owner acceptance in MASTER. Owner walkthrough observations, attributed to
+owner-supplied screenshots and terminal output: all five restored files matched
+the exported package hashes; restored CSV totaled 30.50 with matching provenance
+and original approval expiry `2026-11-06T16:29:59.789544+00:00`. Output reported
+`inspection_only`, approved reuse eligibility false and current approval validity
+not established. Repeat restore blocked on destination collision, with unchanged
+before/after hashes. This records the owner's supplied evidence, not a replay by
+MASTER. Assistance: this chat's step-by-step guidance, as reported by the owner.
+Active walkthrough time is unrecorded; precise start/end, task identity and full
+hash list are not supplied in this acceptance instruction. No missing values are
+inferred or fabricated.
+
+[Author evidence](../evidence/increment-9/readiness.md) separately records five I9
+tests and four I8 regressions passing with simulated procedure/result approvals.
+Verification turn `01a1ac7a-4bdc-7581-b39e-1c2f627ac519` independently compared its
+five retained restored files byte for byte and rehashed 333 protected files,
+including the pinned sources, without rerunning tests, restore or lookup. Its
+review recommended readiness for the then-pending owner walkthrough. The author's
+simulated approval expiry `2026-11-05T06:17:40.414816Z` is a DIFFERENT evidence
+case from the owner's expiry above; do not merge approvals or attribute the
+owner's artifact to Verification's earlier comparison. Zero-call guard evidence
+remains author-run and process-scoped, not host-wide monitoring.
+
+Acceptance is inspection-only artifact recovery for the tested package, not
+approved reuse, renewal or current approval validity. Preserve both approval
+histories and original expiries. I4 remains closed with limitations; independent
+human reproduction and full-state restore remain unmet. Existing records, stores,
+approvals and evidence are unchanged except this authorized progress update.
+
+Ledger: owner-carried 12/120 plus 2 conservative MASTER minutes for review,
+recording and hash verification = 14/120 recorded; at most 106 remain less
+unrecorded effort, including walkthrough time. Checkpoint 60 and hard stop 120
+unchanged. Both I8-pinned files remain byte-identical to their registered hashes;
+no repinning or lookup rerun. No implementation, package preparation or Git
+operations in MASTER. Delivery proposal must preserve exact bytes, provenance,
+historical expiry, attribution and inspection-only/ineligible-reuse status;
+runtime databases, raw state and unrelated material remain excluded.
+
 Increment 8 accepted within scope on 4 November 2026. See the
 [contract and exact I7 source register](../docs/architecture/build-increment-8.md).
-Repository and Delivery handoff: propose the exact package inventory and reviewed
-evidence, verify source identities and exclusions, then stop for content review.
-Package preparation and Git delivery require separate authorization.
+Delivery to `origin/main` is complete at `bf6a147dd1dae6183b1b7d93c620182b32a263a1`,
+based on Repository and Delivery's verification. No further action is released.
+
+### Increment 8 delivery closeout
+
+The shared ledger is closed at **38/90 recorded active minutes**. Walkthrough time
+and assistance remain unrecorded. Both registered I7 source files remain unchanged
+byte for byte, as verified by their registered SHA-256 hashes. I4 remains closed
+with limitations; independent human reproduction remains unmet. MASTER recorded
+this closeout here only, without Git operations.
 
 ### Increment 8 acceptance checkpoint — 4 November 2026
 
@@ -78,7 +130,7 @@ sample and hashes, including 322 protected files, without replaying tests or CLI
 The owner walkthrough is separate from both. I4 remains closed with limitations;
 independent human reproduction remains unmet.
 
-Ledger: 11/90 carried plus 2 conservative MASTER minutes for review and recording;
+At acceptance: 11/90 carried plus 2 conservative MASTER minutes for review and recording;
 13/90 recorded, at most 77 remain less unrecorded effort. Checkpoint 45, hard stop 90.
 Record acceptance here rather than appending to the registered decision source:
 the lookup intentionally rejects any whole-file identity change. Preserve the
