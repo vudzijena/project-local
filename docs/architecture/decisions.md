@@ -428,3 +428,29 @@ author-run tests and Verification's independent read-only review. No new approva
 or broader qualification follows. I4 remains closed with limitations and
 independent human reproduction unmet. Repository and Delivery handoff is proposal
 only; preparation and Git delivery await separate authorization.
+
+## Increment 7 delivery closeout
+
+Owner-reported delivery to `origin/main`: `8b7591074070188ee53b236db7c78ab853fb6ccb`.
+Repository and Delivery prepared and staged the 14-path package. Verification and
+Evidence committed, pushed and verified the reviewed tree, matching local/remote
+`main` and clean working tree after the prompt was pasted into the wrong chat.
+This one-off routing deviation does not change ownership: future Git delivery
+stays with Repository and Delivery. Ledger closed at **27/120 recorded active
+minutes**. See [delivery closeout](../../progress/README.md#increment-7-delivery-closeout).
+
+## Increment 8 scope approved — 4 November 2026
+
+Direct owner approval in MASTER adopts Design proposal `01a1a792-98db-7ca2-8f6f-3d2c8809fde8`.
+Use delivered implementation baseline `8b7591074070188ee53b236db7c78ab853fb6ccb`.
+The [I8 contract and source register](build-increment-8.md) define one local I7
+decision lookup and one manual fresh-chat walkthrough. The output supplies
+context only, with no execution authority. Register reviewed passages before
+implementation and stop if authority is unclear. I4 remains closed with
+limitations; independent human reproduction remains unmet.
+
+90 shared active minutes, checkpoint 45, initial evidence by 60, stop at 90.
+MASTER charges 4 minutes for source review, recording and verification, leaving
+at most 86 less unrecorded effort. Zero application AI, model metadata or external
+service calls. Detailed work belongs to Implementation and Integration. No
+implementation, chat dispatch or Git operations in this recording step.

@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-04",
+  "scope": "One registered local decision lookup and manual fresh-chat handoff",
+  "owner_walkthrough": {
+    "source": "MASTER acceptance in progress/README.md",
+    "reported": "The owner-mediated fresh chat correctly identified I7 scope, separate approval boundaries, evidence limits and need for fresh owner authorization.",
+    "time": "unrecorded",
+    "active_duration": "unrecorded",
+    "assistance": "unrecorded"
+  },
+  "author": {
+    "tests_passed": 4,
+    "cli_observations": "Two identical outputs. Denied and unknown IDs blocked with empty stdout."
+  },
+  "verification": {
+    "turn": "01a1a799-c144-7ee3-afe3-3c51af339937",
+    "independent_read_only_review": "Reviewed source, locators, sample and hashes including 322 protected files without replaying tests or CLI."
+  },
+  "delivery": {
+    "registered_sources": {
+      "docs/architecture/decisions.md": {
+        "sha256": "024f697c3edc825e3cced2d032286e4ea4d51791e20373c8b5c407f4193f833a",
+        "bytes": 32374
+      },
+      "evidence/increment-7/reviewed-evidence.json": {
+        "sha256": "b26f13cb05a6e37a3dccc35afd2b53a2aa569a4f55bb4094acd204a49068ceed",
+        "bytes": 2782
+      }
+    },
+    "cli_check": "Delivery verified that the CLI and both registered sources matched their expected Git bytes. The direct registered lookup succeeded and its 290-word output matched the retained author sample after newline normalization.",
+    "output_lf_sha256": "38e3b0fc79a3946479f8443255df84a94092453868ba359a90ed67d046a7af67",
+    "author_baseline_hash_matches": 321,
+    "expected_difference": "Later MASTER acceptance in progress/README.md; received bytes preserved",
+    "historical_runtime_paths_and_hashes_matched": 199,
+    "temporary_copy_check": "The sandbox blocked the temporary-copy check before CLI execution."
+  },
+  "limits": [
+    "Context only; further work requires fresh owner authorization.",
+    "I4 closed with limitations. Independent human reproduction remains unmet.",
+    "Raw captures, logs, preservation maps and runtime stores excluded."
+  ]
+}

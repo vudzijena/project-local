@@ -57,10 +57,47 @@ The [20 October snapshot](2026-10-20.md) remains historical.
 
 ## Next authorized action
 
-Increment 7 is ACCEPTED within the [two-input CSV contract](../docs/architecture/build-increment-7.md).
-The next handoff is a bounded Repository and Delivery package proposal; preparation
-and Git delivery require separate authorization. I4 remains closed with limitations;
+Increment 8 accepted within scope on 4 November 2026. See the
+[contract and exact I7 source register](../docs/architecture/build-increment-8.md).
+Repository and Delivery handoff: propose the exact package inventory and reviewed
+evidence, verify source identities and exclusions, then stop for content review.
+Package preparation and Git delivery require separate authorization.
+
+### Increment 8 acceptance checkpoint — 4 November 2026
+
+Direct owner acceptance in MASTER: one registered decision lookup and one manual
+fresh-chat handoff. The owner reports that the fresh chat correctly identified I7's
+scope, separate approval boundaries, evidence limits and need for fresh owner
+authorization. This is owner-mediated evidence of handoff usefulness. Walkthrough
+time, active duration and assistance are unrecorded. The handoff gives context only.
+
+[Author evidence](../evidence/increment-8/readiness.md): four passing tests and two
+identical CLI outputs, not independent execution. Verification turn
+`01a1a799-c144-7ee3-afe3-3c51af339937` independently reviewed source, locators,
+sample and hashes, including 322 protected files, without replaying tests or CLI.
+The owner walkthrough is separate from both. I4 remains closed with limitations;
 independent human reproduction remains unmet.
+
+Ledger: 11/90 carried plus 2 conservative MASTER minutes for review and recording;
+13/90 recorded, at most 77 remain less unrecorded effort. Checkpoint 45, hard stop 90.
+Record acceptance here rather than appending to the registered decision source:
+the lookup intentionally rejects any whole-file identity change. Preserve the
+registered sources, stores and approvals. No implementation or Git operations.
+
+Increment 7 is ACCEPTED within the [two-input CSV contract](../docs/architecture/build-increment-7.md).
+Delivery to `origin/main` is complete at `8b7591074070188ee53b236db7c78ab853fb6ccb`,
+as reported by the owner. The I7 ledger is closed at 27/120 recorded active minutes.
+I4 remains closed with limitations; independent human reproduction remains unmet.
+
+### Increment 7 delivery closeout
+
+Repository and Delivery prepared and staged the reviewed 14-path package.
+Verification and Evidence committed, pushed and performed the final Git checks
+after the owner pasted the delivery prompt into the wrong chat. The delivery
+report confirms the reviewed tree matched the commit, local and remote `main`
+matched and the working tree was clean. MASTER records the report without a new
+Git check. This was a one-off routing deviation; future Git delivery remains
+with Repository and Delivery. Final recorded effort: **27/120 active minutes**.
 
 ### Increment 7 acceptance checkpoint — 3 November 2026
 
@@ -81,7 +118,7 @@ distinct from owner observations. Preserve separate approval lifecycles, origina
 state and evidence. Procedure revocation blocks new admission; it does not cancel
 admitted work. No wider qualification follows.
 
-Shared budget: 16/120 through Verification plus 2 conservative MASTER recording
+At acceptance: 16/120 through Verification plus 2 conservative MASTER recording
 minutes = 18/120 recorded, at most 102 remaining less unrecorded effort. Checkpoint
 60 and hard stop 120 unchanged. Delivery: propose exact inventory and reviewed
 synthetic evidence, verify hashes/exclusions and stop for content review. No

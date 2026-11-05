@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-04",
+  "state": "content review",
+  "baseline_head": "8b7591074070188ee53b236db7c78ab853fb6ccb",
+  "paths": 9,
+  "hashed_payloads": 8,
+  "registered_sources": {
+    "docs/architecture/decisions.md": {
+      "sha256": "024f697c3edc825e3cced2d032286e4ea4d51791e20373c8b5c407f4193f833a",
+      "bytes": 32374
+    },
+    "evidence/increment-7/reviewed-evidence.json": {
+      "sha256": "b26f13cb05a6e37a3dccc35afd2b53a2aa569a4f55bb4094acd204a49068ceed",
+      "bytes": 2782
+    }
+  },
+  "unchanged_dependency": "evidence/increment-7/reviewed-evidence.json",
+  "files": [
+    {
+      "path": "docs/architecture/build-increment-8.md",
+      "purpose": "Approved contract and source register",
+      "sha256": "92bcc763b285ed8a7e2c0c252ae871fa29fa2486ec0b00dd97a1f463b61d07f0",
+      "bytes": 4867,
+      "expected_git_blob_oid": "348654695663e6c43091b9df059fd3cdc370a1c1"
+    },
+    {
+      "path": "docs/architecture/decisions.md",
+      "purpose": "Pinned decision source",
+      "sha256": "024f697c3edc825e3cced2d032286e4ea4d51791e20373c8b5c407f4193f833a",
+      "bytes": 32374,
+      "expected_git_blob_oid": "7b59c8b7a9419d9721df69dcfee1ce16e90bac53"
+    },
+    {
+      "path": "evidence/increment-8/delivery-proposal-2026-11-04.md",
+      "purpose": "Exact inventory and content review handoff",
+      "sha256": "d724adfa67146dff431c163d501492292b82863193e7dc567aa1551934de923e",
+      "bytes": 2152,
+      "expected_git_blob_oid": "c408e8a4e01bfb4dd013b025d50293a7570c49d5"
+    },
+    {
+      "path": "evidence/increment-8/readiness.md",
+      "purpose": "Historical author checks",
+      "sha256": "9dc64d794d40b25d8fbaa183d06a18291113a422ac5390c18900e75489d7dc0c",
+      "bytes": 4414,
+      "expected_git_blob_oid": "8dd0b6dfda1359f47454ea616c04a1c4fffdbebc"
+    },
+    {
+      "path": "evidence/increment-8/reviewed-evidence.json",
+      "purpose": "Reviewed evidence and attribution",
+      "sha256": "bf30ef0d434fc871b75f6be48e129f2af6e6910a67dcd794d06a7f222d28ec96",
+      "bytes": 2076,
+      "expected_git_blob_oid": "38d42a26a589bc66f08f9d035054a6b5ef55b696"
+    },
+    {
+      "path": "evidence/increment-8/sharing-manifest.json",
+      "purpose": "Exact paths and payload hashes"
+    },
+    {
+      "path": "progress/README.md",
+      "purpose": "MASTER acceptance and walkthrough",
+      "sha256": "d22d1f393dbd5fefe88fafc5e64057d122225443a0970134093ddc08207e6c70",
+      "bytes": 36380,
+      "expected_git_blob_oid": "b6060419680c2f735df3ec76881d6b65a25fe979"
+    },
+    {
+      "path": "src/project_local/handoff.py",
+      "purpose": "Read-only handoff CLI",
+      "sha256": "a8658c4a34c7f85127fc520302e69912478720da3c5ee1df990de5d75c67538d",
+      "bytes": 3841,
+      "expected_git_blob_oid": "9e63dd047cf813ba8039350eb46fc7bd659dace2"
+    },
+    {
+      "path": "tests/project_local/test_handoff.py",
+      "purpose": "Scoped author tests",
+      "sha256": "033d73c4039e41033db1da597e28cb70d8483c8336d7467ffe905b3e9552f80e",
+      "bytes": 4682,
+      "expected_git_blob_oid": "4d9cd8e9c08073fcb92dde12d3bcea34855927b8"
+    }
+  ]
+}
