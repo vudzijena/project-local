@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-05",
+  "state": "content review",
+  "baseline_head": "d4ef07f58654bd1a8c13e3c6199f9c515ff3b0b5",
+  "paths": 10,
+  "hashed_payloads": 9,
+  "pinned_sources": {
+    "docs/architecture/decisions.md": "024f697c3edc825e3cced2d032286e4ea4d51791e20373c8b5c407f4193f833a",
+    "evidence/increment-7/reviewed-evidence.json": "b26f13cb05a6e37a3dccc35afd2b53a2aa569a4f55bb4094acd204a49068ceed"
+  },
+  "files": [
+    {
+      "path": "docs/architecture/build-increment-10.md",
+      "purpose": "Approved seven-check cancellation contract",
+      "bytes": 4816,
+      "sha256": "1936981a30aef2db75e80296b5d5a6af01c0ec6670e232ba7b251394f32535e5",
+      "expected_git_blob_oid": "d77a5659c2c9702ff2773250e452dc54efd703ff"
+    },
+    {
+      "path": "evidence/increment-10/delivery-proposal-2026-11-05.md",
+      "purpose": "Exact inventory, scope, checks and content review handoff",
+      "bytes": 4980,
+      "sha256": "61835922b4f88ea5530c6534e2b8f595d4d7cd82a31ea29aeb8fddc76e6cccee",
+      "expected_git_blob_oid": "374b93f3cde31f6bca956f558e7ddcb52bd40b15"
+    },
+    {
+      "path": "evidence/increment-10/readiness.md",
+      "purpose": "Original author tests, failures/fixes, cleanup findings and limits",
+      "bytes": 11254,
+      "sha256": "d8f004ebfc35b8888bff9fe2c1895e1b2a09f8768aa641b686f6f8b967314df7",
+      "expected_git_blob_oid": "259b3ea893250b33513dae9220d441de1051badb"
+    },
+    {
+      "path": "evidence/increment-10/reviewed-evidence.json",
+      "purpose": "Safe selected cancellation reports, recovery findings and observer attribution",
+      "bytes": 8272,
+      "sha256": "a23ee3fbc8a848fdb4361582413d2612009f01aff0ab5f6f99fac209f164a6a2",
+      "expected_git_blob_oid": "a085ea5ba2da04b68543fb40084bae6bed139aed"
+    },
+    {
+      "path": "evidence/increment-10/sharing-manifest.json",
+      "purpose": "Exact ten paths and nine payload identities"
+    },
+    {
+      "path": "progress/README.md",
+      "purpose": "MASTER acceptance, owner walkthrough, assistance and historical closeouts",
+      "bytes": 43990,
+      "sha256": "57e6cc4b4eef066069319c005a29bffb42e4d81edcdd937b0dd4c090a00b084f",
+      "expected_git_blob_oid": "fe39da7fccbc703de9bd4c1b6ea293b9a170e56c"
+    },
+    {
+      "path": "src/project_local/cancel_csv.py",
+      "purpose": "Direct-child cancellation controller and explicit recovery integration",
+      "bytes": 9699,
+      "sha256": "0cf56178731b741e4164517dba064daeb3577aa389a4b2966b3553c0c73dfd9c",
+      "expected_git_blob_oid": "ef4fa7259808271fb5cabbfdd2937283b74507c2"
+    },
+    {
+      "path": "src/project_local/checkpoint.py",
+      "purpose": "Approved assigned-root/app-type extension and no-op pre-persistence boundary",
+      "bytes": 14218,
+      "sha256": "107ad72a55eebe158c90dae9fa2bbeea827a924bd8c2965b4086271176a05c1a",
+      "expected_git_blob_oid": "251ad343fa56c061730cd725b767147d28171765"
+    },
+    {
+      "path": "tests/project_local/cancel_worker.py",
+      "purpose": "Private actual-console fixture with labelled test pauses",
+      "bytes": 3339,
+      "sha256": "c4e84ed0483e570635ae5acb1085eb4a1fdd54f7db8d4e066ed6639234e2cf40",
+      "expected_git_blob_oid": "8ad22a8a82d64e20af35e498aa3e16249b3b72ef"
+    },
+    {
+      "path": "tests/project_local/test_cancel_csv.py",
+      "purpose": "Four author cancellation tests",
+      "bytes": 10126,
+      "sha256": "e5a1780fa16b2ee8612b8f1e36bb4c173236e9913cc8bf3e106df6db886171c9",
+      "expected_git_blob_oid": "b3d9315890493946df02c80e3f7e35b5585a51cc"
+    }
+  ]
+}

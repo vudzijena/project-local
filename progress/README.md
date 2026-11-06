@@ -57,10 +57,73 @@ The [20 October snapshot](2026-10-20.md) remains historical.
 
 ## Next authorized action
 
+Increment 10 ACCEPTED within its [Windows/single directly owned CSV worker contract](../docs/architecture/build-increment-10.md)
+on 5 November 2026. Next handoff: Repository and Delivery proposes the exact package
+and reviewed evidence for content review. Preparation and Git delivery require
+separate authorization; no implementation or rerun is released.
+
+### Increment 10 acceptance checkpoint — 5 November 2026
+
+Direct owner acceptance in MASTER. Owner-reported walkthrough: normal execution
+completed as an unapproved draft. At labelled test-only pauses, Ctrl+C confirmed
+worker exit in approximately 0.0078s before checkpoint persistence, 0.0165s after
+persistence, and 0.0135s after publication. These reported measurements are below
+the five-second target; they are not production-duration benchmarks or a general
+cancellation guarantee. Before-checkpoint explicit recovery blocked with a Blocked
+exception displayed as a traceback by the direct Python command. Preserve this
+presentation limitation; no repair or silent replacement run is inferred.
+
+Prepared-checkpoint explicit recovery returned a draft, calculation count 1 and
+approval false. Post-publication recovery reported matched_published_output with
+the same artifact hash, calculation count 1 and approval false. Publication is
+not rolled back. Assistance: this chat's step-by-step guidance. Active walkthrough
+time is unrecorded; precise start/end, task/PID identities and artifact hash values
+are not supplied in this acceptance instruction. MASTER did not replay execution.
+
+[Author evidence](../evidence/increment-10/readiness.md) separately records 31
+affected passing tests followed by four passing I10 checks after the final fixture
+guard. Verification turn `01a1aed3-5529-7631-af7e-1e08cfc1e8d2` independently
+reviewed source, failure/fix history, worker events/timings and cleanup records,
+rehashed 375 protected files and checked 233 historical runtime inventory entries.
+It did not rerun workers, tests, recovery or lookup. Author console automation
+and its different stop timings are separate from the owner's keypress walkthrough.
+Timeout/regression approval fixtures were simulated; I10 created no approvals.
+Failed-run worker absence checks show later absence, not precise termination cause
+or successful stop latency. Killed workers retain persisted events, not invented
+final audit counters. Preserve these distinctions and failures in delivery.
+
+Qualification remains Windows, one directly owned worker, cooperating commands,
+declared test boundaries and explicit recovery. Acceptance approves no artifact
+and does not establish general cancellation, process-tree/service cancellation,
+broader recovery, power-loss durability, independent human reproduction or full-
+state restore. I4 remains closed with limitations. Prior approvals, expiries,
+state and evidence remain unchanged. Both I8-pinned source files retain their
+registered hashes; no repinning or fresh lookup execution.
+
+Ledger: owner-carried 20/120 plus 2 conservative MASTER minutes for reading,
+recording and hash verification = 22/120 recorded; at most 98 remain less
+unrecorded effort including walkthrough time. Checkpoint 60 and hard stop 120
+unchanged. Repository and Delivery handoff: propose exact inventory, safe reviewed
+worker/owner evidence with separate attribution, hash/preservation/exclusion checks,
+and a content-review stop. No package preparation, implementation or Git operations
+in MASTER; this authorized progress update is the only file changed.
+
 Increment 9 ACCEPTED within its [isolated CSV inspection-restore contract](../docs/architecture/build-increment-9.md)
-on 5 November 2026. Repository and Delivery handoff: propose the exact package
-inventory and reviewed synthetic evidence, verify hashes/exclusions and stop for
-content review. Preparation and Git delivery require separate authorization.
+on 5 November 2026. Delivered to `origin/main` at
+`d4ef07f58654bd1a8c13e3c6199f9c515ff3b0b5`, based on Repository and Delivery's
+verification. No further work is released.
+
+### Increment 9 delivery closeout — 5 November 2026
+
+Owner-reported delivery based on Repository and Delivery's verification; MASTER
+did not perform fresh Git checks. Ledger closed at **23/120 recorded active
+minutes**. Owner walkthrough time remains unrecorded; step-by-step chat assistance
+is disclosed. Both I8-pinned source files remain byte-identical to their registered
+hashes. The restore remains inspection-only and ineligible for approved reuse;
+historical approval details and original expiry do not establish current validity
+or absence of later revocation. I4 remains closed with limitations; independent
+human reproduction and full-state restore remain unmet. This closeout changes
+only progress/README.md, without Git operations.
 
 ### Increment 9 acceptance checkpoint — 5 November 2026
 
@@ -93,7 +156,7 @@ histories and original expiries. I4 remains closed with limitations; independent
 human reproduction and full-state restore remain unmet. Existing records, stores,
 approvals and evidence are unchanged except this authorized progress update.
 
-Ledger: owner-carried 12/120 plus 2 conservative MASTER minutes for review,
+At acceptance: owner-carried 12/120 plus 2 conservative MASTER minutes for review,
 recording and hash verification = 14/120 recorded; at most 106 remain less
 unrecorded effort, including walkthrough time. Checkpoint 60 and hard stop 120
 unchanged. Both I8-pinned files remain byte-identical to their registered hashes;

@@ -54,9 +54,13 @@ class WriterLock:
 class CheckpointApp(csv_totals.CsvApp):
     """I5-only adapter; callers must hold WriterLock, including during setup."""
 
+    @property
+    def state_root(self):
+        return WORK
+
     def __init__(self, work, *, create=False, readonly=False):
         work = Path(work).resolve()
-        if not work.is_relative_to(WORK.resolve()):
+        if not work.is_relative_to(self.state_root.resolve()):
             raise Blocked("Checkpoint adapter cannot open accepted or external state.")
         self.input_id = "supplies-v1"
         fresh = not (work / "state.sqlite3").exists()
@@ -88,9 +92,15 @@ class CheckpointApp(csv_totals.CsvApp):
 class Recovery:
     """No I/O on construction. CLI has no caller-selected path/fault hook."""
 
+    app_type = CheckpointApp
+
+    @property
+    def state_root(self):
+        return WORK
+
     def __init__(self, work=None, *, boundary=None):
         self.work = Path(work if work is not None else WORK / "supplies-v1").resolve()
-        if not self.work.is_relative_to(WORK.resolve()):
+        if not self.work.is_relative_to(self.state_root.resolve()):
             raise Blocked("Recovery state must remain isolated under increment-5.")
         self.boundary = boundary or (lambda phase, request_id: None)
 
@@ -112,7 +122,7 @@ class Recovery:
             if not (self.work / "state.sqlite3").exists() and any(
                     p.name != ".writer.lock" for p in self.work.iterdir()):
                 raise Blocked("Ambiguous orphaned state; no creation or replacement.")
-            app = CheckpointApp(self.work, create=create, readonly=readonly)
+            app = self.app_type(self.work, create=create, readonly=readonly)
             try:
                 yield app
             finally:
@@ -214,6 +224,7 @@ class Recovery:
             sha = digest(data)
             metadata = {"checkpoint_version": CHECKPOINT_VERSION, "id": request_id,
                         "binding": binding, "artifact_sha256": sha, "bytes": len(data)}
+            self.boundary("before_checkpoint", request_id)
             app.metadata()
             app.db.execute("INSERT INTO checkpoints VALUES(?,?,?,?,?)",
                            (request_id, canonical(metadata), sqlite3.Binary(data), sha,

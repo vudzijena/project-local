@@ -1,0 +1,170 @@
+{
+  "date": "2026-11-05",
+  "scope": "Accepted Windows single directly owned CSV worker cancellation and explicit recovery",
+  "owner_walkthrough": {
+    "source": "MASTER acceptance checkpoint in progress/README.md",
+    "reported_normal_execution": "Completed as an unapproved draft",
+    "reported_stop_seconds": {
+      "before_checkpoint": 0.0078,
+      "checkpoint_persisted": 0.0165,
+      "published": 0.0135
+    },
+    "pauses": "Deliberate labelled test-only pauses; timings do not measure realistic CSV duration",
+    "recovery": [
+      "Before checkpoint blocked with expected Blocked exception displayed as traceback by direct Python command; retain presentation limitation.",
+      "Prepared checkpoint recovered to draft with calculation count1, approval false.",
+      "Post-publication recovery matched_published_output with same artifact hash, calculation count1, approval false. Publication retained."
+    ],
+    "assistance": "Step-by-step guidance in the owner chat",
+    "active_time": "unrecorded",
+    "precise_start_end_task_PIDs_and_hash_values": "not supplied in acceptance instruction"
+  },
+  "author": {
+    "affected_passed": 31,
+    "composition": {
+      "I5": 23,
+      "I10": 4,
+      "I8": 4
+    },
+    "final_fixture_guard_retest_passed": 4,
+    "selected_actual_console_reports": [
+      {
+        "test_pause": "before_checkpoint",
+        "observation_source_sha256": "176020d38edc6fffb8fdd292e9db4b1d09bee52d9ab8dae5a96a580938799915",
+        "report": {
+          "id": "7b01eb92-63ef-49d1-bb90-3271bef9e2f7",
+          "stored_status": "computing",
+          "approved": false,
+          "effect": "no_result_exists",
+          "next": "incomplete task; explicit review, no automatic retry or recovery",
+          "worker_pid": 30640,
+          "exit_code": 1,
+          "worker_exit_confirmed": true,
+          "cancellation_requested": true,
+          "cancel_requested_monotonic": 1842734.2686725,
+          "exit_confirmed_monotonic": 1842734.277548,
+          "stop_seconds": 0.008875499945133924,
+          "within_five_seconds": true
+        }
+      },
+      {
+        "test_pause": "checkpoint_persisted",
+        "observation_source_sha256": "9641feb92f7d68832c8982e8a8cba7462e82451990f36f89cabb965f1692c409",
+        "report": {
+          "id": "8988586b-2fd0-4f3f-ba18-645ed0f2e7e2",
+          "stored_status": "prepared",
+          "approved": false,
+          "effect": "checkpoint_needs_explicit_recovery",
+          "next": "explicit recover command only",
+          "worker_pid": 28888,
+          "exit_code": 1,
+          "worker_exit_confirmed": true,
+          "cancellation_requested": true,
+          "cancel_requested_monotonic": 1842737.1872613,
+          "exit_confirmed_monotonic": 1842737.1989282,
+          "stop_seconds": 0.011666900012642145,
+          "within_five_seconds": true
+        }
+      },
+      {
+        "test_pause": "published",
+        "observation_source_sha256": "d8c1bd2f670b9214af1a9f32bd6fe020a8c8c31e08ae920b6cf3f88c11185f1a",
+        "report": {
+          "id": "731d7635-0d1c-485c-a238-3a91db5d7bfe",
+          "stored_status": "prepared",
+          "approved": false,
+          "effect": "publication_completed",
+          "next": "explicit recovery to finalize",
+          "worker_pid": 5684,
+          "exit_code": 1,
+          "worker_exit_confirmed": true,
+          "cancellation_requested": true,
+          "cancel_requested_monotonic": 1842740.2017212,
+          "exit_confirmed_monotonic": 1842740.2117657,
+          "stop_seconds": 0.010044499998912215,
+          "within_five_seconds": true
+        }
+      }
+    ],
+    "recovery": "Author tests assert active contender exclusion, no writes after confirmed exit, pre-checkpoint blocking, exact prepared-byte recovery without recalculation/approval, post-publication finalization and idempotence.",
+    "timeout": "SIMULATED timeout retains exclusion and reports unconfirmed without effect inspection; no actual hung-process qualification",
+    "approvals": "Existing regression approval fixtures SIMULATED; I10 created no approvals",
+    "killed_worker_counters": "Persisted events retained; no final audit counters fabricated"
+  },
+  "failed_runs": {
+    "first": "Three boundary subcases failed when AttachConsole returned error5. Helper now detaches its own console. Cleanup/resource warnings and pipe handling were fixed.",
+    "later_absence_checks": [
+      {
+        "pid": 7128,
+        "OpenProcess_error": 87,
+        "process_no_longer_exists": true,
+        "qualification": "post-failure absence only, not cancellation latency evidence"
+      },
+      {
+        "pid": 29548,
+        "OpenProcess_error": 87,
+        "process_no_longer_exists": true,
+        "qualification": "post-failure absence only, not cancellation latency evidence"
+      },
+      {
+        "pid": 20880,
+        "OpenProcess_error": 87,
+        "process_no_longer_exists": true,
+        "qualification": "post-failure absence only, not cancellation latency evidence"
+      }
+    ],
+    "second": "An actual console signal did not interrupt an unbounded Windows wait. Test and cleanup timed out. Worker28184 later absent; stop latency unknown.",
+    "second_later_absence_check": {
+      "pid": 28184,
+      "process_no_longer_exists": true,
+      "OpenProcess_error": 87
+    },
+    "qualification": "Later absence does not establish precise termination cause or successful cancellation latency. Attempted cleanup found no process and terminated nothing.",
+    "fixes": "Bounded production waits, stronger fixture/supervisor cleanup and corrected adapter properties. Failed records preserved."
+  },
+  "verification": {
+    "turn": "01a1aed3-5529-7631-af7e-1e08cfc1e8d2",
+    "independent_read_only_checks": "Reviewed source, failure/fix history, worker events/timings and cleanup records. Rehashed375 protected files and checked233 historical runtime entries.",
+    "execution": "No worker, tests, recovery or lookup rerun. Review recommended readiness before owner walkthrough."
+  },
+  "delivery": {
+    "current_author_baseline_matches": 374,
+    "expected_differences": [
+      "Approved checkpoint.py implementation",
+      "Later MASTER acceptance in progress/README.md"
+    ],
+    "historical_runtime_files_hash_and_inventory_matches": 233,
+    "pinned_sources": {
+      "docs/architecture/decisions.md": "024f697c3edc825e3cced2d032286e4ea4d51791e20373c8b5c407f4193f833a",
+      "evidence/increment-7/reviewed-evidence.json": "b26f13cb05a6e37a3dccc35afd2b53a2aa569a4f55bb4094acd204a49068ceed"
+    },
+    "executed_checks": "Source/AST, identities, retained reports, monotonic arithmetic, log totals, inventory, links, whitespace and exclusion checks. No tests, worker, recovery or lookup execution.",
+    "whitespace_history": {
+      "initial_finding": {
+        "file": "src/project_local/checkpoint.py",
+        "line": 293,
+        "finding": "new blank line at EOF",
+        "treatment": "received accepted source preserved; requires separately authorized correction and identity refresh before staging"
+      },
+      "resolved": "Authorized formatting-only removal of one final LF; git diff --check passes",
+      "earlier_author_tested_identity": {
+        "bytes": 14219,
+        "sha256": "6095e05c35b1bbe4dd945c3ef693edf6278f49a9496cfa1745ddb301999d096f"
+      },
+      "final_reviewed_identity": {
+        "bytes": 14218,
+        "sha256": "107ad72a55eebe158c90dae9fa2bbeea827a924bd8c2965b4086271176a05c1a"
+      },
+      "byte_comparison": "Appending one LF to the final file reproduces the earlier hash",
+      "test_and_runtime_reruns": "none",
+      "review_state": "refreshed package awaiting independent content review"
+    }
+  },
+  "limits": [
+    "Current Windows laptop, one directly owned child, cooperating commands and declared test pauses.",
+    "No process-tree/service cancellation, supervisor-death survival, hostile execution, hard real-time or power-loss qualification.",
+    "Unconfirmed cancellation retains writer exclusion and blocks further work; explicit recovery only after confirmed exit.",
+    "I4 CLOSED WITH LIMITATIONS / NOT PASSED. Independent human reproduction and full-state restore remain unmet.",
+    "Raw captures, logs, runtime stores and preservation maps excluded."
+  ]
+}
