@@ -1,0 +1,87 @@
+{
+  "date": "2026-11-08",
+  "state": "independent content review",
+  "baseline_head": "0099c86c9fbf37181366f010339a90da56b3c262",
+  "paths": 11,
+  "hashed_payloads": 10,
+  "pinned_sources": {
+    "docs/architecture/decisions.md": "024f697c3edc825e3cced2d032286e4ea4d51791e20373c8b5c407f4193f833a",
+    "evidence/increment-7/reviewed-evidence.json": "b26f13cb05a6e37a3dccc35afd2b53a2aa569a4f55bb4094acd204a49068ceed"
+  },
+  "files": [
+    {
+      "path": "docs/architecture/build-increment-11.md",
+      "purpose": "Frozen receipt contract plus author measurement mapping",
+      "bytes": 6827,
+      "sha256": "701a3372b9c8014d11f66e3dca40fe23f7339fc2555e08b199611ce9d44bd7bc",
+      "expected_git_blob_oid": "eeef438139ffe1920ad9ec9fc5f16b3ac23d7eca"
+    },
+    {
+      "path": "evidence/increment-11/delivery-proposal-2026-11-08.md",
+      "purpose": "Exact sharing inventory, checks and content-review checkpoint",
+      "bytes": 4098,
+      "sha256": "0976350999ce73b0d39ff384e3412a5457f9658b8f5b31c1b56f2dbbd7710024",
+      "expected_git_blob_oid": "cb6f81e980ba236ca8b440be1acc2d51dfd3665f"
+    },
+    {
+      "path": "evidence/increment-11/readiness.md",
+      "purpose": "Historical author-run checks, declarations and limits",
+      "bytes": 10087,
+      "sha256": "33476ba7ba168e27029c3fe868d6496f25fb112de069444713888fa225be799f",
+      "expected_git_blob_oid": "12690df93e110b65d7df3a9ce9d20fad76c9c3ff"
+    },
+    {
+      "path": "evidence/increment-11/reviewed-evidence.json",
+      "purpose": "Selected synthetic receipt observations and separate observer attribution",
+      "bytes": 11419,
+      "sha256": "40ef568d943b5c9ddae5b391d318d5b463c256842210d0ee373418d01e9d1350",
+      "expected_git_blob_oid": "c8245bb6e74a2bb0ee95eca0dbf0674367517e13"
+    },
+    {
+      "path": "evidence/increment-11/sharing-manifest.json",
+      "purpose": "Exact eleven paths, ten payload hashes/sizes and Git blob identities"
+    },
+    {
+      "path": "progress/README.md",
+      "purpose": "MASTER acceptance, owner observations, assisted effort and historical closeouts",
+      "bytes": 48799,
+      "sha256": "19b41d89738cc7f5dcf9751b935ea78ffc6fcf1766fd13d34e6514f916fec888",
+      "expected_git_blob_oid": "c1ab13616a1be01abbd68b32581f639c747fcca5"
+    },
+    {
+      "path": "src/project_local/csv_totals.py",
+      "purpose": "Approved default-delegating calculator observation hook",
+      "bytes": 10958,
+      "sha256": "15e3b1ce59ea6b4643001250cf491d0002cede5b9f2a99805af8e04b7bd7e226",
+      "expected_git_blob_oid": "ab5842d7c269601ad7f1f4bd159c859d5970de1f"
+    },
+    {
+      "path": "src/project_local/desktop_model.py",
+      "purpose": "Approved default-delegating store opening hook",
+      "bytes": 7689,
+      "sha256": "7eb8c775c6224946fa8a01e26d7ab0175f5c59822dd1bed7df9147bc6a5420f5",
+      "expected_git_blob_oid": "64cb88b022609a3e99bcc17bce27820017ea5b1b"
+    },
+    {
+      "path": "src/project_local/receipt_desktop.py",
+      "purpose": "Receipt viewer and copy UI integration",
+      "bytes": 2951,
+      "sha256": "adfdf21040008dd0c444b315f62ebad1cd4df977b97477c8541d1eabcbcf788c",
+      "expected_git_blob_oid": "5fb805f434619449dab06453b05dd0e43b2397e8"
+    },
+    {
+      "path": "src/project_local/receipts.py",
+      "purpose": "I11 isolated adapter, per-action counts and receipt model",
+      "bytes": 4506,
+      "sha256": "27c172a846d35e4b2173beeb15a9d1b513a1795a3adffa7cdbf4ec14f8c4cc44",
+      "expected_git_blob_oid": "9823fa546c5655b695033b74c158a4ecadc10cf6"
+    },
+    {
+      "path": "tests/project_local/test_receipts.py",
+      "purpose": "Five scoped author receipt tests",
+      "bytes": 9477,
+      "sha256": "0a5bf439e91888a9976262116e172a7bac9b0f64aa881647bdca7ac55f3fff25",
+      "expected_git_blob_oid": "f33c237bd443fd5854eba68de9e366b8ac2c0376"
+    }
+  ]
+}

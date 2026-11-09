@@ -107,6 +107,9 @@ class CsvApp(App):
     def admit_new(self, actor):
         """Optional admission check after prior-result lookup."""
 
+    def calculate_rows(self, rows):
+        return calculate(rows)
+
     @property
     def state_root(self):
         # Default I2 boundary; the internal I3 subclass supplies its assigned root.
@@ -187,7 +190,7 @@ class CsvApp(App):
         self.db.execute("INSERT INTO totals_runs VALUES(?,?,1,NULL)", (request_id, input_id))
         self.db.commit()  # count attempt before arithmetic; never retry ambiguous work
         try:
-            data = calculate(rows)
+            data = self.calculate_rows(rows)
             with self.artifact(request_id).open("xb") as stream:
                 stream.write(data)
             self.metadata()

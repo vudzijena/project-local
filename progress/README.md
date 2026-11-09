@@ -57,10 +57,81 @@ The [20 October snapshot](2026-10-20.md) remains historical.
 
 ## Next authorized action
 
+Increment 11 ACCEPTED within the [contracted execution receipt scope](../docs/architecture/build-increment-11.md)
+on 8 November 2026. Repository and Delivery handoff: propose the exact inventory,
+reviewed evidence, hashes and exclusions; stop for content review before staging
+or Git delivery. No package preparation or Git operations are performed in MASTER.
+
+### Increment 11 owner acceptance — 8 November 2026
+
+Direct owner acceptance in MASTER based on owner-supplied screenshots, copied
+receipts and observations in this chat. Owner reports both inputs produced drafts:
+supplies 31.50, office 30.50, each with 1 action calculation. After separate exact-
+result approvals, both reused the same task/artifact identities with 0 action
+calculations. Repeating unapproved results blocked without replacement calculation.
+Bob was denied with identities redacted and prior content removed; the owner
+explicitly confirms the open receipt viewer cleared on profile change. Application
+AI calls remained unknown, not zero inferred from this offline route.
+
+Preserve the initially blocked supplies repeat and subsequent draft inspection/
+approval as part of the actual walkthrough sequence. The reason the earlier
+approval had not been recorded is UNKNOWN; do not infer a defect, operator error
+or prior successful approval. Original receipts/screenshots retain the actual
+hashes, task identities, expiries and elapsed values. Those individual values are
+not enumerated in this acceptance instruction; do not fabricate or substitute
+author-fixture identities. No reapproval, expiry renewal or state mutation follows
+from acceptance. A receipt grants no approval; procedure/result approvals remain
+separate. Owner evidence is not a replay or independent execution by MASTER.
+
+Owner-reported active walkthrough effort: 30 minutes, excluding breaks. Assistance:
+step-by-step guidance in this chat. Exact start/end and individual assistance
+durations are unrecorded. Add the 30 minutes ONCE to carried 14/120 = 44/120 before
+this recording; do not add it again as inferred help or application runtime.
+
+[Author readiness](../evidence/increment-11/readiness.md) records 80 passing
+affected tests with simulated approvals, not owner approval. Verification review
+`01a1bdc7-e295-70e2-a7a4-ec15da2de1f3` found no blocker to the then-pending
+owner walkthrough, independently checked 480 protected hashes, the contract prefix
+and 332 historical runtime files, and inspected source/captures/logs. It did not
+replay tests, launch the UI or rerun lookup. Keep its read-only checks distinct
+from the owner's walkthrough and author-run mapped-window evidence.
+
+Receipt calculation counts are per-action invocation attempts, not cumulative
+stored counts or proof of success. Monotonic timing starts immediately before the
+synchronous backend request/repeat and ends after return/exception and connection
+closure; includes permission/checks/local I/O/arithmetic, excludes rendering,
+viewing/copying, status refresh and human review. Unavailable measurements remain
+unknown. No general savings, performance, monetary or energy claim is established.
+This accepts the two-input receipt scope, not general telemetry or authentication.
+
+MASTER charge: 2 conservative minutes for review/recording/hash verification.
+Shared ledger: 44 +2 = **46/120 recorded active minutes**, at most 74 remaining
+less other unrecorded effort. Checkpoint 60, initial evidence target 90, hard stop
+120 unchanged. Both I8-pinned source files match registered hashes byte for byte.
+I4 remains closed with limitations; independent human reproduction and full-state
+restore remain unmet. Preserve prior state, original evidence, approvals/expiries
+and failed-run/correction histories. Zero live AI/model metadata/external calls.
+Only this assigned progress record is changed; no implementation or Git operations.
+
 Increment 10 ACCEPTED within its [Windows/single directly owned CSV worker contract](../docs/architecture/build-increment-10.md)
-on 5 November 2026. Next handoff: Repository and Delivery proposes the exact package
-and reviewed evidence for content review. Preparation and Git delivery require
-separate authorization; no implementation or rerun is released.
+on 5 November 2026. Delivered to `origin/main` at
+`0099c86c9fbf37181366f010339a90da56b3c262`, based on Repository and Delivery's
+verification. No further work is released.
+
+### Increment 10 delivery closeout — 5 November 2026
+
+Ledger closed at **33/120 recorded active minutes**. Owner walkthrough time remains
+unrecorded; step-by-step chat assistance is disclosed. MASTER records the delivery
+report without fresh Git checks. Qualification remains Windows, one directly owned
+CSV worker, confirmed exit and accurate checkpoint/publication effects; recovery
+requires an explicit command. Preserve failed-run and cleanup disclosures, the
+direct recovery command's Blocked traceback, and the authorized formatting-only
+correction/identity-refresh history: removal of an extra EOF blank line, not a
+behavioral fix or new test result. See the
+[delivery record](../evidence/increment-10/delivery-proposal-2026-11-05.md).
+Both I8-pinned source files remain byte-identical to their registered hashes.
+I4 remains closed with limitations; independent human reproduction and full-state
+restore remain unmet. This closeout changes progress/README.md only; no Git operations.
 
 ### Increment 10 acceptance checkpoint — 5 November 2026
 
@@ -100,7 +171,7 @@ state restore. I4 remains closed with limitations. Prior approvals, expiries,
 state and evidence remain unchanged. Both I8-pinned source files retain their
 registered hashes; no repinning or fresh lookup execution.
 
-Ledger: owner-carried 20/120 plus 2 conservative MASTER minutes for reading,
+At acceptance: owner-carried 20/120 plus 2 conservative MASTER minutes for reading,
 recording and hash verification = 22/120 recorded; at most 98 remain less
 unrecorded effort including walkthrough time. Checkpoint 60 and hard stop 120
 unchanged. Repository and Delivery handoff: propose exact inventory, safe reviewed

@@ -31,6 +31,9 @@ class DesktopBackend:
     def permission(self, actor):
         App.permission(self, actor)  # same existing pure permission check, no store open
 
+    def open_app(self, **options):
+        return self.app_type(self.work, **options)
+
     @staticmethod
     def status(app, actor, request_id):
         result = app.status(actor, request_id)
@@ -42,7 +45,7 @@ class DesktopBackend:
         self.permission(actor)
         if not (self.work / "state.sqlite3").exists():
             return []
-        with closing(self.app_type(self.work, readonly=True)) as app:
+        with closing(self.open_app(readonly=True)) as app:
             app.metadata()
             rows = app.db.execute("SELECT r.id FROM requests r JOIN totals_runs t ON t.id=r.id "
                                   "WHERE r.actor=? AND t.input_id=? ORDER BY r.rowid DESC", (actor, self.input_id)).fetchall()
@@ -55,7 +58,7 @@ class DesktopBackend:
         if command != "request" and not request_id:
             raise Blocked("Select a saved task first.")
         readonly = command in ("review", "status", "repeat")
-        with closing(self.app_type(self.work, create=command == "request", readonly=readonly)) as app:
+        with closing(self.open_app(create=command == "request", readonly=readonly)) as app:
             if command != "request":
                 app.row(actor, request_id)
                 if app.input_id != self.input_id:

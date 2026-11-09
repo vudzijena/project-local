@@ -1,0 +1,206 @@
+{
+  "date": "2026-11-08",
+  "scope": "Accepted two-input compact CSV execution receipts",
+  "owner_walkthrough": {
+    "source": "Owner-supplied screenshots, copied receipts and observations as recorded by MASTER in progress/README.md",
+    "reported": [
+      "Supplies31.50 and office30.50 drafts each had1 action calculation.",
+      "After separate exact-result approvals, both reused same task/artifact with0 action calculations.",
+      "Repeating unapproved results blocked without replacement calculation.",
+      "Bob denied with redacted identities and removed prior content. Open receipt viewer cleared on profile change."
+    ],
+    "initial_supplies_sequence": "Initially blocked supplies repeat, followed by draft inspection and approval. Cause of earlier approval not being recorded is UNKNOWN. No defect, operator error or previous successful approval inferred.",
+    "application_ai_calls": "unknown",
+    "active_minutes": 30,
+    "budget_treatment": "Already included ONCE in owner-carried46/120; not charged again by Delivery",
+    "assistance": "Step-by-step guidance in owner chat",
+    "exact_start_end_and_individual_assistance_durations": "unrecorded",
+    "individual_task_hash_expiry_elapsed_values": "not enumerated in acceptance instruction; no author identifiers substituted"
+  },
+  "author": {
+    "affected_passed": 80,
+    "composition": {
+      "I2": 19,
+      "I3": 26,
+      "I6": 15,
+      "I7": 6,
+      "I9": 5,
+      "I11": 5,
+      "I8": 4
+    },
+    "approvals": "SIMULATED procedure/result approvals in disposable fixtures",
+    "failure_history": "No failed test runs or behavioral fixes reported in this assignment",
+    "selected_synthetic_observations": [
+      {
+        "observer": "author; approvals SIMULATED; spy counts are test instrumentation",
+        "raw_capture_relative": ".local/project-local/increment-11/receipts-44f94e78-9226-477a-b2b1-4e3180a222a9.json",
+        "raw_capture_sha256": "e59f0684775597a5314da487675e384d29e7def7737cfd70a9dfce148d225889",
+        "separate_test_spy_calculations": 2,
+        "selected_receipts": [
+          {
+            "outcome": "new calculation",
+            "input_id": "supplies-v1",
+            "task_id": "c29ca6e5-9207-43af-a0a8-faf5c9a20695",
+            "artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+            "action_calculations": 1,
+            "application_ai_calls": "unknown",
+            "elapsed_seconds": 0.03673020005226135,
+            "timing_boundary": "backend request/repeat entry to return/error after connection close; excludes UI and human review"
+          },
+          {
+            "outcome": "exact approved reuse",
+            "input_id": "supplies-v1",
+            "task_id": "c29ca6e5-9207-43af-a0a8-faf5c9a20695",
+            "artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+            "action_calculations": 0,
+            "application_ai_calls": "unknown",
+            "elapsed_seconds": 0.012249000370502472,
+            "timing_boundary": "backend request/repeat entry to return/error after connection close; excludes UI and human review"
+          },
+          {
+            "outcome": "exact approved reuse",
+            "input_id": "supplies-v1",
+            "task_id": "c29ca6e5-9207-43af-a0a8-faf5c9a20695",
+            "artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+            "action_calculations": 0,
+            "application_ai_calls": "unknown",
+            "elapsed_seconds": 0.012750399764627218,
+            "timing_boundary": "backend request/repeat entry to return/error after connection close; excludes UI and human review"
+          },
+          {
+            "outcome": "new calculation",
+            "input_id": "office-v1",
+            "task_id": "44f94e78-9226-477a-b2b1-4e3180a222a9",
+            "artifact_sha256": "271b1b7d5b4ee6559c0dd4a8369c44ab754d1392e742346a514240f4283b55d0",
+            "action_calculations": 1,
+            "application_ai_calls": "unknown",
+            "elapsed_seconds": 0.03245850000530481,
+            "timing_boundary": "backend request/repeat entry to return/error after connection close; excludes UI and human review"
+          },
+          {
+            "outcome": "exact approved reuse",
+            "input_id": "office-v1",
+            "task_id": "44f94e78-9226-477a-b2b1-4e3180a222a9",
+            "artifact_sha256": "271b1b7d5b4ee6559c0dd4a8369c44ab754d1392e742346a514240f4283b55d0",
+            "action_calculations": 0,
+            "application_ai_calls": "unknown",
+            "elapsed_seconds": 0.012916799634695053,
+            "timing_boundary": "backend request/repeat entry to return/error after connection close; excludes UI and human review"
+          },
+          {
+            "outcome": "exact approved reuse",
+            "input_id": "office-v1",
+            "task_id": "44f94e78-9226-477a-b2b1-4e3180a222a9",
+            "artifact_sha256": "271b1b7d5b4ee6559c0dd4a8369c44ab754d1392e742346a514240f4283b55d0",
+            "action_calculations": 0,
+            "application_ai_calls": "unknown",
+            "elapsed_seconds": 0.014109699986875057,
+            "timing_boundary": "backend request/repeat entry to return/error after connection close; excludes UI and human review"
+          }
+        ]
+      },
+      {
+        "observer": "author; approvals SIMULATED; spy counts are test instrumentation",
+        "raw_capture_relative": ".local/project-local/increment-11/receipts-f1ad2a17-9529-48a4-bb22-3a8d3ace60ae.json",
+        "raw_capture_sha256": "93db6123446e965ef8150e324be0e745c20ce8b6bd299d8638544057662da74a",
+        "separate_test_spy_calculations": 2,
+        "selected_receipts": [
+          {
+            "outcome": "new calculation",
+            "input_id": "supplies-v1",
+            "task_id": "cca9ef94-45f6-4d0e-8431-7581cde5e004",
+            "artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+            "action_calculations": 1,
+            "application_ai_calls": "unknown",
+            "elapsed_seconds": 0.05287280026823282,
+            "timing_boundary": "backend request/repeat entry to return/error after connection close; excludes UI and human review"
+          },
+          {
+            "outcome": "exact approved reuse",
+            "input_id": "supplies-v1",
+            "task_id": "cca9ef94-45f6-4d0e-8431-7581cde5e004",
+            "artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+            "action_calculations": 0,
+            "application_ai_calls": "unknown",
+            "elapsed_seconds": 0.01957469992339611,
+            "timing_boundary": "backend request/repeat entry to return/error after connection close; excludes UI and human review"
+          },
+          {
+            "outcome": "exact approved reuse",
+            "input_id": "supplies-v1",
+            "task_id": "cca9ef94-45f6-4d0e-8431-7581cde5e004",
+            "artifact_sha256": "131c0ea08b0a6140c72345519afb21e4ae9800451c44f38566378ec433fe700e",
+            "action_calculations": 0,
+            "application_ai_calls": "unknown",
+            "elapsed_seconds": 0.015033899806439877,
+            "timing_boundary": "backend request/repeat entry to return/error after connection close; excludes UI and human review"
+          },
+          {
+            "outcome": "new calculation",
+            "input_id": "office-v1",
+            "task_id": "f1ad2a17-9529-48a4-bb22-3a8d3ace60ae",
+            "artifact_sha256": "271b1b7d5b4ee6559c0dd4a8369c44ab754d1392e742346a514240f4283b55d0",
+            "action_calculations": 1,
+            "application_ai_calls": "unknown",
+            "elapsed_seconds": 0.036189999897032976,
+            "timing_boundary": "backend request/repeat entry to return/error after connection close; excludes UI and human review"
+          },
+          {
+            "outcome": "exact approved reuse",
+            "input_id": "office-v1",
+            "task_id": "f1ad2a17-9529-48a4-bb22-3a8d3ace60ae",
+            "artifact_sha256": "271b1b7d5b4ee6559c0dd4a8369c44ab754d1392e742346a514240f4283b55d0",
+            "action_calculations": 0,
+            "application_ai_calls": "unknown",
+            "elapsed_seconds": 0.012784499675035477,
+            "timing_boundary": "backend request/repeat entry to return/error after connection close; excludes UI and human review"
+          },
+          {
+            "outcome": "exact approved reuse",
+            "input_id": "office-v1",
+            "task_id": "f1ad2a17-9529-48a4-bb22-3a8d3ace60ae",
+            "artifact_sha256": "271b1b7d5b4ee6559c0dd4a8369c44ab754d1392e742346a514240f4283b55d0",
+            "action_calculations": 0,
+            "application_ai_calls": "unknown",
+            "elapsed_seconds": 0.012175499927252531,
+            "timing_boundary": "backend request/repeat entry to return/error after connection close; excludes UI and human review"
+          }
+        ]
+      }
+    ],
+    "test_guards": "Recorded zero prohibited calls in author instrumentation; application receipt AI measurements remain unknown"
+  },
+  "verification": {
+    "turn": "01a1bdc7-e295-70e2-a7a4-ec15da2de1f3",
+    "independent_read_only_review": "Checked480 protected hashes, original contract prefix and332 historical runtime files; inspected source/captures/logs. Found no blocker to then-pending owner walkthrough.",
+    "execution": "Did not replay tests, launch UI or rerun lookup"
+  },
+  "measurement": {
+    "calculation_count": "Per-action calculator invocation attempts before dispatch. Not cumulative stored counts or proof of success.",
+    "application_ai_calls": "unknown because no application invocation meter",
+    "timing": "Monotonic synchronous backend request/repeat entry through return/error and store connection closure; includes checks/local I/O/arithmetic, excludes rendering, receipt view/copy, status refresh and human review",
+    "authority": "Receipt grants no approval. Procedure and exact-result approval remain separate.",
+    "limits": "No general savings, performance, monetary or energy claim"
+  },
+  "delivery": {
+    "prior_runtime_inventory_and_hash_matches": 332,
+    "original_starting_hash_matches": 479,
+    "expected_changes": [
+      "Two authorized source integration edits",
+      "Original contract preserved as exact prefix with technical append",
+      "MASTER later progress acceptance"
+    ],
+    "received_bytes": "preserved",
+    "pinned_sources": {
+      "docs/architecture/decisions.md": "024f697c3edc825e3cced2d032286e4ea4d51791e20373c8b5c407f4193f833a",
+      "evidence/increment-7/reviewed-evidence.json": "b26f13cb05a6e37a3dccc35afd2b53a2aa569a4f55bb4094acd204a49068ceed"
+    },
+    "executed_checks": "Read source and retained synthetic observations, checked AST/source identities, log totals, content, links, whitespace, preservation and exclusions. No tests/UI/runtime/lookup replay."
+  },
+  "limits": [
+    "I4 CLOSED WITH LIMITATIONS / NOT PASSED. Independent human reproduction and full-state restore remain unmet.",
+    "Windows mapped-window author evidence and fictional trusted-operator profiles; comprehensive accessibility and production authentication unqualified.",
+    "Receipts are in-memory last-action views, without persisted lifecycle or approval authority.",
+    "Raw captures, test logs, preservation maps and runtime stores stay excluded."
+  ]
+}
