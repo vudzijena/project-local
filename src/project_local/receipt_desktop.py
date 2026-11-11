@@ -64,8 +64,9 @@ class ReceiptWindow(ProcedureWindow):
 
 
 def main():
+    from .integrated_desktop import IntegratedWindow
     root = tk.Tk()
-    ReceiptWindow(root)
+    IntegratedWindow(root)
     root.mainloop()
 
 

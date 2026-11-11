@@ -1,0 +1,407 @@
+{
+  "date": "2026-11-11",
+  "state": "independent content review; no staging",
+  "baseline_head": "7b1fdf6348988ac9532ee52cf646d07e1f1b3291",
+  "paths": 44,
+  "hashed_payloads": 43,
+  "pinned_sources": {
+    "docs/architecture/decisions.md": "024f697c3edc825e3cced2d032286e4ea4d51791e20373c8b5c407f4193f833a",
+    "evidence/increment-7/reviewed-evidence.json": "b26f13cb05a6e37a3dccc35afd2b53a2aa569a4f55bb4094acd204a49068ceed"
+  },
+  "progress_mutable_snapshot": true,
+  "artifact_exact_bytes": true,
+  "attribute_change": false,
+  "files": [
+    {
+      "path": "README.md",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 8317,
+      "sha256": "ac7b2506c669d4f70803924d9b493bd333b141acdc94d20ea26b4768d5d8a19a",
+      "repository_bytes": 8317,
+      "repository_sha256": "ac7b2506c669d4f70803924d9b493bd333b141acdc94d20ea26b4768d5d8a19a",
+      "expected_git_blob_oid": "68f6a73495bf572ade850ba9e5d1896c9e4666b8"
+    },
+    {
+      "path": "docs/architecture/build-increment-12.md",
+      "scope": "historical I12 context",
+      "bytes": 5989,
+      "sha256": "0cb4dcb9d91e06893a0d946b036833f368997f0834a16e71dfe4c74c23506124",
+      "repository_bytes": 5989,
+      "repository_sha256": "0cb4dcb9d91e06893a0d946b036833f368997f0834a16e71dfe4c74c23506124",
+      "expected_git_blob_oid": "caaa0f2ec82b9061663e42cb0f5441e5ceb26377"
+    },
+    {
+      "path": "docs/architecture/build-increment-13.md",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 9942,
+      "sha256": "b3629176ad25125f4feaa1b65f5330bd205a4e82d0a030dfbdf515491421a520",
+      "repository_bytes": 9942,
+      "repository_sha256": "b3629176ad25125f4feaa1b65f5330bd205a4e82d0a030dfbdf515491421a520",
+      "expected_git_blob_oid": "a00efd2123494625e36bd6b2e4e0dcfa1dff0945"
+    },
+    {
+      "path": "docs/architecture/semester-completion-plan.md",
+      "scope": "owner working semester target",
+      "bytes": 5249,
+      "sha256": "b98326f33d5d26e61bc39917491852b218ddc2845a46792e6df400f5b501a335",
+      "repository_bytes": 5249,
+      "repository_sha256": "b98326f33d5d26e61bc39917491852b218ddc2845a46792e6df400f5b501a335",
+      "expected_git_blob_oid": "367dd126be8b77672fcb6b025606a235b3619251"
+    },
+    {
+      "path": "evidence/README.md",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 2685,
+      "sha256": "b31b7fa83808a850afb6d48722b32a4aea06092d551f9a72d2793873e3879999",
+      "repository_bytes": 2685,
+      "repository_sha256": "b31b7fa83808a850afb6d48722b32a4aea06092d551f9a72d2793873e3879999",
+      "expected_git_blob_oid": "3eec7b6246d5859dcb57e386b91107d7088398b0"
+    },
+    {
+      "path": "evidence/increment-12/readiness.md",
+      "scope": "historical I12 context",
+      "bytes": 11643,
+      "sha256": "4b06d4f25f0b84337f4cb42f55e4bf190b52b89b1a2137730ccab80275a81fa3",
+      "repository_bytes": 11643,
+      "repository_sha256": "4b06d4f25f0b84337f4cb42f55e4bf190b52b89b1a2137730ccab80275a81fa3",
+      "expected_git_blob_oid": "cfabf34f0618c4f9a01cc350ac6b885965101748"
+    },
+    {
+      "path": "evidence/increment-13/artifacts/405a519e-df2a-4b85-8477-672b526068f4.v1.md",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 2307,
+      "sha256": "4947fe819c02166c01f0f0377056b3f92b90435732511ef23384bfef34c4ec93",
+      "repository_bytes": 2307,
+      "repository_sha256": "4947fe819c02166c01f0f0377056b3f92b90435732511ef23384bfef34c4ec93",
+      "expected_git_blob_oid": "07adcf0db5f3b149b472f9a0b410bf6bec1deb76"
+    },
+    {
+      "path": "evidence/increment-13/delivery-proposal-2026-11-11.md",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 22608,
+      "sha256": "8a2b03a5d5492d63ea82f63d409bdf51f988434b5c271fbd2d715182ffa60cef",
+      "repository_bytes": 22608,
+      "repository_sha256": "8a2b03a5d5492d63ea82f63d409bdf51f988434b5c271fbd2d715182ffa60cef",
+      "expected_git_blob_oid": "88ed63b52de49fca3536956295623fa18bebbb97"
+    },
+    {
+      "path": "evidence/increment-13/fresh-summary-02-preparation-2026-11-10.md",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 13828,
+      "sha256": "bd49ad2a8f176a05053889297b4f5ff1586b71a4fb8b2d0d3e84d3985b64e68d",
+      "repository_bytes": 13827,
+      "repository_sha256": "be0db94ef132289a7e7d9274c335026aaf19ece10feb555c176425c2c62fb84e",
+      "expected_git_blob_oid": "71dca4e7cd99a83ca1662ee7679c35d5617f020e"
+    },
+    {
+      "path": "evidence/increment-13/live-release-2026-11-10.md",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 8325,
+      "sha256": "49c7c794e04f48858e26dd70b5d075ee9a50bde0dacd54a3ef19fbadbe170530",
+      "repository_bytes": 8325,
+      "repository_sha256": "49c7c794e04f48858e26dd70b5d075ee9a50bde0dacd54a3ef19fbadbe170530",
+      "expected_git_blob_oid": "c5bd64067c679c357df2f0494e297c6e4fd0838a"
+    },
+    {
+      "path": "evidence/increment-13/offline-reopen-preparation-2026-11-10.md",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 14192,
+      "sha256": "22297915319fbd79288c1269e0dd253dddde94c146292a2c180c5a2da62cefcb",
+      "repository_bytes": 14192,
+      "repository_sha256": "22297915319fbd79288c1269e0dd253dddde94c146292a2c180c5a2da62cefcb",
+      "expected_git_blob_oid": "2793666de919d068c907d6c127f71bbf0ac187ad"
+    },
+    {
+      "path": "evidence/increment-13/owner-approval-reuse-2026-11-11.md",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 3898,
+      "sha256": "6264ac20ffc0486b51ca4563ee73c4dadf44e89943439d79067c2aebaa6b1fa1",
+      "repository_bytes": 3898,
+      "repository_sha256": "6264ac20ffc0486b51ca4563ee73c4dadf44e89943439d79067c2aebaa6b1fa1",
+      "expected_git_blob_oid": "0a7770bc30f2542a24911154898735088a9d20ed"
+    },
+    {
+      "path": "evidence/increment-13/owner-approval-reuse-2026-11-11.png",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 67523,
+      "sha256": "1a59929582481d5b8765178e535e3b66239a5df3db5ac818a6e5927f34735d8d",
+      "repository_bytes": 67523,
+      "repository_sha256": "1a59929582481d5b8765178e535e3b66239a5df3db5ac818a6e5927f34735d8d",
+      "expected_git_blob_oid": "1d4002d2e5962cc1748d32c51c520c32f2d4dd18"
+    },
+    {
+      "path": "evidence/increment-13/owner-version-02-outcome-2026-11-10.md",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 4433,
+      "sha256": "025674a0a8900b62cd10f1533fc23b157ab44fd9686e7bf5a724e871655fa21c",
+      "repository_bytes": 4433,
+      "repository_sha256": "025674a0a8900b62cd10f1533fc23b157ab44fd9686e7bf5a724e871655fa21c",
+      "expected_git_blob_oid": "d0e56a0636dd281509c6bf58e54f412955d1fe9d"
+    },
+    {
+      "path": "evidence/increment-13/owner-version-launcher-02-preparation-2026-11-10.md",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 8747,
+      "sha256": "b93f3e0e44e5c2914b4b7ab4a7029dc91ee6cbdad682c7bb06bcf2cbdeb8ff07",
+      "repository_bytes": 8746,
+      "repository_sha256": "0664afd9353816f68835115532a3439dce968cc2a2821e5aa057febdbfae54c9",
+      "expected_git_blob_oid": "d6e1c77d4329eb6b701b1a8d615624fb6c21e351"
+    },
+    {
+      "path": "evidence/increment-13/owner-version-launcher-preparation-2026-11-10.md",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 7712,
+      "sha256": "0e89ea77a383b38e80626f5666bc598b547443fa6dd2e836a9ad73d602254119",
+      "repository_bytes": 7712,
+      "repository_sha256": "0e89ea77a383b38e80626f5666bc598b547443fa6dd2e836a9ad73d602254119",
+      "expected_git_blob_oid": "b466c14affb29513bd826259310a53635f334bc6"
+    },
+    {
+      "path": "evidence/increment-13/owner-version-outcome-2026-11-10.md",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 2787,
+      "sha256": "0a4ae4a1048fe5ff39b5d8c87543f9c11d050a5987ae5d74e316f41b0a504dbd",
+      "repository_bytes": 2787,
+      "repository_sha256": "0a4ae4a1048fe5ff39b5d8c87543f9c11d050a5987ae5d74e316f41b0a504dbd",
+      "expected_git_blob_oid": "a809fc9720d51f9f3e7cb08de72f98244df8e834"
+    },
+    {
+      "path": "evidence/increment-13/preparation.md",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 26204,
+      "sha256": "7c6b268a64783b2257e354af77f819d47f6062e19ff7a8bc455b3c8d811d9c47",
+      "repository_bytes": 26204,
+      "repository_sha256": "7c6b268a64783b2257e354af77f819d47f6062e19ff7a8bc455b3c8d811d9c47",
+      "expected_git_blob_oid": "a342d0b040e68efe62af378ecc3249afda4a461e"
+    },
+    {
+      "path": "evidence/increment-13/readiness.md",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 16724,
+      "sha256": "6ab8f4be180d7c63780da219b022d9793e54b12fddad86219d9a587343c510de",
+      "repository_bytes": 16724,
+      "repository_sha256": "6ab8f4be180d7c63780da219b022d9793e54b12fddad86219d9a587343c510de",
+      "expected_git_blob_oid": "22784670cfb148c1b8a9fd6bb815f0a5bcf2c050"
+    },
+    {
+      "path": "evidence/increment-13/reviewed-evidence.json",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 10483,
+      "sha256": "589ef8165be34a5f07c618a21fdef104162fcea2b42a82a96aa2c686333b022a",
+      "repository_bytes": 10483,
+      "repository_sha256": "589ef8165be34a5f07c618a21fdef104162fcea2b42a82a96aa2c686333b022a",
+      "expected_git_blob_oid": "7df1f6b6fa265c2743d7ddce3738bc2f1379bb75"
+    },
+    {
+      "path": "evidence/increment-13/sharing-manifest.json",
+      "scope": "I13/shared approved sharing set"
+    },
+    {
+      "path": "evidence/increment-13/summary-02-owner-handoff-2026-11-10.md",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 4841,
+      "sha256": "c7bb0f7012bd4aaa670f39c591542de5372f1442585877b9dcd57c7a773bfec4",
+      "repository_bytes": 4841,
+      "repository_sha256": "c7bb0f7012bd4aaa670f39c591542de5372f1442585877b9dcd57c7a773bfec4",
+      "expected_git_blob_oid": "8e3dcb36dd6d602a149f65667edb16aeefab0080"
+    },
+    {
+      "path": "evidence/increment-13/version-diagnostic-live-2026-11-10.md",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 5406,
+      "sha256": "226a996edf81fef80d09bfa65938443569ddb70e6957af3f4ba08045dc5bec77",
+      "repository_bytes": 5406,
+      "repository_sha256": "226a996edf81fef80d09bfa65938443569ddb70e6957af3f4ba08045dc5bec77",
+      "expected_git_blob_oid": "cc0e1c0a80925a07e000fbead7f39561ef936ba4"
+    },
+    {
+      "path": "evidence/increment-13/version-diagnostic-offline-2026-11-10.md",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 8249,
+      "sha256": "c8bb107f6a682ae49f0903b32784d7c8b6c20646a72b77e72d525639a5d44f1f",
+      "repository_bytes": 8249,
+      "repository_sha256": "c8bb107f6a682ae49f0903b32784d7c8b6c20646a72b77e72d525639a5d44f1f",
+      "expected_git_blob_oid": "23a099af316c3b3b4bf85c0d28d2dc9ff8d627c0"
+    },
+    {
+      "path": "progress/README.md",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 121944,
+      "sha256": "d76a44ff648aac366afd20dc38390e0230413f6fa77edcc0b1e54b72abcb0c1a",
+      "repository_bytes": 121944,
+      "repository_sha256": "d76a44ff648aac366afd20dc38390e0230413f6fa77edcc0b1e54b72abcb0c1a",
+      "expected_git_blob_oid": "17d84e8b5e235577d0f88589d538a4d7935f4890"
+    },
+    {
+      "path": "src/project_local/README.md",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 31186,
+      "sha256": "46c5f6e74c5da191d6d9e72db042f482f76125dc0464efdd42f67c1c62b8841e",
+      "repository_bytes": 31186,
+      "repository_sha256": "46c5f6e74c5da191d6d9e72db042f482f76125dc0464efdd42f67c1c62b8841e",
+      "expected_git_blob_oid": "85afe4c034fd7bd49f24523840d692fd9e5501d9"
+    },
+    {
+      "path": "src/project_local/integrated_desktop.py",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 7053,
+      "sha256": "6749ead42e542b3d0fc384f1377ef2e44ab1b9a9464ddf989e58b580c797df5c",
+      "repository_bytes": 7053,
+      "repository_sha256": "6749ead42e542b3d0fc384f1377ef2e44ab1b9a9464ddf989e58b580c797df5c",
+      "expected_git_blob_oid": "faf5b701ef05e42220a6706a96bba51b47e7c767"
+    },
+    {
+      "path": "src/project_local/integrated_model.py",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 8638,
+      "sha256": "6fa2051ad1ff404fba387929036604f6520b3308014138c033b30e4bf5749dd8",
+      "repository_bytes": 8638,
+      "repository_sha256": "6fa2051ad1ff404fba387929036604f6520b3308014138c033b30e4bf5749dd8",
+      "expected_git_blob_oid": "04b8188c8c3a22a703a585977d3c8cc846a1bb9c"
+    },
+    {
+      "path": "src/project_local/ollama.py",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 26991,
+      "sha256": "efb57edd1b3669ac9288a0fe97f02b7b193bd45e72d27f267ed214694dd685b1",
+      "repository_bytes": 26991,
+      "repository_sha256": "efb57edd1b3669ac9288a0fe97f02b7b193bd45e72d27f267ed214694dd685b1",
+      "expected_git_blob_oid": "e400e2c455e43a5bf0ffb5b3a85a5a8c4d7e369e"
+    },
+    {
+      "path": "src/project_local/owner_summary_02.py",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 6542,
+      "sha256": "374eedf588881faf90ebb35c3ea4db2c8bea3c0e27e8e335297e4e6fcebd7caa",
+      "repository_bytes": 6542,
+      "repository_sha256": "374eedf588881faf90ebb35c3ea4db2c8bea3c0e27e8e335297e4e6fcebd7caa",
+      "expected_git_blob_oid": "ffeb6efece1e8bb409ad92b8b58d1226ee48b062"
+    },
+    {
+      "path": "src/project_local/owner_version_diagnostic.py",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 9853,
+      "sha256": "03d5c8464598058a5fd453ac40620e933cf523dc424236993946bfc88df6e1ce",
+      "repository_bytes": 9853,
+      "repository_sha256": "03d5c8464598058a5fd453ac40620e933cf523dc424236993946bfc88df6e1ce",
+      "expected_git_blob_oid": "9e57380315d6a6667d0f9b9e9213f885fb99ef17"
+    },
+    {
+      "path": "src/project_local/owner_version_diagnostic_02.py",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 9853,
+      "sha256": "3c3da0da4df2a63b4af512f422e2405d5d8bc31789465f3935494864106252af",
+      "repository_bytes": 9853,
+      "repository_sha256": "3c3da0da4df2a63b4af512f422e2405d5d8bc31789465f3935494864106252af",
+      "expected_git_blob_oid": "ec94cae0d473f7f634c4645ea7851442c4abe7fa"
+    },
+    {
+      "path": "src/project_local/receipt_desktop.py",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 3007,
+      "sha256": "3ce9d52a34de68fe07183023e5b225fd2fc16cc66f61702701d303d6ca2ae9ad",
+      "repository_bytes": 3007,
+      "repository_sha256": "3ce9d52a34de68fe07183023e5b225fd2fc16cc66f61702701d303d6ca2ae9ad",
+      "expected_git_blob_oid": "3bbcb47f8c423bf59caeb69646de8368eca1a8e4"
+    },
+    {
+      "path": "src/project_local/summary_release.py",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 15426,
+      "sha256": "45121fef4a89ab3515e75023d69b5d2157d0ba25dd23903881ef1b9806c685ed",
+      "repository_bytes": 15426,
+      "repository_sha256": "45121fef4a89ab3515e75023d69b5d2157d0ba25dd23903881ef1b9806c685ed",
+      "expected_git_blob_oid": "c3db02754bdf0109738679400db5571100080bbc"
+    },
+    {
+      "path": "src/project_local/summary_task.py",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 10895,
+      "sha256": "800f0dceeca3640d2eee82fc5dd6540cdffe38ac9a9bb8f6a2018378ce65e04b",
+      "repository_bytes": 10895,
+      "repository_sha256": "800f0dceeca3640d2eee82fc5dd6540cdffe38ac9a9bb8f6a2018378ce65e04b",
+      "expected_git_blob_oid": "e5ec0142573cb915dc7959255fe22779444a0b02"
+    },
+    {
+      "path": "src/project_local/version_diagnostic.py",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 7511,
+      "sha256": "7904834ef1d7b3143c2a074c0e11d20d81182976981270962b7dc21d14d4dfec",
+      "repository_bytes": 7511,
+      "repository_sha256": "7904834ef1d7b3143c2a074c0e11d20d81182976981270962b7dc21d14d4dfec",
+      "expected_git_blob_oid": "d7b208acd91357cebe6ca591a05aea965f4eed88"
+    },
+    {
+      "path": "tests/project_local/test_fresh_summary_02.py",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 10877,
+      "sha256": "ff9a226950d7565f7421cdeebfc0b352b3aab3ec52934aa8861c9bb13d0abf30",
+      "repository_bytes": 10877,
+      "repository_sha256": "ff9a226950d7565f7421cdeebfc0b352b3aab3ec52934aa8861c9bb13d0abf30",
+      "expected_git_blob_oid": "10f08e1c0affc0af91612282584b7668dd46f82d"
+    },
+    {
+      "path": "tests/project_local/test_integrated.py",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 6085,
+      "sha256": "326c3dc290b549509699e404eb2fcf64b8be39a548b3df10c15538a72f0d79b7",
+      "repository_bytes": 6085,
+      "repository_sha256": "326c3dc290b549509699e404eb2fcf64b8be39a548b3df10c15538a72f0d79b7",
+      "expected_git_blob_oid": "f8f6dccb136f954cd2a4c41d28f14efbbb19e65e"
+    },
+    {
+      "path": "tests/project_local/test_integrated_window.py",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 5743,
+      "sha256": "c18ec380c17188ca3620641e15da2ca068453fd5aa313e4bfcdb00878bd81e7a",
+      "repository_bytes": 5743,
+      "repository_sha256": "c18ec380c17188ca3620641e15da2ca068453fd5aa313e4bfcdb00878bd81e7a",
+      "expected_git_blob_oid": "4d4fc34071929d987cf199ef4409f49689205a19"
+    },
+    {
+      "path": "tests/project_local/test_owner_version_diagnostic.py",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 4311,
+      "sha256": "e314f4427929ee9775f61481cf8f8e5327c8b510a31c82e0e80c6547d5407d70",
+      "repository_bytes": 4311,
+      "repository_sha256": "e314f4427929ee9775f61481cf8f8e5327c8b510a31c82e0e80c6547d5407d70",
+      "expected_git_blob_oid": "df0d5e674827737696335a5dfb40a25f035e0595"
+    },
+    {
+      "path": "tests/project_local/test_owner_version_diagnostic_02.py",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 4317,
+      "sha256": "45c02780ed4649f01df353fdd1f45e1f4e835bbff8e633d4900e460f85f08f2d",
+      "repository_bytes": 4317,
+      "repository_sha256": "45c02780ed4649f01df353fdd1f45e1f4e835bbff8e633d4900e460f85f08f2d",
+      "expected_git_blob_oid": "be70de8b0696a14d03034d4c16d1d123f64a354e"
+    },
+    {
+      "path": "tests/project_local/test_summary_release.py",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 13219,
+      "sha256": "2fd4e30a9597e7071dff9bf695b2ef2a6a58536dc5b63a0d157d7c2cff8da211",
+      "repository_bytes": 13219,
+      "repository_sha256": "2fd4e30a9597e7071dff9bf695b2ef2a6a58536dc5b63a0d157d7c2cff8da211",
+      "expected_git_blob_oid": "9832e44f89e6fb5072a2670ef95fed19d24fa7f7"
+    },
+    {
+      "path": "tests/project_local/test_summary_task.py",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 11293,
+      "sha256": "ffe490e31566c31af944f9be653118d73307e5eb985cee8b270e284fdec42665",
+      "repository_bytes": 11293,
+      "repository_sha256": "ffe490e31566c31af944f9be653118d73307e5eb985cee8b270e284fdec42665",
+      "expected_git_blob_oid": "7e285a0b723c3f01e906b8547b80d7650d35fd63"
+    },
+    {
+      "path": "tests/project_local/test_version_diagnostic.py",
+      "scope": "I13/shared approved sharing set",
+      "bytes": 13032,
+      "sha256": "9b9d3cb12fb934d39f36884b13c022da69858710625f80687439f8724023e41e",
+      "repository_bytes": 13032,
+      "repository_sha256": "9b9d3cb12fb934d39f36884b13c022da69858710625f80687439f8724023e41e",
+      "expected_git_blob_oid": "3222b27207c70eacb4d124ac270bfb0ae6e6b0e2"
+    }
+  ]
+}

@@ -1,3 +1,68 @@
+## Current I13 sharing status - 11 November 2026
+
+The owner accepted the bounded registered CSV/local meeting-summary workflow.
+See [current status](../../progress/README.md) and [reviewed evidence](../../evidence/increment-13/reviewed-evidence.json).
+Full-system qualification and David's academic agreement remain pending. I12 is
+historical CLOSED/BLOCKED context with reproduction unmet. The semester plan is
+the owner's working target. After delivery/closeout stop for supervisor feedback.
+Earlier preparation/live-unreleased notes retain their dated context. Default
+startup is live-disabled; consumed releases remain consumed. Historical host-bound
+repository commands/locators are necessary frozen provenance, not portable launch
+instructions or current execution authority. Another host needs separately reviewed
+setup. Exact result expiry is unchanged. No I14 work follows from delivery.
+
+# I13 integrated desktop — deterministic implementation, live UNRELEASED
+
+The existing entry point now offers registered CSV totals and the fixed fictional
+meeting summary. It does no work on launch/reopen/selection. I13 state is separate
+under .local/project-local/increment-13; old stores and approvals are not imported.
+The implementation currently enables NO real model metadata/generation. The
+production desktop has live execution disabled by default; neither CSV procedure
+approval nor a result approval enables generation. A future explicit owner live
+release and a reviewed applicable authorization record/capability are both required.
+No production authorization is supplied by the implementation/tests.
+
+Future owner-reviewed entry point (do not infer execution/live release here):
+
+```powershell
+python -B -m src.project_local.receipt_desktop
+```
+
+Select csv-totals with supplies-v1/office-v1, or meeting-summary with the fixed
+ALICE-MEETING-V1. No model choice or arbitrary input. CSV uses separate procedure
+and exact-result approvals. Meeting requests need a separate live-attempt release;
+new summaries stay unapproved until the owner reviews source, final draft,
+provenance and the five fact groups, then deliberately approves exact hashes and
+a future expiry. The facts are Maya/400 units; Leo/invitations/20 October2026;
+venue undecided; booking responsibility unassigned; next meeting22 October2026.
+Thinking is captured separately and is never a missing final answer's fallback.
+
+Only one explicit summary request can be outstanding; controls lock while it runs.
+Client timeout or closing HTTP cannot prove that the shared model worker stopped.
+There is no automatic retry, token increase, service restart, fallback or recovery.
+Any unresolved/ineligible prior result blocks replacement work. Approved current-
+context reuse works offline without another client/preflight/model call. Task or
+input changes clear pending confirmation and protected displays. Receipts grant
+no authority: CSV AI calls remain unknown; summary counters measure application
+POST invocation attempts, not model completion; all unavailable values remain
+unknown. No general savings claim.
+
+Author fake-only replay commands (isolated preparation-tests, SIMULATED approvals;
+these are not a live release or an owner walkthrough):
+
+```powershell
+python -B -m unittest discover -s tests/project_local -p 'test_summary*.py' -v
+python -B -m unittest discover -s tests/project_local -p 'test_integrated*.py' -v
+```
+
+Stop on failures and preserve captures. Verification and the owner review actual
+evidence separately. I4 remains closed with limitations; I12 remains closed/blocked
+without retry; independent reproduction, full-state restore and broader model-
+worker cancellation remain unmet. Earlier operator notes below are historical
+within their own increments and grant no new I13 execution authority.
+
+---
+
 # Increment 6 desktop owner walkthrough — awaiting review/acceptance
 
 From PowerShell at `C:\Users\User\Project-Local`, run:

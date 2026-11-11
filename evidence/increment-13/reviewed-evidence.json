@@ -1,0 +1,239 @@
+{
+  "date": "2026-11-11",
+  "acceptance": "Owner accepted bounded registered CSV/local meeting-summary scope only; full system/final architecture and David academic agreement pending",
+  "source_sha256": "ab2f43a9f0b7aca3e63429fd8a30b5f153c9c8dab9bad22e0ebbda4ad39bb708",
+  "artifact": {
+    "path": "evidence/increment-13/artifacts/405a519e-df2a-4b85-8477-672b526068f4.v1.md",
+    "bytes": 2307,
+    "sha256": "4947fe819c02166c01f0f0377056b3f92b90435732511ef23384bfef34c4ec93",
+    "task_id": "405a519e-df2a-4b85-8477-672b526068f4",
+    "release": "increment-13-meeting-2026-11-10-02",
+    "original_result_approval_expiry": "2026-11-12T18:21:02.780616+00:00",
+    "treatment": "exact fictional approved final copy; expiry not renewed"
+  },
+  "owner": {
+    "observations": "Assisted exact-byte review/approval, close/offline reopen and one Repeat; same artifact and stored dispatch/response1/1",
+    "timed_active": "4m25s counted once in carried ledger",
+    "earlier_estimates": "10m summary review and5-10m owner-version sequence; earlier unknown effort remains unresolved",
+    "assistance": "ChatGPT step guidance and clipboard extraction; separate duration unknown"
+  },
+  "author": {
+    "tests": "105 affected and later targeted17/9 overlap; do not sum reruns",
+    "distinct_fresh_applicable": {
+      "legacy_summary": 17,
+      "fresh": 12,
+      "integration": 5,
+      "total": 34
+    },
+    "approvals_transport": "Fake transport/SIMULATED authorizations and approvals distinct from actual captured result"
+  },
+  "verification": {
+    "independent_read_only": "Curated reports record exact source/final/provenance/five-fact/authorization/closure/stored-approval inspection and595 prior-runtime hashes/pins",
+    "execution": "No independent close/reopen/Repeat or reproduction claimed",
+    "facts": "Maya400; Leo invitations20October2026; venue undecided; booking unassigned; next meeting22October2026"
+  },
+  "measurements": {
+    "stored_dispatch_response": [
+      1,
+      1
+    ],
+    "no_additional_generation": "Offline release=None and unchanged transport records support no additional generation through that path; zeroGET/POST not independently measured",
+    "receipt_ai_calls": "UNKNOWN",
+    "effective_settings": "requested, not proven effective",
+    "model_worker_cessation": "unproved"
+  },
+  "preserved_limits": [
+    "Initial lost exception retained; later diagnostic exceptions do not establish its cause.",
+    "Legacy tags/generation non200 body may be incomplete/empty; writes outside network deadline; claims do not prove server receipt.",
+    "Newline/helper/test failures, stale historical assertion, reporting corrections retained.",
+    "Initial I8 temporary-root deviation retained; prior bytes unchanged, directory mtimes unrecorded.",
+    "Possible5m sequence overrun and unresolved effort retained;240m compliance not certified.",
+    "Consumed releases remain consumed. I4 closed with limitations/not passed. I12 closed/blocked without retry. Independent reproduction/full-state restore/broader controls unmet."
+  ],
+  "privacy": {
+    "screenshot": "Existing owner image visually reviewed with fictional task/hash/expiry and narrow edges; no visible secret identified; exact image retained",
+    "historical_host_locator_exceptions": [
+      {
+        "path": "docs/architecture/build-increment-13.md",
+        "lines": [
+          64
+        ],
+        "treatment": "necessary historical repository-host/frozen-command provenance; unchanged received bytes and no execution authority"
+      },
+      {
+        "path": "evidence/increment-13/artifacts/405a519e-df2a-4b85-8477-672b526068f4.v1.md",
+        "lines": [
+          11
+        ],
+        "treatment": "necessary historical repository-host/frozen-command provenance; unchanged received bytes and no execution authority"
+      },
+      {
+        "path": "evidence/increment-13/fresh-summary-02-preparation-2026-11-10.md",
+        "lines": [
+          147,
+          159
+        ],
+        "treatment": "necessary historical repository-host/frozen-command provenance; unchanged received bytes and no execution authority"
+      },
+      {
+        "path": "evidence/increment-13/offline-reopen-preparation-2026-11-10.md",
+        "lines": [
+          19,
+          26
+        ],
+        "treatment": "necessary historical repository-host/frozen-command provenance; unchanged received bytes and no execution authority"
+      },
+      {
+        "path": "evidence/increment-13/owner-version-launcher-02-preparation-2026-11-10.md",
+        "lines": [
+          24,
+          62,
+          72,
+          95
+        ],
+        "treatment": "necessary historical repository-host/frozen-command provenance; unchanged received bytes and no execution authority"
+      },
+      {
+        "path": "evidence/increment-13/owner-version-launcher-preparation-2026-11-10.md",
+        "lines": [
+          77,
+          82
+        ],
+        "treatment": "necessary historical repository-host/frozen-command provenance; unchanged received bytes and no execution authority"
+      },
+      {
+        "path": "evidence/increment-13/preparation.md",
+        "lines": [
+          157,
+          242
+        ],
+        "treatment": "necessary historical repository-host/frozen-command provenance; unchanged received bytes and no execution authority"
+      },
+      {
+        "path": "evidence/increment-13/readiness.md",
+        "lines": [
+          176
+        ],
+        "treatment": "necessary historical repository-host/frozen-command provenance; unchanged received bytes and no execution authority"
+      },
+      {
+        "path": "evidence/increment-13/version-diagnostic-offline-2026-11-10.md",
+        "lines": [
+          32
+        ],
+        "treatment": "necessary historical repository-host/frozen-command provenance; unchanged received bytes and no execution authority"
+      },
+      {
+        "path": "progress/README.md",
+        "lines": [
+          540,
+          552,
+          560,
+          653,
+          702,
+          770
+        ],
+        "treatment": "necessary historical repository-host/frozen-command provenance; unchanged received bytes and no execution authority"
+      },
+      {
+        "path": "src/project_local/README.md",
+        "lines": [
+          68,
+          230,
+          403,
+          495
+        ],
+        "treatment": "necessary historical repository-host/frozen-command provenance; unchanged received bytes and no execution authority"
+      },
+      {
+        "path": "src/project_local/ollama.py",
+        "lines": [
+          41,
+          86
+        ],
+        "treatment": "necessary historical repository-host/frozen-command provenance; unchanged received bytes and no execution authority"
+      },
+      {
+        "path": "src/project_local/owner_version_diagnostic.py",
+        "lines": [
+          72,
+          176
+        ],
+        "treatment": "necessary historical repository-host/frozen-command provenance; unchanged received bytes and no execution authority"
+      },
+      {
+        "path": "src/project_local/owner_version_diagnostic_02.py",
+        "lines": [
+          72,
+          176
+        ],
+        "treatment": "necessary historical repository-host/frozen-command provenance; unchanged received bytes and no execution authority"
+      },
+      {
+        "path": "src/project_local/summary_release.py",
+        "lines": [
+          86
+        ],
+        "treatment": "necessary historical repository-host/frozen-command provenance; unchanged received bytes and no execution authority"
+      },
+      {
+        "path": "src/project_local/version_diagnostic.py",
+        "lines": [
+          72
+        ],
+        "treatment": "necessary historical repository-host/frozen-command provenance; unchanged received bytes and no execution authority"
+      },
+      {
+        "path": "tests/project_local/test_owner_version_diagnostic.py",
+        "lines": [
+          22
+        ],
+        "treatment": "necessary historical repository-host/frozen-command provenance; unchanged received bytes and no execution authority"
+      },
+      {
+        "path": "tests/project_local/test_owner_version_diagnostic_02.py",
+        "lines": [
+          22
+        ],
+        "treatment": "necessary historical repository-host/frozen-command provenance; unchanged received bytes and no execution authority"
+      },
+      {
+        "path": "tests/project_local/test_version_diagnostic.py",
+        "lines": [
+          73
+        ],
+        "treatment": "necessary historical repository-host/frozen-command provenance; unchanged received bytes and no execution authority"
+      }
+    ],
+    "excluded": "Runtime DB/vector/cache/logs, raw wire/thinking/captures, authorization/fences, startup environment dumps, credentials/cookies, models/binaries/confidential data"
+  },
+  "delivery": {
+    "scope": "Three context records and mixed progress explicitly approved",
+    "runtime_inspection": "Only specifically authorized artifact opened; no runtime DB/log/raw capture discovery",
+    "pinned_sources": {
+      "docs/architecture/decisions.md": "024f697c3edc825e3cced2d032286e4ea4d51791e20373c8b5c407f4193f833a",
+      "evidence/increment-7/reviewed-evidence.json": "b26f13cb05a6e37a3dccc35afd2b53a2aa569a4f55bb4094acd204a49068ceed"
+    },
+    "progress": "MASTER-owned mutable snapshot; later edit requires manifest hash refresh and independent review",
+    "checks": {
+      "inventory_paths": 44,
+      "payload_hashes_and_sizes": 43,
+      "local_links": 119,
+      "anchors": 5,
+      "negative_exclusion_probes": 7,
+      "pins": "2/2 exact matches",
+      "whitespace": "git diff --check passed",
+      "artifact": "2307 exact bytes; existing attributes preserve Git identity; no attribute edit",
+      "index": "empty; no staging",
+      "runtime": "No application/runtime/API/tests; only exact authorized artifact opened"
+    },
+    "packaging_helper_history": "Initial packaging helper had a syntax error before execution/writes. Corrected helper completed; no application code or evidence failure implied.",
+    "effort": {
+      "owner_master_carried": "225m25s/960 including reserved MASTER1m",
+      "delivery_charge_minutes": 4,
+      "total": "229m25s/960 plus unresolved earlier effort",
+      "checkpoint": "No claim240m checkpoint met; bounded accounting override only,16h cap unchanged",
+      "phase": "Delivery4/5 minutes; independent review3m separate; report included through20:23:23UTC or charge excess"
+    }
+  }
+}

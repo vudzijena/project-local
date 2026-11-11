@@ -1,3 +1,16 @@
+## Current I13 sharing status - 11 November 2026
+
+The owner accepted the bounded registered CSV/local meeting-summary workflow.
+See [current status](../progress/README.md) and [reviewed evidence](increment-13/reviewed-evidence.json).
+Full-system qualification and David's academic agreement remain pending. I12 is
+historical CLOSED/BLOCKED context with reproduction unmet. The semester plan is
+the owner's working target. After delivery/closeout stop for supervisor feedback.
+Earlier preparation/live-unreleased notes retain their dated context. Default
+startup is live-disabled; consumed releases remain consumed. Historical host-bound
+repository commands/locators are necessary frozen provenance, not portable launch
+instructions or current execution authority. Another host needs separately reviewed
+setup. Exact result expiry is unchanged. No I14 work follows from delivery.
+
 # Evidence handling
 
 This folder contains reviewed narrative evidence and selected fictional artifact/control extracts, not raw application logs, database exports, browser storage, credentials, network archives or runtime state. No runtime storage content was copied here.

@@ -108,7 +108,188 @@ def remaining(deadline):
     return seconds
 
 
-def exchange(method, path, payload=None, *, timeout=10, capture=None):
+def sanitized_exception(error, *, max_nodes=4):
+    """Bounded class/OS-code graph only. Never stringify exceptions or attributes."""
+    if not 1 <= max_nodes <= 4:
+        raise ValueError("Exception graph limit must be between one and four.")
+    pending, indexes, nodes = [error], {id(error): 0}, []
+    truncated = False
+
+    def attr(value, name):
+        try:
+            return getattr(value, name, None)
+        except Exception:
+            return None
+
+    while len(nodes) < len(pending):
+        item = pending[len(nodes)]
+        name = type(item).__name__
+        if not name or len(name) > 64 or any(c not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_" for c in name):
+            name = "Exception"
+        node = {"class": name}
+        for field in ("errno", "winerror"):
+            number = attr(item, field)
+            node[field] = number if type(number) is int and -(2**63) < number < 2**63 else None
+        for field in ("cause", "context"):
+            other = attr(item, "__" + field + "__")
+            if not isinstance(other, BaseException):
+                node[field] = None
+            elif id(other) in indexes:
+                node[field] = indexes[id(other)]
+            elif len(pending) < max_nodes:
+                node[field] = len(pending)
+                indexes[id(other)] = len(pending)
+                pending.append(other)
+            else:
+                node[field] = None
+                truncated = True
+        nodes.append(node)
+
+    colors = {}
+    def cycle(index):
+        if colors.get(index) == 1:
+            return True
+        if colors.get(index) == 2:
+            return False
+        colors[index] = 1
+        for field in ("cause", "context"):
+            target = nodes[index][field]
+            if target is not None and cycle(target):
+                return True
+        colors[index] = 2
+        return False
+    return {"nodes": nodes, "chain_truncated": truncated, "cycle_detected": cycle(0)}
+
+
+def _diagnostic_exchange(timeout, diagnostic):
+    """Optional one-version-GET capture; normal exchange behavior stays separate."""
+    started = time.monotonic()
+    deadline = started + timeout
+    connection = timer = watchdog_socket = None
+    expired = threading.Event()
+    chunks, size = [], 0
+    status = length = None
+    eof, truncated, captured = False, False, False
+    phase = "connection_create"
+
+    def emit(event, value):
+        try:
+            diagnostic(event, value)
+        except Exception:
+            raise CaptureError("Diagnostic capture failed; no retry.", code="DIAGNOSTIC_CAPTURE_FAILED") from None
+
+    def metadata():
+        raw = b"".join(chunks)[:BODY_LIMIT]
+        valid_length = length is None or (isinstance(length, str) and length.isdecimal()
+                                          and len(length) <= 20 and int(length) == len(raw))
+        return {"phase": phase, "elapsed_seconds": time.monotonic() - started,
+                "network_deadline_seconds": timeout,
+                "deadline_expired": expired.is_set() or time.monotonic() >= deadline,
+                "http_status": status, "response_bytes": len(raw) if status is not None else None,
+                "response_sha256": hashlib.sha256(raw).hexdigest() if status is not None else None,
+                "body_complete": bool(eof and valid_length and not truncated),
+                "eof_observed": eof, "truncated_to_bound": truncated}
+
+    def preserve():
+        nonlocal captured
+        if status is not None and not captured:
+            captured = True  # Never retry a partially failed file capture.
+            emit("response", {"raw": b"".join(chunks)[:BODY_LIMIT], "metadata": metadata()})
+
+    def interrupt():
+        expired.set()
+        if watchdog_socket is not None:
+            try:
+                watchdog_socket.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
+            try:
+                watchdog_socket.close()
+            except OSError:
+                pass
+
+    try:
+        try:
+            connection = http.client.HTTPConnection(HOST, PORT, timeout=remaining(deadline))
+            timer = threading.Timer(remaining(deadline), interrupt)
+            timer.daemon = True
+            timer.start()
+            phase = "connect"
+            connection.connect()
+            watchdog_socket = connection.sock.dup()
+            if expired.is_set():
+                raise TimeoutError("Diagnostic deadline exceeded.")
+            connection.sock.settimeout(remaining(deadline))
+            phase = "request"
+            connection.request("GET", "/api/version", body=None,
+                               headers={"Content-Type": "application/json", "Accept": "application/json",
+                                        "Accept-Encoding": "identity"})
+            phase = "response_headers"
+            response = connection.getresponse()
+            status = response.status if type(response.status) is int else None
+            remaining(deadline)
+            length = response.getheader("Content-Length")
+            encoding = response.getheader("Content-Encoding", "identity")
+            phase = "response_body"
+            while size <= BODY_LIMIT:
+                remaining(deadline)
+                chunk = response.read1(min(8192, BODY_LIMIT + 1 - size))
+                if not chunk:
+                    eof = True
+                    break
+                if not isinstance(chunk, bytes):
+                    raise TypeError("Response bytes required.")
+                take = min(len(chunk), BODY_LIMIT + 1 - size)
+                chunks.append(chunk[:take])
+                size += take
+                if size > BODY_LIMIT:
+                    truncated = True
+                    break
+            remaining(deadline)
+            if expired.is_set():
+                raise TimeoutError("Diagnostic deadline exceeded.")
+            # Persist bounded bytes before either status or JSON validation.
+            preserve()
+            phase = "status_validation"
+            if status != 200:
+                raise TransportError("Non-200 response; no retry.", code="HTTP_STATUS_REJECTED")
+            if encoding != "identity":
+                raise TransportError("Encoded response prohibited.", code="RESPONSE_ENCODING_UNSUPPORTED")
+            if length is not None and (not isinstance(length, str) or not length.isdecimal() or len(length) > 20):
+                raise TransportError("Invalid response length.", code="RESPONSE_LENGTH_INVALID")
+            if truncated or (length is not None and int(length) > BODY_LIMIT):
+                raise TransportError("Response exceeds bound.", code="RESPONSE_TOO_LARGE")
+            raw = b"".join(chunks)
+            if length is not None and len(raw) != int(length):
+                raise TransportError("Incomplete response.", code="RESPONSE_INCOMPLETE")
+            phase = "json_validation"
+            try:
+                result = json.loads(raw)
+            except (ValueError, UnicodeError, RecursionError):
+                raise TransportError("Malformed JSON response.", code="RESPONSE_JSON_INVALID") from None
+            if not isinstance(result, dict):
+                raise TransportError("Expected JSON object.", code="RESPONSE_NOT_OBJECT")
+            return result, metadata()
+        finally:
+            if timer is not None:
+                timer.cancel()
+            if connection is not None:
+                connection.close()
+            if timer is not None:
+                timer.join()
+            if watchdog_socket is not None:
+                watchdog_socket.close()
+    except Exception as error:
+        preserve()
+        if not isinstance(error, CaptureError):
+            value = dict(metadata(), exception=sanitized_exception(error))
+            if len(json.dumps(value).encode("utf-8")) > 8192:
+                raise CaptureError("Diagnostic metadata exceeds bound.", code="EVIDENCE_SIZE_LIMIT") from None
+            emit("exception", value)
+        raise
+
+
+def exchange(method, path, payload=None, *, timeout=10, capture=None, diagnostic=None):
     """Exactly one bounded HTTP request, without environment/proxy discovery."""
     if (method, path) not in {("GET", "/api/version"), ("GET", "/api/tags"),
                               ("GET", "/api/ps"), ("POST", "/api/generate")}:
@@ -120,6 +301,11 @@ def exchange(method, path, payload=None, *, timeout=10, capture=None):
     body = None if payload is None else json.dumps(payload).encode("utf-8")
     if body is not None and len(body) > BODY_LIMIT:
         raise TransportError("Request body exceeds bound.")
+    if diagnostic is not None:
+        if ((method, path) != ("GET", "/api/version") or timeout != 10 or capture is not None
+                or not callable(diagnostic)):
+            raise TransportError("Diagnostic is restricted to one version GET.")
+        return _diagnostic_exchange(timeout, diagnostic)
     started = time.monotonic()
     deadline = started + timeout
     connection = http.client.HTTPConnection(HOST, PORT, timeout=remaining(deadline))
