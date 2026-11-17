@@ -45,8 +45,9 @@ def classify(text):
 
 
 class RouterBridge:
-    def __init__(self, coordinator, *, principal, response_mode=None, log_path=None, enabled=ENABLED):
+    def __init__(self, coordinator, *, principal, response_mode=None, log_path=None, enabled=ENABLED, open_lane=None):
         self.bridge = Bridge(coordinator, principal=principal, response_mode=response_mode)
+        self.open_lane = open_lane  # OpenLocalLane, only when the owner has plugged it in.
         self.principal = principal
         self.response_mode = response_mode
         self.log_path = log_path
@@ -85,12 +86,26 @@ class RouterBridge:
         self._log(lane, rule, text)
         if lane in self.enabled and lane == GOVERNED:
             return self.bridge.handle(method, route, body)
+        if lane in self.enabled and lane == OPEN_LOCAL and self.open_lane is not None:
+            try:
+                answer = self.open_lane.answer(text)
+            except Blocked as error:
+                return self._reply("Blocked: " + error.code + ". No answer returned; no automatic retry.",
+                                   {"status": "blocked", "reason": error.code, "lane": lane}, stream)
+            except Exception:
+                return self._reply("Blocked: OPEN_LOCAL_FAILURE. No answer returned; no automatic retry.",
+                                   {"status": "blocked", "reason": "OPEN_LOCAL_FAILURE", "lane": lane}, stream)
+            return self._reply(answer, {"status": "unchecked", "lane": lane,
+                                        "authority": "Unchecked local draft; grants no approval."}, stream)
         return self._blocked("LANE_NOT_ENABLED_" + lane, lane, stream)
 
     def _blocked(self, code, lane, stream):
         content = "Blocked: " + code + ". No model call made; this lane is not enabled yet."
         state = {"status": "blocked", "reason": code, "lane": lane, "authority": "No approval or execution authority."}
-        base = {"id": "skarva-router-blocked", "created": int(time.time()), "model": MODEL_ALIAS}
+        return self._reply(content, state, stream)
+
+    def _reply(self, content, state, stream):
+        base = {"id": "skarva-router-" + state["status"], "created": int(time.time()), "model": MODEL_ALIAS}
         if stream:
             chunks = [dict(base, object="chat.completion.chunk", choices=[{"index": 0, "delta": {"role": "assistant", "content": content}, "finish_reason": None}]),
                       dict(base, object="chat.completion.chunk", choices=[{"index": 0, "delta": {}, "finish_reason": "stop"}], skarva=state)]
