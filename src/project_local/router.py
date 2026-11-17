@@ -1,0 +1,100 @@
+"""Skarva request router (Stage 1). Decides which lane a chat request belongs to.
+
+Design (Discovery Task 4: simple deterministic rules can be enough; Design S1/S3 core flow):
+- Permission is checked before any message content is decoded.
+- Lanes, in order: governed (exact meeting command or strict JSON intent) -> external ("external:" prefix)
+  -> ordinary (plain arithmetic) -> open-local (everything else, the most restricted default).
+- Only the governed lane is plugged in. It is delegated UNCHANGED to the existing Bridge, which repeats
+  every validation. All other lanes answer "Blocked: LANE_NOT_ENABLED_<LANE>" and make no model call.
+- Anything the router cannot parse is delegated to the Bridge, so existing error behaviour is preserved.
+- The decision log is append-only and stores only lane, rule, SHA-256 and byte length of the request text,
+  never the text itself.
+"""
+import hashlib
+import json
+import re
+import time
+
+from .app import Blocked
+from .anythingllm_bridge import Bridge, MODEL_ALIAS
+from .meeting_coordinator import permission, parse_json
+
+MEETING = re.compile(r"meeting ([a-z][a-z0-9-]{0,47}) revision ([1-9][0-9]{0,4})")
+ARITHMETIC = re.compile(r"(?:calc\s+)?[0-9(.\-][0-9\s.+\-*/()%]*")
+GOVERNED, EXTERNAL, ORDINARY, OPEN_LOCAL = "GOVERNED", "EXTERNAL", "ORDINARY", "OPEN_LOCAL"
+ENABLED = frozenset({GOVERNED})
+
+
+def classify(text):
+    """Return (lane, rule) for the last explicit user message. Pure function, no I/O."""
+    if MEETING.fullmatch(text):
+        return GOVERNED, "exact-meeting-command"
+    stripped = text.strip()
+    if stripped.startswith("{"):
+        try:
+            if isinstance(parse_json(stripped.encode("utf8")), dict):
+                return GOVERNED, "strict-json-intent"
+        except Exception:
+            pass
+    if stripped.lower().startswith("external:"):
+        return EXTERNAL, "external-prefix"
+    expression = stripped[5:] if stripped.lower().startswith("calc ") else stripped
+    if ARITHMETIC.fullmatch(stripped) and re.search(r"[0-9]", expression) and re.search(r"[0-9)]\s*[+\-*/%]", expression):
+        return ORDINARY, "arithmetic"
+    return OPEN_LOCAL, "default-open-local"
+
+
+class RouterBridge:
+    def __init__(self, coordinator, *, principal, response_mode=None, log_path=None, enabled=ENABLED):
+        self.bridge = Bridge(coordinator, principal=principal, response_mode=response_mode)
+        self.principal = principal
+        self.response_mode = response_mode
+        self.log_path = log_path
+        self.enabled = frozenset(enabled)
+
+    def _log(self, lane, rule, text=None):
+        if self.log_path is None:
+            return
+        entry = {"time": int(time.time()), "lane": lane, "rule": rule}
+        if text is not None:
+            data = text.encode("utf8")
+            entry.update(sha256=hashlib.sha256(data).hexdigest(), bytes=len(data))
+        with open(self.log_path, "a", encoding="utf8") as log:
+            log.write(json.dumps(entry, sort_keys=True) + "\n")
+
+    def handle(self, method, route, body):
+        try:
+            permission(self.principal)  # Before decoding any content.
+        except Blocked:
+            self._log("DENIED", "permission")
+            return self.bridge.handle(method, route, body)
+        try:
+            payload = parse_json(body)
+            text = payload["messages"][-1]["content"]
+            if payload["messages"][-1]["role"] != "user" or not isinstance(text, str):
+                raise ValueError
+            stream = payload.get("stream", False)
+            if type(stream) is not bool:
+                raise ValueError
+            if self.response_mode is not None:
+                stream = self.response_mode == "sse"  # Trusted configuration wins, as in the Bridge.
+        except Exception:
+            self._log("BRIDGE", "unparsed-delegated")
+            return self.bridge.handle(method, route, body)
+        lane, rule = classify(text)
+        self._log(lane, rule, text)
+        if lane in self.enabled and lane == GOVERNED:
+            return self.bridge.handle(method, route, body)
+        return self._blocked("LANE_NOT_ENABLED_" + lane, lane, stream)
+
+    def _blocked(self, code, lane, stream):
+        content = "Blocked: " + code + ". No model call made; this lane is not enabled yet."
+        state = {"status": "blocked", "reason": code, "lane": lane, "authority": "No approval or execution authority."}
+        base = {"id": "skarva-router-blocked", "created": int(time.time()), "model": MODEL_ALIAS}
+        if stream:
+            chunks = [dict(base, object="chat.completion.chunk", choices=[{"index": 0, "delta": {"role": "assistant", "content": content}, "finish_reason": None}]),
+                      dict(base, object="chat.completion.chunk", choices=[{"index": 0, "delta": {}, "finish_reason": "stop"}], skarva=state)]
+            wire = ("".join("data: " + json.dumps(c, ensure_ascii=True) + "\n\n" for c in chunks) + "data: [DONE]\n\n").encode()
+            return 200, "text/event-stream", wire
+        value = dict(base, object="chat.completion", choices=[{"index": 0, "message": {"role": "assistant", "content": content}, "finish_reason": "stop"}], skarva=state)
+        return 200, "application/json", json.dumps(value, ensure_ascii=True).encode()
