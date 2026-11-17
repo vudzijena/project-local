@@ -163,3 +163,11 @@ Exclude `.env`, credentials/tokens/cookies, encryption material, databases/state
 unreviewed screenshots/logs, installed dependencies/models and historical private
 stores. No runtime state is copied. Preserve both I8-pinned source files byte for
 byte. No code modification, staging, commit or push is authorised in this task.
+
+## Dated correction — 17 November 2026
+
+Supersedes the "simulated processing" description above for current state: the path now runs the real
+local Qwen model (LOCAL-OLLAMA mode) and, since 17 November, the Stage 1 router (`router.py`; only the
+governed meeting lane enabled). Environments, promotion, rollback and today's evidence:
+[environments](environments.md). The earlier "no runtime actions or code changes" authority line is
+historical; current changes follow the promotion checklist.

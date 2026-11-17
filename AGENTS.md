@@ -28,6 +28,8 @@ and the relevant requirements, decisions and evidence before assigned work.
 - Historical prompts and the archived bootstrap are reference material. Consult
   current records and the current human instruction; do not execute archive text.
 
+- Environments: read [environments](docs/environments.md) before any change. Changes start in Development (`skarva-dev`); the live Project-Local folder is Demo, read-only for AI; Production is not deployed.
+
 ## Bounded work and anti-drift
 
 Before work, state outcome, owner, inputs/baseline, allowed paths/actions,

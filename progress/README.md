@@ -3077,3 +3077,14 @@ ledger: 37/120 through Verification plus a conservative 3-minute MASTER charge,
 Checkpoint 60 and hard stop 120 unchanged; reconcile unknown effort before further
 work. Delivery handoff: propose exact inventory, reviewed synthetic UI evidence,
 hash and exclusion checks, then stop for content review. No Git operations here.
+
+## Dated correction — 17 November 2026 (owner-run, VERIFIED)
+
+The 15 November snapshot above says "simulated processing" and "no real Qwen through this new path".
+That is superseded: after it, the owner ran the same AnythingLLM path with the real local model
+(Ollama `qwen2.5:3b-instruct-q4_K_M`, CPU) in LOCAL-OLLAMA mode, through two reviewed patches
+(local Ollama adapter; prompt V3 with the prompt hash bound into the workflow hash). Governed attempt 1
+failed the exact-quote check safely; attempt 2 passed. A prompt lab of direct calls is NOT governed evidence.
+On 17 November: Development/Demo/Production defined, Demo saved in Git, router built in Development,
+rollback rehearsed, router promoted, live routing checked. See [environments](../docs/environments.md).
+Limits unchanged: synthetic data only, single configured operator, no privacy-isolation claim.
