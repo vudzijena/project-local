@@ -1,0 +1,10 @@
+{
+  "identity_name": "PRIVATE_LOCAL_ONLY",
+  "identity_sid": "PRIVATE_LOCAL_ONLY",
+  "identity_outcome": "read",
+  "token_elevated": false,
+  "elevation_outcome": "read",
+  "integrity_sid": "S-1-16-4096",
+  "integrity_outcome": "read",
+  "token_read_error": null
+}

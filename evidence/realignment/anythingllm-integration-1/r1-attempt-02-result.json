@@ -1,0 +1,46 @@
+{
+  "attempt": "anythingllm-integration-1-r1-attempt-02",
+  "block_sha256": "281682e6b647f99bedcf226cda3b77590471c273e2b18da3948ecdcf2d2e3273",
+  "exit_code": 1,
+  "elapsed_seconds": 0.5008808000020508,
+  "result": {
+    "status": "blocked",
+    "exception_class": "RuntimeError",
+    "inspect_exit_code": 1,
+    "retry": false,
+    "generation": 0
+  },
+  "observer": {
+    "counts": {
+      "audit_process_creation_attempts": 1,
+      "popen_calls_attempted": 1,
+      "confirmed_process_creations": 1,
+      "completed_metadata_operations": 0
+    },
+    "observed_lower_bounds": {
+      "audit_process_creation_attempts": 1,
+      "popen_calls_attempted": 1,
+      "confirmed_process_creations": 1,
+      "completed_metadata_operations": 0
+    },
+    "observer_errors": 0,
+    "measurement_complete": true,
+    "representations": [
+      "string"
+    ],
+    "completed_elapsed_seconds": [],
+    "exceptions": [
+      {
+        "class": "RuntimeError",
+        "errno": null,
+        "winerror": null
+      }
+    ],
+    "boundary": "Audit event precedes creation; returned Popen confirms creation; successful inspect_metadata return confirms completed metadata, not container/model readiness."
+  },
+  "stdout_sha256": "456606c62f44e7fba7d94d81b6b92350bc8c0e96cf962eb8a45a2118ec21a617",
+  "retry": false,
+  "application_gets": 0,
+  "application_posts": 0,
+  "model_requests": 0
+}

@@ -1,0 +1,45 @@
+{
+  "files": {
+    ".local/project-local/skarva-development/anythingllm-integration-1/r1_owner_capture_03.py": {
+      "bytes": 7126,
+      "sha256": "639c722cb6335f87b12749e321f2b1fee2b0ae100e61cd551317bd7d80286b29"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/test_r1_owner_capture_03.py": {
+      "bytes": 4421,
+      "sha256": "cc9a7c76d9ad0e5d1ea1d8f9f251b41d5133e2842a3549a964128050f7fc2593"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/r1-reviewed-block-02.py": {
+      "bytes": 2667,
+      "sha256": "281682e6b647f99bedcf226cda3b77590471c273e2b18da3948ecdcf2d2e3273"
+    },
+    "evidence/realignment/anythingllm-integration-1/r1-owner-attempt-03-preparation/launcher-versus-passive02.diff": {
+      "bytes": 2427,
+      "sha256": "da33caabae82e27f84c6838cd25580fb5d22ce255fd5062a24e8e20e6abf10c5"
+    },
+    "evidence/realignment/anythingllm-integration-1/r1-owner-attempt-03-preparation/new-files.diff": {
+      "bytes": 11993,
+      "sha256": "c5d801833ede2c499c1a10428562ad6da4791479bd569bc55582fb1c11342a2e"
+    },
+    "evidence/realignment/anythingllm-integration-1/r1-owner-attempt-03-preparation/fake-tests.txt": {
+      "bytes": 732,
+      "sha256": "2c4ecba0e45a975b1a6934ff9e98a0adec70b213ba07bf9f54c5c73ad3942f99"
+    }
+  },
+  "old_result_hashes_rechecked": {
+    "r1-result.json": "72e38d867f6451141868188a0b22348cf6eda621d5ea39ef33d5abc1405fdf6f",
+    "r1-attempt-02-result.json": "27bc1d870be4cce92feb6e9663364b17f5e78ca7920c50c23907de68adbb0837",
+    "windows-host-status-01/result.json": "e6a250f2d17b6c42bfaefb969dfb888990497f65f615383ce25677579a37600a",
+    "windows-host-status-02/result.json": "4f6202e26acf728acceb6e1c89ff3709f74c845108ec44b53cb6f43e2c99640d",
+    "docker-desktop-presence-01/result.json": "6ac38e35fb0bff1134464561bb678a731b5e34a435f78a7e9f9502206f48dc8f",
+    "docker-permission-context-01/result.json": "ba56af15da73703ffcc9680297916563f51419fa89e714822359063d4835d625",
+    "windows-native-docker-group-01/result.json": "f89992d0cace5a42c5ded4c20cc67e338795616cec2d1f342bae1caddc47370b",
+    "docker-start-reachability-01/result.json": "550f0877afad8a409e5902f6d20f1ffd8bf44e4e71d01524daba8c0024bb6877"
+  },
+  "pins": {
+    "docs/architecture/decisions.md": "024f697c3edc825e3cced2d032286e4ea4d51791e20373c8b5c407f4193f833a",
+    "evidence/increment-7/reviewed-evidence.json": "b26f13cb05a6e37a3dccc35afd2b53a2aa569a4f55bb4094acd204a49068ceed"
+  },
+  "author_minutes": 5,
+  "known_total": 152,
+  "future_claim_result_absent": true
+}

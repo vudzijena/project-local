@@ -1,0 +1,92 @@
+--- /dev/null
++++ .local/project-local/skarva-development/anythingllm-integration-1/windows_host_decoder_01.py
+@@ -0,0 +1,37 @@
++"""Offline bounded stream retention/decoding ONLY. No query or process capability."""
++import hashlib
++import json
++
++LIMIT = 16384
++
++
++def retain_decode(stdout, stderr, exit_code, *, codec="utf-8-sig"):
++    """Retain exact bounded bytes/exit before decoding; never erase on decode error.
++
++    Caller supplies already-captured local bytes. No process execution or I/O here.
++    Raw bytes are returned for bounded private evidence, not automatic publication.
++    """
++    if type(stdout) is not bytes or type(stderr) is not bytes:
++        raise TypeError("Captured bytes required")
++    if len(stdout)+len(stderr)>LIMIT:
++        raise ValueError("Combined capture exceeds16KiB; no silent truncation")
++    if exit_code is not None and type(exit_code) is not int:
++        raise TypeError("Exit code must be integer or unknown")
++    result={"stdout_raw":stdout,"stderr_raw":stderr,"exit_code":exit_code,
++            "combined_output_bytes":len(stdout)+len(stderr),"streams":{}}
++    for name,data in (("stdout",stdout),("stderr",stderr)):
++        # Preserve this metadata and raw bytes regardless of decoding success.
++        entry={"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),
++               "text":None,"decode_failure":None}
++        result["streams"][name]=entry
++        try:entry["text"]=data.decode(codec)
++        except (LookupError,UnicodeError) as error:
++            entry["decode_failure"]={"class":type(error).__name__,"status":"decode_failed"}
++    stdout_text=result["streams"]["stdout"]["text"]
++    result["selected"]=None;result["parse_failure"]=None
++    if stdout_text is None:
++        result["parse_failure"]="stdout_decode_failed"
++    else:
++        try:result["selected"]=json.loads(stdout_text)
++        except (ValueError,RecursionError):result["parse_failure"]="stdout_json_parse_failed"
++    return result
+--- /dev/null
++++ .local/project-local/skarva-development/anythingllm-integration-1/test_windows_host_decoder_01.py
+@@ -0,0 +1,49 @@
++"""Local byte fixtures ONLY. No process/service/network query."""
++import unittest
++from unittest.mock import patch
++import windows_host_decoder_01 as d
++
++class Tests(unittest.TestCase):
++    def setUp(self):
++        for name in ('subprocess.Popen','subprocess.run','socket.socket','socket.create_connection'):
++            guard=self.enterContext(patch(name,side_effect=AssertionError('RUNTIME FORBIDDEN')))
++            self.addCleanup(guard.assert_not_called)
++    def test_bom_and_nonbom_stdout_and_stderr(self):
++        for prefix in (b'',b'\xef\xbb\xbf'):
++            with self.subTest(prefix=prefix):
++                out=prefix+b'{"name":"synthetic","pid":7}'
++                err=prefix+b'fixture stderr'
++                result=d.retain_decode(out,err,0)
++                self.assertEqual(result['selected']['pid'],7)
++                self.assertEqual(result['streams']['stderr']['text'],'fixture stderr')
++                self.assertEqual(result['stdout_raw'],out);self.assertEqual(result['stderr_raw'],err)
++                self.assertIsNone(result['streams']['stdout']['decode_failure'])
++    def test_exit_zero_nonzero_and_unknown_retained(self):
++        for code in (0,1,2,None):
++            result=d.retain_decode(b'[]',b'fixture error',code)
++            self.assertEqual(result['exit_code'],code);self.assertEqual(result['stderr_raw'],b'fixture error')
++    def test_old_codec_failure_reproduced_and_fixed(self):
++        with self.assertRaises(LookupError):b'[]'.decode('utf8-sig')
++        broken=d.retain_decode(b'[]',b'fixture stderr',1,codec='utf8-sig')
++        self.assertEqual(broken['streams']['stdout']['decode_failure']['class'],'LookupError')
++        self.assertEqual(broken['stdout_raw'],b'[]');self.assertEqual(broken['stderr_raw'],b'fixture stderr')
++        self.assertEqual(broken['exit_code'],1)
++        self.assertEqual(d.retain_decode(b'[]',b'fixture stderr',1)['selected'],[])
++    def test_invalid_utf8_each_stream_explicit_failure_retains_both(self):
++        for out,err in ((b'\xff',b'ok'),(b'[]',b'\xff'),(b'\xff',b'\xfe')):
++            with self.subTest(out=out,err=err):
++                result=d.retain_decode(out,err,2)
++                self.assertEqual(result['stdout_raw'],out);self.assertEqual(result['stderr_raw'],err)
++                self.assertEqual(result['exit_code'],2)
++                if out==b'\xff':self.assertEqual(result['parse_failure'],'stdout_decode_failed')
++                if err in (b'\xff',b'\xfe'):self.assertEqual(result['streams']['stderr']['decode_failure']['class'],'UnicodeDecodeError')
++    def test_json_error_never_erases_raw_or_exit(self):
++        result=d.retain_decode(b'{bad',b'fixture error',1)
++        self.assertEqual(result['parse_failure'],'stdout_json_parse_failed')
++        self.assertEqual(result['stdout_raw'],b'{bad');self.assertEqual(result['exit_code'],1)
++    def test_combined_bound_exact_and_over(self):
++        result=d.retain_decode(b'a'*8192,b'b'*8192,1)
++        self.assertEqual(result['combined_output_bytes'],16384)
++        with self.assertRaises(ValueError):d.retain_decode(b'a'*16384,b'x',1)
++
++if __name__=='__main__':unittest.main(verbosity=2)

@@ -1,0 +1,113 @@
+{
+  "authority": "AUTHOR SIMULATED TEST ONLY; approvals are simulated, not owner/human approvals",
+  "observed_utc": "2026-11-12T15:31:16.614996+00:00",
+  "state_root": ".local/project-local/skarva-development/anythingllm-integration-1/fake-tests/retained-a5be1a56-6eb9-4d04-9c92-c9f9d6601e36",
+  "pure_handler_invocations": 3,
+  "fake_processing_exchange_count": 2,
+  "fake_routes": [
+    [
+      "POST",
+      "/api/generate"
+    ],
+    [
+      "POST",
+      "/api/generate"
+    ]
+  ],
+  "token_counter": "SIMULATED instrument, not measured Qwen tokens",
+  "per_action_dispatches": [
+    1,
+    0,
+    1
+  ],
+  "approved_reuse_bytes_identical": true,
+  "network_guard_counts": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "responses": [
+    {
+      "id": "skarva-6bbd766b-bf54-46c7-9aa9-ab485a613cf3",
+      "created": 1794497476,
+      "model": "skarva-meeting-v1",
+      "object": "chat.completion",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```json\n{\n  \"authority\": \"This output grants no approval.\",\n  \"facts\": {\n    \"budget\": \"Nora approved 240 units.\",\n    \"invitations\": \"Ivo sends invitations by 18 November 2026.\",\n    \"next_date\": \"Next meeting 20 November 2026.\",\n    \"owner\": \"UNKNOWN\",\n    \"venue\": \"Venue is undecided.\"\n  },\n  \"review\": \"Source quotes checked; semantic adequacy and missing facts require human review.\",\n  \"source\": {\n    \"id\": \"planning\",\n    \"revision\": 1,\n    \"sha256\": \"e0c3069d633b31d7b9e12c77852a84cebed73ea5f9ca30398b046eed62dbac7b\"\n  },\n  \"workflow\": \"meeting-extractive-v1\"\n}\n```\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "skarva": {
+        "status": "draft",
+        "request_id": "6bbd766b-bf54-46c7-9aa9-ab485a613cf3",
+        "artifact_sha256": "eeef3241d112c0e73f3a6f37dd095e2689fa92fbe7fa2b1e13a9517d79dd7aa7",
+        "mode": "SIMULATED",
+        "authority": "Output grants no approval; coordinator record is authoritative.",
+        "application_ai_calls": 1,
+        "measurement": "SIMULATED adapter invocation boundary; server receipt UNKNOWN",
+        "result_dispatches": 1,
+        "result_responses": 1
+      }
+    },
+    {
+      "id": "skarva-6bbd766b-bf54-46c7-9aa9-ab485a613cf3",
+      "created": 1794497476,
+      "model": "skarva-meeting-v1",
+      "object": "chat.completion",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```json\n{\n  \"authority\": \"This output grants no approval.\",\n  \"facts\": {\n    \"budget\": \"Nora approved 240 units.\",\n    \"invitations\": \"Ivo sends invitations by 18 November 2026.\",\n    \"next_date\": \"Next meeting 20 November 2026.\",\n    \"owner\": \"UNKNOWN\",\n    \"venue\": \"Venue is undecided.\"\n  },\n  \"review\": \"Source quotes checked; semantic adequacy and missing facts require human review.\",\n  \"source\": {\n    \"id\": \"planning\",\n    \"revision\": 1,\n    \"sha256\": \"e0c3069d633b31d7b9e12c77852a84cebed73ea5f9ca30398b046eed62dbac7b\"\n  },\n  \"workflow\": \"meeting-extractive-v1\"\n}\n```\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "skarva": {
+        "status": "reused",
+        "request_id": "6bbd766b-bf54-46c7-9aa9-ab485a613cf3",
+        "artifact_sha256": "eeef3241d112c0e73f3a6f37dd095e2689fa92fbe7fa2b1e13a9517d79dd7aa7",
+        "mode": "SIMULATED",
+        "authority": "Output grants no approval; coordinator record is authoritative.",
+        "application_ai_calls": 0,
+        "measurement": "SIMULATED adapter invocation boundary; server receipt UNKNOWN",
+        "result_dispatches": 1,
+        "result_responses": 1
+      }
+    },
+    {
+      "id": "skarva-563bf1b4-c6db-4da9-a1c6-00cfe9190b3c",
+      "created": 1794497476,
+      "model": "skarva-meeting-v1",
+      "object": "chat.completion",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```json\n{\n  \"authority\": \"This output grants no approval.\",\n  \"facts\": {\n    \"date\": \"UNKNOWN\",\n    \"decision\": \"Eli approved 90 units.\"\n  },\n  \"review\": \"Source quotes checked; semantic adequacy and missing facts require human review.\",\n  \"source\": {\n    \"id\": \"follow-up\",\n    \"revision\": 1,\n    \"sha256\": \"460887f0010f95bf8bd7792dc0872b67d26b990c9dadcf4f23ec9387a399cc0d\"\n  },\n  \"workflow\": \"meeting-extractive-v1\"\n}\n```\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "skarva": {
+        "status": "draft",
+        "request_id": "563bf1b4-c6db-4da9-a1c6-00cfe9190b3c",
+        "artifact_sha256": "985ccde60869414f3184d59fa5d15fc2de0c8df551258e1c47110482a2213b2e",
+        "mode": "SIMULATED",
+        "authority": "Output grants no approval; coordinator record is authoritative.",
+        "application_ai_calls": 1,
+        "measurement": "SIMULATED adapter invocation boundary; server receipt UNKNOWN",
+        "result_dispatches": 1,
+        "result_responses": 1
+      }
+    }
+  ]
+}

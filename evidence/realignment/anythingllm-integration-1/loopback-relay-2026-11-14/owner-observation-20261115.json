@@ -1,0 +1,12 @@
+{
+  "recorded_utc": "2026-11-15T17:47:36.285066+00:00",
+  "source": "Direct owner screenshot and reply in execution chat",
+  "url": "http://127.0.0.1:3002/",
+  "observation": "AnythingLLM Unexpected Application Error; failed to fetch dynamically imported module /assets/index-b2f15e29.js",
+  "owner_exact_observation_time": "NOT_SUPPLIED; live request timestamps retained separately",
+  "owner_active_minutes": "NOT_SUPPLIED",
+  "screenshot_file": "owner-page-error-20261115.png",
+  "screenshot_sha256": "b88f426ebe8691683e6916dc84fa464ee49accde15597a8012676a5de2910564",
+  "result": "PARTIAL_REACHABILITY; USABLE_PAGE_FAILED",
+  "approval": "NONE"
+}

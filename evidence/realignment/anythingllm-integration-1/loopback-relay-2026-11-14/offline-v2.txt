@@ -1,0 +1,19 @@
+test_child_failure_does_not_expose_stderr (__main__.Tests.test_child_failure_does_not_expose_stderr) ... ok
+test_client_fixed_destination_no_redirect_follow (__main__.Tests.test_client_fixed_destination_no_redirect_follow) ... ok
+test_default_controller_cannot_activate_without_review (__main__.Tests.test_default_controller_cannot_activate_without_review) ... ok
+test_disconnect_kills_child (__main__.Tests.test_disconnect_kills_child) ... ok
+test_fixed_full_id_and_argv_no_shell_or_request_text (__main__.Tests.test_fixed_full_id_and_argv_no_shell_or_request_text) ... ok
+test_handler_drain_accounts_for_admitted_handler (__main__.Tests.test_handler_drain_accounts_for_admitted_handler) ... ok
+test_header_bytes_lines_body_and_cookie_filtering (__main__.Tests.test_header_bytes_lines_body_and_cookie_filtering) ... ok
+test_output_limit_no_partial_forwarding (__main__.Tests.test_output_limit_no_partial_forwarding) ... ok
+test_redirect_header_injection_and_wire_caps (__main__.Tests.test_redirect_header_injection_and_wire_caps) ... ok
+test_routes_bodies_and_methods_block_before_process (__main__.Tests.test_routes_bodies_and_methods_block_before_process) ... ok
+test_shutdown_cannot_omit_spawn_in_progress_and_closes_admission (__main__.Tests.test_shutdown_cannot_omit_spawn_in_progress_and_closes_admission) ... ok
+test_sse_cookie_content_encoding_exact_bytes (__main__.Tests.test_sse_cookie_content_encoding_exact_bytes) ... ok
+test_target_binding_rejects_other_id_image_user_network_or_publication (__main__.Tests.test_target_binding_rejects_other_id_image_user_network_or_publication) ... ok
+test_timeout_kills_only_owned_child (__main__.Tests.test_timeout_kills_only_owned_child) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.021s
+
+OK

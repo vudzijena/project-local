@@ -1,0 +1,34 @@
+{
+  "new_files": {
+    ".local/project-local/skarva-development/anythingllm-integration-1/r1_passive_capture_02.py": {
+      "sha256": "e1364d318ba44ac0e9d8b85f21dfd60a6cf00208ac097bf1dcba02aef383d4fa",
+      "bytes": 6790
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/test_r1_passive_02.py": {
+      "sha256": "20640bf3a9767ab91dd1423ee7fcbc6d6a57619d7cd5d19f381bceb35be2b846",
+      "bytes": 6437
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/r1-reviewed-block-02.py": {
+      "sha256": "281682e6b647f99bedcf226cda3b77590471c273e2b18da3948ecdcf2d2e3273",
+      "bytes": 2667
+    }
+  },
+  "diff_sha256": "86308c95cfaf3524f2103f3b0bc207c04d634f344011a2dce71693844d1856c1",
+  "test_log_sha256": "bdb3beb04a42e637a3edc1540c0c559c935e461f4fb24c583fa533af850ce12a",
+  "prior_failure_and_command_unchanged": {
+    "r1-result.json": "72e38d867f6451141868188a0b22348cf6eda621d5ea39ef33d5abc1405fdf6f",
+    "r1-findings.md": "90360ffe232c35245b9bbf4af7f76788bb3ded1ad3663376b1cf072478d4314a",
+    "runtime-proposal.md": "da3864c6edd4af8a380dbdd68d428ffb1015c954e3f722b845642b8ba6ff2565"
+  },
+  "baseline_changes": [
+    "progress/README.md"
+  ],
+  "pins": {
+    "docs/architecture/decisions.md": "024f697c3edc825e3cced2d032286e4ea4d51791e20373c8b5c407f4193f833a",
+    "evidence/increment-7/reviewed-evidence.json": "b26f13cb05a6e37a3dccc35afd2b53a2aa569a4f55bb4094acd204a49068ceed"
+  },
+  "author_charge_minutes": 7,
+  "known_total_minutes": 97,
+  "unresolved_prior_effort": "UNKNOWN",
+  "future_claim_and_result_absent": true
+}

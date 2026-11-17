@@ -1,0 +1,198 @@
+--- /dev/null
++++ .local/project-local/skarva-development/anythingllm-integration-1/r1_owner_capture_03.py
+@@ -0,0 +1,125 @@
++"""Owner R1 capture03, default OFF; execution context is owner-reported only."""
++from contextlib import redirect_stdout
++from io import StringIO
++import argparse
++import hashlib
++import json
++from pathlib import Path
++import re
++import subprocess
++import sys
++import time
++from unittest.mock import patch
++
++BLOCK_SHA = "281682e6b647f99bedcf226cda3b77590471c273e2b18da3948ecdcf2d2e3273"
++FILENAME = "approved-r1-exact-block"
++ATTEMPT = "anythingllm-integration-1-r1-owner-attempt-03"
++
++class Observer:
++    def __init__(self):
++        self.audit_attempts=0; self.popen_calls=0; self.created=0; self.completed=0
++        self.errors=0; self.representations=[]; self.elapsed=[]; self.exceptions=[]
++        self.active=True
++    def safe(self, callback, *args):
++        try:
++            callback(*args)
++        except BaseException:
++            try:self.errors+=1
++            except BaseException:pass
++    def audit(self, event, args):
++        self.safe(self._audit,event,args) # Never reject or change audited operation.
++    def _audit(self,event,args):
++        if not self.active or event!='subprocess.Popen':return
++        self.audit_attempts+=1 # BEFORE reading any event detail.
++        representation='malformed'
++        if type(args) in (tuple,list) and len(args)>1:
++            representation='string' if type(args[1]) is str else 'argv' if type(args[1]) in (list,tuple) else 'unknown'
++        if len(self.representations)<16:self.representations.append(representation)
++        # Never retain argv, cwd, env, exception text or credentials.
++    def mark_popen(self):self.popen_calls+=1
++    def mark_created(self):self.created+=1
++    def trace(self,frame,event,arg):
++        self.safe(self._trace,frame,event,arg)
++        return self.trace
++    def _trace(self,frame,event,arg):
++        if frame.f_code.co_filename!=FILENAME:return
++        if event=='return' and frame.f_code.co_name=='inspect_metadata':
++            if type(arg) is tuple and len(arg)==2 and type(arg[0]) is dict and type(arg[1]) in (int,float) and 0<=arg[1]<10:
++                self.completed+=1
++                if len(self.elapsed)<2:self.elapsed.append(arg[1])
++        if event=='exception' and len(self.exceptions)<4:
++            kind,error,_=arg
++            if kind is SystemExit:return
++            item={'class':kind.__name__[:64]}
++            for name in ('errno','winerror'):
++                value=getattr(error,name,None)
++                item[name]=value if type(value) is int and abs(value)<2**63 else None
++            if item not in self.exceptions:self.exceptions.append(item)
++    def snapshot(self):
++        lower={'audit_process_creation_attempts':self.audit_attempts,'popen_calls_attempted':self.popen_calls,
++               'confirmed_process_creations':self.created,'completed_metadata_operations':self.completed}
++        return {'counts':lower if not self.errors else {k:'unknown' for k in lower},
++                'observed_lower_bounds':lower,'observer_errors':self.errors,
++                'measurement_complete':not self.errors,'representations':self.representations,
++                'completed_elapsed_seconds':self.elapsed,'exceptions':self.exceptions,
++                'boundary':'Audit event precedes creation; returned Popen confirms creation; successful inspect_metadata return confirms completed metadata, not container/model readiness.'}
++
++
++def capture(block, *, popen_factory, executor, observer=None, install_audit=False):
++    """Injected fake executor in tests. Real execution requires the main flag gate."""
++    observer=observer or Observer();output=StringIO();exit_code=0;started=time.monotonic()
++    def delegated_popen(*args,**kwargs):
++        observer.safe(observer.mark_popen)
++        process=popen_factory(*args,**kwargs) # exactly once; preserve result/exception
++        observer.safe(observer.mark_created)
++        return process
++    previous_trace=sys.gettrace()
++    try:
++        if install_audit:sys.addaudithook(observer.audit)
++        sys.settrace(observer.trace)
++        with patch.object(subprocess,'Popen',delegated_popen),redirect_stdout(output):
++            try:executor(block)
++            except SystemExit as error:exit_code=error.code if type(error.code) is int else 1
++    finally:
++        sys.settrace(previous_trace);observer.active=False
++    raw=output.getvalue().encode('utf8')
++    if len(raw)>33792:raise RuntimeError('CAPTURE_OUTPUT_LIMIT_NO_RETRY')
++    try:value=json.loads(raw)
++    except ValueError:value={'status':'unparsed','sha256':hashlib.sha256(raw).hexdigest()}
++    return {'attempt':ATTEMPT,'block_sha256':hashlib.sha256(block.encode()).hexdigest(),
++            'exit_code':exit_code,'elapsed_seconds':time.monotonic()-started,'result':value,
++            'observer':observer.snapshot(),'stdout_sha256':hashlib.sha256(raw).hexdigest(),
++            'retry':False,'application_gets':0,'application_posts':0,'model_requests':0}
++
++
++def main(argv=None):
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--execute-r1',action='store_true')
++    parser.add_argument('--confirm',default='')
++    args=parser.parse_args(argv)
++    if not args.execute_r1 or args.confirm!='TWO READ-ONLY INSPECTIONS ONLY':
++        print('OFF: separate owner release required.');return 1
++    here=Path(__file__).resolve().parent;repo=here.parents[3]
++    evidence=repo/'evidence/realignment/anythingllm-integration-1'
++    result=evidence/'r1-owner-attempt-03-result.json';claim=evidence/'r1-owner-attempt-03-claimed.json'
++    proposal=evidence/'runtime-proposal.md';block_file=here/'r1-reviewed-block-02.py'
++    if Path.cwd().resolve()!=repo or any(p.resolve()!=p for p in (here,evidence,result,claim,proposal,block_file)):
++        raise SystemExit('STOP: directory/redirection mismatch')
++    if result.exists() or claim.exists():raise SystemExit('STOP: attempt consumed/colliding')
++    if hashlib.sha256(proposal.read_bytes()).hexdigest()!='da3864c6edd4af8a380dbdd68d428ffb1015c954e3f722b845642b8ba6ff2565':
++        raise SystemExit('STOP: reviewed proposal identity mismatch')
++    documented=re.findall(r'^```python\n(.*?)^```[ \t]*$',proposal.read_text(encoding='utf8'),re.M|re.S)
++    block=block_file.read_text(encoding='utf8')
++    if len(documented)!=1 or documented[0]!=block or hashlib.sha256(block.encode()).hexdigest()!=BLOCK_SHA:
++        raise SystemExit('STOP: reviewed block mismatch')
++    with claim.open('x',encoding='utf8') as stream:
++        json.dump({'attempt':ATTEMPT,'block_sha256':BLOCK_SHA,'authority':'Separate explicit owner release required; command flag is capability only','ceiling':2},stream)
++        stream.flush();__import__('os').fsync(stream.fileno())
++    def exact_executor(code):exec(compile(code,FILENAME,'exec'),{'__name__':'__main__'})
++    record=capture(block,popen_factory=subprocess.Popen,executor=exact_executor,install_audit=True)
++    record['execution_context']={'reported':'Owner ordinary nonadmin PowerShell outside Codex','independently_verified':False}
++    with result.open('x',encoding='utf8') as stream:json.dump(record,stream,indent=2)
++    print(json.dumps(record,sort_keys=True))
++    return record['exit_code']
++
++if __name__=='__main__':raise SystemExit(main())
+--- /dev/null
++++ .local/project-local/skarva-development/anythingllm-integration-1/test_r1_owner_capture_03.py
+@@ -0,0 +1,67 @@
++"""Owner03 fake main delegation checks; no actual subprocess/block execution."""
++from contextlib import contextmanager,redirect_stdout
++from io import StringIO
++from pathlib import Path
++import ast,hashlib,json,os,unittest
++from unittest.mock import patch,Mock
++import r1_owner_capture_03 as m
++
++class Buffer(StringIO):
++    def fileno(self):return 12345
++
++class Tests(unittest.TestCase):
++    def setUp(self):
++        self.guard=self.enterContext(patch('subprocess.Popen',side_effect=AssertionError('REAL PROCESS FORBIDDEN')))
++        self.addCleanup(self.guard.assert_not_called)
++        here=Path(m.__file__).resolve().parent;self.repo=here.parents[3]
++        self.evidence=self.repo/'evidence/realignment/anythingllm-integration-1'
++        self.claim=self.evidence/'r1-owner-attempt-03-claimed.json';self.result=self.evidence/'r1-owner-attempt-03-result.json'
++        self.assertFalse(self.claim.exists());self.assertFalse(self.result.exists())
++    def test_default_off_and_wrong_confirmation_no_capture(self):
++        with patch.object(m,'capture') as capture,redirect_stdout(StringIO()):
++            self.assertEqual(m.main([]),1)
++            self.assertEqual(m.main(['--execute-r1','--confirm','WRONG']),1)
++        capture.assert_not_called()
++    def test_collision_blocks_without_writes_or_capture(self):
++        original=Path.exists
++        def exists(path):return True if path==self.claim else original(path)
++        with patch.object(Path,'exists',exists),patch.object(m,'capture') as capture:
++            with self.assertRaisesRegex(SystemExit,'consumed/colliding'):m.main(['--execute-r1','--confirm','TWO READ-ONLY INSPECTIONS ONLY'])
++        capture.assert_not_called();self.assertFalse(self.result.exists())
++    def test_wrong_working_directory_blocks(self):
++        with patch.object(Path,'cwd',return_value=self.repo.parent),patch.object(m,'capture') as capture:
++            with self.assertRaisesRegex(SystemExit,'directory/redirection'):m.main(['--execute-r1','--confirm','TWO READ-ONLY INSPECTIONS ONLY'])
++        capture.assert_not_called()
++    def test_enabled_main_exact_compiled_delegation_with_memory_only_claim(self):
++        writes={};original=Path.open
++        @contextmanager
++        def opened(path,*args,**kwargs):
++            if path in (self.claim,self.result):
++                stream=Buffer()
++                try:yield stream
++                finally:writes[path]=stream.getvalue();stream.close()
++            else:
++                with original(path,*args,**kwargs) as stream:yield stream
++        block=(Path(m.__file__).with_name('r1-reviewed-block-02.py')).read_text(encoding='utf8')
++        def fake_capture(actual,**kwargs):
++            self.assertEqual(actual,block);self.assertEqual(hashlib.sha256(actual.encode()).hexdigest(),m.BLOCK_SHA)
++            with patch('builtins.exec') as no_exec:
++                kwargs['executor'](actual)
++                compiled=no_exec.call_args.args[0]
++                self.assertEqual(compiled.co_filename,m.FILENAME)
++                self.assertEqual(compiled.co_code,compile(block,m.FILENAME,'exec').co_code)
++            self.assertTrue(kwargs['install_audit'])
++            return {'attempt':m.ATTEMPT,'exit_code':0,'result':{'status':'SIMULATED'}}
++        with patch.object(Path,'open',opened),patch('os.fsync'),patch.object(m,'capture',side_effect=fake_capture) as capture,redirect_stdout(StringIO()):
++            self.assertEqual(m.main(['--execute-r1','--confirm','TWO READ-ONLY INSPECTIONS ONLY']),0)
++        capture.assert_called_once();self.assertEqual(json.loads(writes[self.claim])['attempt'],m.ATTEMPT)
++        result=json.loads(writes[self.result]);self.assertFalse(result['execution_context']['independently_verified'])
++        self.assertFalse(self.claim.exists());self.assertFalse(self.result.exists())
++    def test_reference_block_and_helpers_unchanged_static(self):
++        here=Path(m.__file__).resolve().parent
++        self.assertEqual(hashlib.sha256((here/'r1-reviewed-block-02.py').read_bytes()).hexdigest(),m.BLOCK_SHA)
++        before=ast.parse((here/'r1_passive_capture_02.py').read_text(encoding='utf8'));after=ast.parse(Path(m.__file__).read_text(encoding='utf8'))
++        for name in ('Observer','capture'):
++            self.assertEqual(ast.dump(next(n for n in before.body if getattr(n,'name',None)==name)),ast.dump(next(n for n in after.body if getattr(n,'name',None)==name)))
++
++if __name__=='__main__':unittest.main(verbosity=2)

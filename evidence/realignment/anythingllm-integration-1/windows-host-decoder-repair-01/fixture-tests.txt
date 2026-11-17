@@ -1,0 +1,11 @@
+test_bom_and_nonbom_stdout_and_stderr (__main__.Tests.test_bom_and_nonbom_stdout_and_stderr) ... ok
+test_combined_bound_exact_and_over (__main__.Tests.test_combined_bound_exact_and_over) ... ok
+test_exit_zero_nonzero_and_unknown_retained (__main__.Tests.test_exit_zero_nonzero_and_unknown_retained) ... ok
+test_invalid_utf8_each_stream_explicit_failure_retains_both (__main__.Tests.test_invalid_utf8_each_stream_explicit_failure_retains_both) ... ok
+test_json_error_never_erases_raw_or_exit (__main__.Tests.test_json_error_never_erases_raw_or_exit) ... ok
+test_old_codec_failure_reproduced_and_fixed (__main__.Tests.test_old_codec_failure_reproduced_and_fixed) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.021s
+
+OK

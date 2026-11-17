@@ -1,0 +1,60 @@
+{
+  "started_utc": "2026-11-12T23:33:18.556169+00:00",
+  "ended_utc": "2026-11-12T23:33:18.727363+00:00",
+  "commands_attempted": 2,
+  "results": [
+    {
+      "command": [
+        "net",
+        "localgroup",
+        "docker-users"
+      ],
+      "exit_code": 2,
+      "elapsed_seconds": 0.08219639999879291,
+      "within_10_seconds": true,
+      "combined_output_bytes": 53,
+      "deadline_triggered": false,
+      "output_limit_triggered": false,
+      "helper_failure": null,
+      "reader_errors": [],
+      "decoded_both": true,
+      "selected": {
+        "group_name": "docker-users",
+        "existence": "unknown",
+        "exact_alias_header_seen": false,
+        "success_line_seen": false,
+        "sanitized_error": "System error 5 has occurred.\nAccess is denied.",
+        "parse_qualified": false
+      }
+    },
+    {
+      "command": [
+        "whoami",
+        "/groups"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.07328120000602212,
+      "within_10_seconds": true,
+      "combined_output_bytes": 3602,
+      "deadline_triggered": false,
+      "output_limit_triggered": false,
+      "helper_failure": null,
+      "reader_errors": [],
+      "decoded_both": true,
+      "selected": {
+        "group_name": "docker-users",
+        "token_name_match": "not_listed_by_exact_name",
+        "docker_token_rows": [],
+        "sanitized_error": "",
+        "qualification": "Exact-name token-row evidence only; renamed/unresolved SID or parser/layout/language limits mean not-listed is not conclusive membership absence."
+      }
+    }
+  ],
+  "retries": 0,
+  "group_changes": 0,
+  "docker_commands": 0,
+  "application_gets": 0,
+  "application_posts": 0,
+  "model_requests": 0,
+  "retention": "Only Docker-related projected evidence. Raw member lists/unrelated group names/SIDs and their raw hashes discarded in memory."
+}

@@ -1,0 +1,386 @@
+{
+  "files": {
+    "evidence/realignment/anythingllm-integration-1/one-meeting-resume-2026-11-14/checkpoint-identities.json": {
+      "bytes": 10867,
+      "sha256": "a0e06855382f2947fd2240dd8d19fbe02da33d4460350c436b5ee7702b7bab5e"
+    },
+    "evidence/realignment/anythingllm-integration-1/one-meeting-resume-2026-11-14/checkpoint.md": {
+      "bytes": 3943,
+      "sha256": "63db51ccb0cf249c427e5485f3891fb164d78290c726731dacb0ad9f167483af"
+    },
+    "evidence/realignment/anythingllm-integration-1/one-meeting-resume-2026-11-14/cleanup.json": {
+      "bytes": 610,
+      "sha256": "4041fe9809198b1e123b5cca3f4f6922fab0fa163d52cfba238daae54c680b2e"
+    },
+    "evidence/realignment/anythingllm-integration-1/one-meeting-resume-2026-11-14/correction-identities.json": {
+      "bytes": 652,
+      "sha256": "35adcf367744a72af1e828fb3e55696e52f0c540bd61d7def471a76cca841e3a"
+    },
+    "evidence/realignment/anythingllm-integration-1/one-meeting-resume-2026-11-14/listener-protocol-checks.txt": {
+      "bytes": 779,
+      "sha256": "869eb34822e47bb3660224a59af6f8336c3e8b68410c39bf8f1447b0719cc2d9"
+    },
+    "evidence/realignment/anythingllm-integration-1/one-meeting-resume-2026-11-14/protocol-regressions.txt": {
+      "bytes": 148,
+      "sha256": "4f5af952989d412d198c999efa03b2002f29f65f6f686133e64a7308b6b9a0c7"
+    },
+    "evidence/realignment/anythingllm-integration-1/one-meeting-resume-2026-11-14/readiness.md": {
+      "bytes": 8261,
+      "sha256": "f84871657d92e6ffd982d17af8b8a244741548db073a9828d863de844fa7d502"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/confirm-stopped.claim.json": {
+      "bytes": 274,
+      "sha256": "91efdc26e3042cbd7b3a11f64b5ca469eba0f60d2cfef36c6a185b24cdcf7777"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/confirm-stopped.result.json": {
+      "bytes": 246,
+      "sha256": "5cafacdedfcc2344f24cb0ddb918e55b3bbb07eb6899dd9ebf9ee61967b8e56a"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/confirm-stopped.stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/confirm-stopped.stdout.bin": {
+      "bytes": 104,
+      "sha256": "32a6b75236c1d463026ced1123428a211a57aaae389941bd5dd77d4810502ec2"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/create-frontend-freshbind.claim.json": {
+      "bytes": 1766,
+      "sha256": "c77b8c1ef7288ccab1146752d6fa4b66122bff8acda9469425372a765acc3c28"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/create-frontend-freshbind.result.json": {
+      "bytes": 244,
+      "sha256": "4aac8fc206b4e379f177f44f0db79d2d572364cb9242a5a52f99d2e316b3096a"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/create-frontend-freshbind.stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/create-frontend-freshbind.stdout.bin": {
+      "bytes": 65,
+      "sha256": "a9e758a1718da97c9fb53bfeb6b6d7d496b46296e9ad3ce976e8ca2b15d3afca"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/create-network.claim.json": {
+      "bytes": 240,
+      "sha256": "6399dcc3d99ae8f320a2182c5e963d078fc98ee1995b173da9a2f32ae6a4d65a"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/create-network.result.json": {
+      "bytes": 245,
+      "sha256": "237ac2b16521e30714551063a75e86dce9d8836b10fecd17673abfc679e45a86"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/create-network.stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/create-network.stdout.bin": {
+      "bytes": 65,
+      "sha256": "b0959cc2be9aecda7b844983c1bfee10c5f9b90efb513bc626a4b0e5b700c17e"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/effective-publication.claim.json": {
+      "bytes": 399,
+      "sha256": "92dc534c8dd19a4af3f3182694646452855d6cd8e31619c15491a7ba64dec59c"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/effective-publication.result.json": {
+      "bytes": 245,
+      "sha256": "9fca5dc3335436b5da20098836baf37e01bab2dbafefe17e0c90de79b9bae24f"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/effective-publication.stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/effective-publication.stdout.bin": {
+      "bytes": 181,
+      "sha256": "c94c6bb50b85fca918ec939dfa09743ced53cbb5dcb8d9d4af95fbb764849408"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/fresh-containers.claim.json": {
+      "bytes": 206,
+      "sha256": "ad2e5942ef9422ef163e088fa00af78a3e07f89fcc662d5223d7a0d87bb5f131"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/fresh-containers.result.json": {
+      "bytes": 240,
+      "sha256": "b0d1f56819525efffbfa1681db21acbc903fecc1fbf172a6007121ee7ce1102a"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/fresh-containers.stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/fresh-containers.stdout.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/fresh-network.claim.json": {
+      "bytes": 218,
+      "sha256": "f3e5bb6463ed4d850d352707e42312ab5380e0e20177436339776366d63be9f7"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/fresh-network.result.json": {
+      "bytes": 243,
+      "sha256": "fcdb452d9ee909e22aa7caa879f27dae2cb145dccfe203f0cd30186156909f00"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/fresh-network.stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/fresh-network.stdout.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/host-root.json": {
+      "bytes": 264,
+      "sha256": "aac6191beb64cdb4532c89060d5752bbb7553a78cd9dd8bf1fbbd3e45da9e7b8"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/listen-and-internal.claim.json": {
+      "bytes": 563,
+      "sha256": "83b81444359a8b057a62137c4f7f68191a7ba13355e09a07d219592eab8c3681"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/listen-and-internal.result.json": {
+      "bytes": 245,
+      "sha256": "3944e56276485a817c1c73c3561cacc07b5790f2fe90ddd03c17c7371e2a2f89"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/listen-and-internal.stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/listen-and-internal.stdout.bin": {
+      "bytes": 105,
+      "sha256": "dc22932e437525275e1e1dd13e7bd0f124bb8422de08f3e3ab8ffc798ce51d3e"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/network-settings.claim.json": {
+      "bytes": 286,
+      "sha256": "63df84cc8ee2f89106dedf3729994e4ad0adcc444762eb7c0ec4e77eb83fd229"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/network-settings.result.json": {
+      "bytes": 246,
+      "sha256": "cac8178c474ed5949b2350817242b3f23c10fd59ae22322dab1c067164679631"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/network-settings.stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/network-settings.stdout.bin": {
+      "bytes": 129,
+      "sha256": "52dd800c77f665d98e562bb77b0eda1d2542db80f85ecf7d1f9c23ebbc7c5cc6"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-confirm-stopped.claim.json": {
+      "bytes": 274,
+      "sha256": "91efdc26e3042cbd7b3a11f64b5ca469eba0f60d2cfef36c6a185b24cdcf7777"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-confirm-stopped.result.json": {
+      "bytes": 245,
+      "sha256": "67f6be972324c2ee69dce2eca7f9c35afc0e955ec7bbe99c5bfe962c65b32156"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-confirm-stopped.stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-confirm-stopped.stdout.bin": {
+      "bytes": 104,
+      "sha256": "6e39e9aa4f9f11ba5ca4d951ea17dc0c87de083933e5bc2d315b347a56f39b5b"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-create-frontend.claim.json": {
+      "bytes": 1766,
+      "sha256": "c77b8c1ef7288ccab1146752d6fa4b66122bff8acda9469425372a765acc3c28"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-create-frontend.result.json": {
+      "bytes": 244,
+      "sha256": "8d2da29652b0fac472549e1c8c92ab8b8e8b08bb0f7cd98005b94c8159791e6f"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-create-frontend.stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-create-frontend.stdout.bin": {
+      "bytes": 65,
+      "sha256": "661417148f45083a18bccdcfd8d7aa03fe4ea7c970992301bab425979389a3e1"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-create-network.claim.json": {
+      "bytes": 240,
+      "sha256": "6399dcc3d99ae8f320a2182c5e963d078fc98ee1995b173da9a2f32ae6a4d65a"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-create-network.result.json": {
+      "bytes": 245,
+      "sha256": "98d6e7c19f59d0194c44dbe958b873567200979dc56842976705ada510e30e27"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-create-network.stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-create-network.stdout.bin": {
+      "bytes": 65,
+      "sha256": "b73458a342adace6bee9be68ed59da22f1d49a4450d92e6e5913e9eb29dc9770"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-remove-network.claim.json": {
+      "bytes": 174,
+      "sha256": "d066d7d7c920176a20ad6fb880d013d612c4a8b2351f482ef553f13e1115acc1"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-remove-network.result.json": {
+      "bytes": 244,
+      "sha256": "d74542ed52dc3dbc42ee8e88a42bc449a9973639ae28028e9fcd0cf6fe7e78e7"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-remove-network.stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-remove-network.stdout.bin": {
+      "bytes": 36,
+      "sha256": "e7439eac0e6e69894f42a66c42073aae23ae8c95f425e2219b96b6580ab65236"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-remove.claim.json": {
+      "bytes": 192,
+      "sha256": "18074ae86a99dd2f4194a066ec322f5e0c0932b2dfcf2ecebbf0f49c5116ce5e"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-remove.result.json": {
+      "bytes": 245,
+      "sha256": "5e5752902a52d3bd2570267b3b69971315f6ca2f92a99482cafef3d246d7cf9a"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-remove.stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-remove.stdout.bin": {
+      "bytes": 65,
+      "sha256": "661417148f45083a18bccdcfd8d7aa03fe4ea7c970992301bab425979389a3e1"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-start.claim.json": {
+      "bytes": 160,
+      "sha256": "f22c5c07032bad170ea4b8a0f7b5d3ad0656302a1f9e72f0fd55d58f26c83c31"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-start.result.json": {
+      "bytes": 244,
+      "sha256": "3f286452bf8012bff6061e1fd79534eea5d29c9d95dcadbd8338f86408028be1"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-start.stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-start.stdout.bin": {
+      "bytes": 30,
+      "sha256": "1aa623ca8700ac51ab44ce07f5e51c9c183b66fb9ddcccfc6b1211a93aa6b4d6"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-stop.claim.json": {
+      "bytes": 178,
+      "sha256": "406640d1554961b79bd329b7dce40a6c7a42f25c76a56428584fa056a8136865"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-stop.result.json": {
+      "bytes": 244,
+      "sha256": "4819c8d3b2c8687cf18abfe436a3c61b820ed99d94aa77d9f21afe633d293c2d"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-stop.stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window-stop.stdout.bin": {
+      "bytes": 30,
+      "sha256": "1aa623ca8700ac51ab44ce07f5e51c9c183b66fb9ddcccfc6b1211a93aa6b4d6"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/owner-window.json": {
+      "bytes": 326,
+      "sha256": "ea3fd91334c5f49aa89c836e132793b6b2ad0e08247a608186247c8897c8e7a0"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/remove-owned-network.claim.json": {
+      "bytes": 174,
+      "sha256": "d066d7d7c920176a20ad6fb880d013d612c4a8b2351f482ef553f13e1115acc1"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/remove-owned-network.result.json": {
+      "bytes": 244,
+      "sha256": "7d51c114feb58c403c56fb2d295e07149ad16990dea81df365f74cc72e3ac99e"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/remove-owned-network.stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/remove-owned-network.stdout.bin": {
+      "bytes": 36,
+      "sha256": "e7439eac0e6e69894f42a66c42073aae23ae8c95f425e2219b96b6580ab65236"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/remove-owned.claim.json": {
+      "bytes": 192,
+      "sha256": "80c9d403cb173cbf23cddd0eebc45229af7150194aa6fcf0678d4e9efb1bcf8d"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/remove-owned.result.json": {
+      "bytes": 245,
+      "sha256": "b20227bd26e315a46d4c3b9d1b8bfc32c4bdcc9c2e6119cc0b640849094dc794"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/remove-owned.stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/remove-owned.stdout.bin": {
+      "bytes": 65,
+      "sha256": "a9e758a1718da97c9fb53bfeb6b6d7d496b46296e9ad3ce976e8ca2b15d3afca"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/start-frontend.claim.json": {
+      "bytes": 160,
+      "sha256": "f22c5c07032bad170ea4b8a0f7b5d3ad0656302a1f9e72f0fd55d58f26c83c31"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/start-frontend.result.json": {
+      "bytes": 244,
+      "sha256": "41940f65de628cb49238ef33c75727ec2e8af0dcecf40443533b98012162bef7"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/start-frontend.stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/start-frontend.stdout.bin": {
+      "bytes": 30,
+      "sha256": "1aa623ca8700ac51ab44ce07f5e51c9c183b66fb9ddcccfc6b1211a93aa6b4d6"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/stop-owned.claim.json": {
+      "bytes": 178,
+      "sha256": "406640d1554961b79bd329b7dce40a6c7a42f25c76a56428584fa056a8136865"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/stop-owned.result.json": {
+      "bytes": 244,
+      "sha256": "f1f7f0271312a5292e82fb7a87fd66371c3b5981b141f5356cf238fed23093fc"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/stop-owned.stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/capture-20261114/stop-owned.stdout.bin": {
+      "bytes": 30,
+      "sha256": "1aa623ca8700ac51ab44ce07f5e51c9c183b66fb9ddcccfc6b1211a93aa6b4d6"
+    },
+    "src/project_local/anythingllm_bridge.py": {
+      "bytes": 7154,
+      "sha256": "4c75b2c3a2815c404f3fb4722a662ad5313d29629ca8bffc4257613b0a251aad"
+    },
+    "tests/project_local/test_anythingllm_integration.py": {
+      "bytes": 33849,
+      "sha256": "53f5e14d26b4b78e487710f27b58cfd8150265ec1fd9e0001ed4e3f64298c399"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/code/listener.py": {
+      "bytes": 6272,
+      "sha256": "ef58ceb72c7517692258db9925c82d0d0823c4ad75ffb50abd4842f7f5d65a7f"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/code/skarva/src/project_local/anythingllm_bridge.py": {
+      "bytes": 7154,
+      "sha256": "4c75b2c3a2815c404f3fb4722a662ad5313d29629ca8bffc4257613b0a251aad"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/test_runtime.py": {
+      "bytes": 3757,
+      "sha256": "8aeb735611aa8a4cacb4ba837c502911a0f88f34d4d502e65cb51d0b33dcceec"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/resume_runtime.py": {
+      "bytes": 2893,
+      "sha256": "87804bf528f3de13f82d6a36f246c35a3fe71ab7db9cc5f2863081cdc5fd9fd4"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/cleanup_resume.py": {
+      "bytes": 746,
+      "sha256": "620246a1869c4e05288c4c4d6b1cd926c13d133a9f918318e1d68747e092683b"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/owner_window.py": {
+      "bytes": 808,
+      "sha256": "5763e129afbd6dabedd1bb8cac67ec830b9821b2418328bd8455837a37fd0749"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/frontend-one-meeting-20261113/cleanup_owner_window.py": {
+      "bytes": 760,
+      "sha256": "27c537318f2f4cd0a187b86b1077cc9720709de79bfe1037acd11ede15d0996d"
+    }
+  },
+  "I8_pins": {
+    "docs/architecture/decisions.md": "024f697c3edc825e3cced2d032286e4ea4d51791e20373c8b5c407f4193f833a",
+    "evidence/increment-7/reviewed-evidence.json": "b26f13cb05a6e37a3dccc35afd2b53a2aa569a4f55bb4094acd204a49068ceed"
+  },
+  "private_state_excluded": true,
+  "recorded": "2026-11-14T15:51:06.847336-05:00"
+}

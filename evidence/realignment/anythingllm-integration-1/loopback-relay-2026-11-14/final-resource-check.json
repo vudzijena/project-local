@@ -1,0 +1,47 @@
+{
+  "container": {
+    "exit_code": 1,
+    "timed_out": true,
+    "overflow": false,
+    "failure": null,
+    "readers_complete": true,
+    "reader_errors": [],
+    "elapsed": 9.514913099992555,
+    "within_bound": true,
+    "started_utc": "2026-11-15T17:35:58.430958+00:00",
+    "ended_utc": "2026-11-15T17:36:07.946493+00:00",
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "observation": "UNKNOWN"
+  },
+  "network": {
+    "exit_code": 0,
+    "timed_out": false,
+    "overflow": false,
+    "failure": null,
+    "readers_complete": true,
+    "reader_errors": [],
+    "elapsed": 1.5292626000009477,
+    "within_bound": true,
+    "started_utc": "2026-11-15T17:36:07.948192+00:00",
+    "ended_utc": "2026-11-15T17:36:09.478609+00:00",
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "observation": "NO_MATCHING_RECORD"
+  },
+  "listener": {
+    "exit_code": 0,
+    "timed_out": false,
+    "overflow": false,
+    "failure": null,
+    "readers_complete": true,
+    "reader_errors": [],
+    "elapsed": 6.198775299999397,
+    "within_bound": true,
+    "started_utc": "2026-11-15T17:36:09.480619+00:00",
+    "ended_utc": "2026-11-15T17:36:15.679892+00:00",
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "observation": "NO_MATCHING_RECORD"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "recorded_after_receipt_utc": "2026-11-14T20:54:47.292007+00:00",
+  "exact_message_receipt_timestamp": "UNAVAILABLE; message received before this recording",
+  "second_owner_report": "Site cannot be reached",
+  "reported_observation_time": "UNRECORDED",
+  "owner_active_minutes": "UNRECORDED",
+  "source": "MASTER relayed second owner response in current chat; question reportedly issued about20:50UTC askingcheckbefore20:57UTC",
+  "window_record": {
+    "started_utc": "2026-11-14T20:47:52.359952+00:00",
+    "deadline_utc": "2026-11-14T20:57:52.359952+00:00",
+    "scope": "Owner normalbrowser GETroot only; no submission or approval; no active polling",
+    "container": "skarva-i1-fake-20261112-01-ui",
+    "prior_cleanup_completed_before_later_keepalive_instruction": true
+  },
+  "stop_capture_files": [
+    {
+      "file": "owner-window-stop.claim.json",
+      "last_write_utc": "2026-11-14T20:49:40.513159+00:00",
+      "sha256": "406640d1554961b79bd329b7dce40a6c7a42f25c76a56428584fa056a8136865"
+    },
+    {
+      "file": "owner-window-stop.result.json",
+      "last_write_utc": "2026-11-14T20:49:41.706336+00:00",
+      "sha256": "4819c8d3b2c8687cf18abfe436a3c61b820ed99d94aa77d9f21afe633d293c2d"
+    }
+  ],
+  "exit_confirmation_files": [
+    {
+      "file": "owner-window-confirm-stopped.claim.json",
+      "last_write_utc": "2026-11-14T20:49:41.707335+00:00",
+      "sha256": "91efdc26e3042cbd7b3a11f64b5ca469eba0f60d2cfef36c6a185b24cdcf7777"
+    },
+    {
+      "file": "owner-window-confirm-stopped.result.json",
+      "last_write_utc": "2026-11-14T20:49:41.834914+00:00",
+      "sha256": "67f6be972324c2ee69dce2eca7f9c35afc0e955ec7bbe99c5bfe962c65b32156"
+    }
+  ],
+  "removal_files": [
+    {
+      "file": "owner-window-remove.result.json",
+      "last_write_utc": "2026-11-14T20:49:42.011675+00:00",
+      "sha256": "5e5752902a52d3bd2570267b3b69971315f6ca2f92a99482cafef3d246d7cf9a"
+    },
+    {
+      "file": "owner-window-remove-network.result.json",
+      "last_write_utc": "2026-11-14T20:49:42.525133+00:00",
+      "sha256": "d74542ed52dc3dbc42ee8e88a42bc449a9973639ae28028e9fcd0cf6fe7e78e7"
+    }
+  ],
+  "timestamp_scope": "Filesystem last-write evidence, NOT exact independently instrumented container transition timestamps; claim precedes CLI invocation, result follows completion",
+  "live_coverage": "UNKNOWN; reported question time is after cleanup file timestamps; no observation timestamp proves live coverage",
+  "further_recreation_or_retry": false
+}

@@ -1,0 +1,12 @@
+test_gate_is_unconditionally_blocked_static (__main__.Tests.test_gate_is_unconditionally_blocked_static) ... ok
+test_model_generation_not_admissible (__main__.Tests.test_model_generation_not_admissible) ... ok
+test_no_fake_runtime_readiness_or_claim (__main__.Tests.test_no_fake_runtime_readiness_or_claim) ... ok
+test_original_source_bundle_hashes (__main__.Tests.test_original_source_bundle_hashes) ... ok
+test_pull_or_privileged_or_external_ui_rejected (__main__.Tests.test_pull_or_privileged_or_external_ui_rejected) ... ok
+test_valid_preparation_still_blocks_activation (__main__.Tests.test_valid_preparation_still_blocks_activation) ... ok
+test_wrong_image_rejected (__main__.Tests.test_wrong_image_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.051s
+
+OK

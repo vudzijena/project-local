@@ -1,0 +1,12 @@
+{
+  "checked_sha256": {
+    "docs/architecture/decisions.md": "024f697c3edc825e3cced2d032286e4ea4d51791e20373c8b5c407f4193f833a",
+    "evidence/increment-7/reviewed-evidence.json": "b26f13cb05a6e37a3dccc35afd2b53a2aa569a4f55bb4094acd204a49068ceed",
+    ".local/project-local/skarva-development/anythingllm-integration-1/development-fake-provider-preparation/code/preflight.sh": "1e4336fd0c24875d4ac731d547c441e9c9bdb5928c3b920e08e47dbdcfbf0cf5",
+    "evidence/realignment/anythingllm-integration-1/development-fake-provider-preparation/proposed-create-start.ps1": "b4ad67e2477ce2cec6edefc531c8c818da0a73cc0a55495333a962740eb6f057",
+    ".local/project-local/skarva-development/anythingllm-integration-1/development-fake-provider-preparation/code/activation-gate.sh": "06309d30eb461159a00d01cc6ecbce91e02e5b883a24bdf6f0271600fe141ed2"
+  },
+  "future_attempt_and_release_absent": true,
+  "no_runtime_executed": true,
+  "scope": "selected pins/guards only; not full-store runtime attestation"
+}

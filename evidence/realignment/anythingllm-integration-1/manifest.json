@@ -1,0 +1,49 @@
+{
+  "authority": "Author offline evidence only; no independent/owner acceptance or runtime release",
+  "files": {
+    "evidence/realignment/anythingllm-integration-1/readiness.md": {
+      "sha256": "bfd708d7aff167c2058ec80c385108db85355f1bfdb33f709fceb8c2fee8d865",
+      "bytes": 14497
+    },
+    "evidence/realignment/anythingllm-integration-1/runtime-proposal.md": {
+      "sha256": "814a113fa33a6a6fd8ca032ec13ed789ea1755244048966794dad7ac4c78b8ea",
+      "bytes": 8711
+    },
+    "evidence/realignment/anythingllm-integration-1/simulated-wire-example-final.json": {
+      "sha256": "fe9e7eebf336fe5822213de2d2dbddb0211dc0f1bdf3625d39092e10a1b08936",
+      "bytes": 5252
+    },
+    "evidence/realignment/anythingllm-integration-1/simulated-wire-example.json": {
+      "sha256": "3797bf24ad6ca18e4b798945cb03d3989c04b9403aa2023345c31006a937db37",
+      "bytes": 5252
+    },
+    "evidence/realignment/anythingllm-integration-1/source-identities.json": {
+      "sha256": "db7f1808d141c88228c42ab23d97b81b286c3b1ab17804284f4a9505872bd772",
+      "bytes": 1992
+    },
+    "evidence/realignment/anythingllm-integration-1/sources-and-coverage.md": {
+      "sha256": "cc232f96048e8ae2e29284625702123f2d914e5915b02f3aa212dfe8d06e199d",
+      "bytes": 4898
+    },
+    "evidence/realignment/anythingllm-integration-1/time-accounting.json": {
+      "sha256": "259a0fc0fbfad77416ebc466923b110943da04edff1c4b792ef5c21d6d295fba",
+      "bytes": 442
+    }
+  },
+  "local_evidence": {
+    ".local/project-local/skarva-development/anythingllm-integration-1/baseline.json": "6703e9d6c8671b3cc3756f39757f1f02a8025fb5dcd0e43eda46cc7c3cee868b",
+    ".local/project-local/skarva-development/anythingllm-integration-1/preservation.json": "fdc5a808e3f27311d88ee812a8c38294bd5de8181bce41d25ebb150125edcd73",
+    ".local/project-local/skarva-development/anythingllm-integration-1/proposed.diff": "75978b105cf2f58fbaf5264b4700c74387f33a48a4ef166c7b75097551851f47",
+    ".local/project-local/skarva-development/anythingllm-integration-1/fake-release-check.txt": "9d4368e37007c52cc80992cd675b065220e4aeb999f02ebf580e3979955836a3",
+    ".local/project-local/skarva-development/anythingllm-integration-1/affected-final.txt": "d3181d1ab81d8bb2eb93ce7c9be67f114ea7ad50f9128eaa06d851e4cd09acb9",
+    ".local/project-local/skarva-development/anythingllm-integration-1/initial-syntax.txt": "8ee0984cd52930169632d21efb0c14eb6034fdc10b6ecc3b3588538497bc267a",
+    ".local/project-local/skarva-development/anythingllm-integration-1/proposed-initial-partial.diff": "d77b09ea1efd3e41352d4e03916e71a532631e119e50ac7156095f3b7eaff7df",
+    ".local/project-local/skarva-development/anythingllm-integration-1/diff-initial-error.txt": "dcd5628b0da80df73c50c1e2330daa28a89d5f0a35666fe80bd6d5853bb2aced"
+  },
+  "baseline_recheck": {
+    "count": 927,
+    "changed": []
+  },
+  "known_shared_active_minutes": 70,
+  "unknown_effort": "prior MASTER intake/preparation unresolved; not zero"
+}

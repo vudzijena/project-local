@@ -1,0 +1,10 @@
+test_collision_blocks_without_writes_or_capture (__main__.Tests.test_collision_blocks_without_writes_or_capture) ... ok
+test_default_off_and_wrong_confirmation_no_capture (__main__.Tests.test_default_off_and_wrong_confirmation_no_capture) ... ok
+test_enabled_main_exact_compiled_delegation_with_memory_only_claim (__main__.Tests.test_enabled_main_exact_compiled_delegation_with_memory_only_claim) ... ok
+test_reference_block_and_helpers_unchanged_static (__main__.Tests.test_reference_block_and_helpers_unchanged_static) ... ok
+test_wrong_working_directory_blocks (__main__.Tests.test_wrong_working_directory_blocks) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.049s
+
+OK

@@ -1,0 +1,11 @@
+test_actual_listener_denial_before_body_and_task_database (__main__.Tests.test_actual_listener_denial_before_body_and_task_database) ... ok
+test_bootstrap_and_principal_switch_single_use (__main__.Tests.test_bootstrap_and_principal_switch_single_use) ... ok
+test_draft_duplicate_exact_approval_reuse_SIMULATED_ONLY (__main__.Tests.test_draft_duplicate_exact_approval_reuse_SIMULATED_ONLY) ... ok
+test_fake_ceiling_and_payload (__main__.Tests.test_fake_ceiling_and_payload) ... ok
+test_no_generated_approval_on_bootstrap (__main__.Tests.test_no_generated_approval_on_bootstrap) ... ok
+test_wrong_source_no_fake_call (__main__.Tests.test_wrong_source_no_fake_call) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.435s
+
+OK

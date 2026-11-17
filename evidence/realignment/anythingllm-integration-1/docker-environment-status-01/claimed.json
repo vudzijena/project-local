@@ -1,0 +1,1 @@
+{"authority": "Direct owner approval relayed by MASTER: docker context show then docker version, once each; no other commands or retries", "commands": [["docker", "context", "show"], ["docker", "version"]], "per_command_seconds": 10, "per_command_combined_output_bytes": 16384}

@@ -1,0 +1,1 @@
+Initial freeze assertion failed before runtime: planned SHA was over LF string serialization while actual Windows text files use CRLF. Actual fresh nonsecret config and sanitized template hashes match. No private settings changed. Original plan preserved as plan-initial-hash-mismatch.json. Corrected actual-byte hash is authoritative; no runtime or review pass occurred.

@@ -1,0 +1,70 @@
+{
+  ".local/project-local/skarva-development/anythingllm-integration-1/relay-20261114/source-manifest.json": {
+    "bytes": 1965,
+    "sha256": "eb0741c0564af51dc3da8fee0d37dd0bf1dad209e92cc689ec145fc525099815"
+  },
+  ".local/project-local/skarva-development/anythingllm-integration-1/relay-20261114/source-manifest-v2.json": {
+    "bytes": 1965,
+    "sha256": "2e9e8e273046d20b58c05470db5546118c9615566b6ef7347e089a7c23a0771b"
+  },
+  ".local/project-local/skarva-development/anythingllm-integration-1/relay-20261114/controller.py": {
+    "bytes": 10042,
+    "sha256": "13b88415d689bac6715621497eb76fbe1c5e7c64f5ce4ec48ac3bafad2b628ae"
+  },
+  ".local/project-local/skarva-development/anythingllm-integration-1/relay-20261114/code/relay.py": {
+    "bytes": 10527,
+    "sha256": "e7e4c0d16c0d823e2cbf09847306cf28e1073bd9f5c70b44710bbe18cea12170"
+  },
+  ".local/project-local/skarva-development/anythingllm-integration-1/relay-20261114/test_relay.py": {
+    "bytes": 7322,
+    "sha256": "5194082b6aa2356edb0d300079a3cd4969959a4b130dfc60f5b583a4f1b22baa"
+  },
+  ".local/project-local/skarva-development/anythingllm-integration-1/relay-20261114/final_resource_check.py": {
+    "bytes": 2127,
+    "sha256": "be66ebaebb83bbae02087266efd8812a903d31296025366a2399de4704cb4569"
+  },
+  "evidence/realignment/anythingllm-integration-1/loopback-relay-2026-11-14/final-resource-check.claimed.json": {
+    "bytes": 138,
+    "sha256": "35b51352350b534fceef658b5a49fee3282c99282469f00ca5c51229ff8f1a98"
+  },
+  "evidence/realignment/anythingllm-integration-1/loopback-relay-2026-11-14/final-resource-check.json": {
+    "bytes": 1291,
+    "sha256": "2895b69c40a70e85a7a408c76a9a574ca2271f7b735d54055497360920405f59"
+  },
+  "evidence/realignment/anythingllm-integration-1/loopback-relay-2026-11-14/final-resource-container.stderr.bin": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "evidence/realignment/anythingllm-integration-1/loopback-relay-2026-11-14/final-resource-container.stdout.bin": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "evidence/realignment/anythingllm-integration-1/loopback-relay-2026-11-14/final-resource-listener.stderr.bin": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "evidence/realignment/anythingllm-integration-1/loopback-relay-2026-11-14/final-resource-listener.stdout.bin": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "evidence/realignment/anythingllm-integration-1/loopback-relay-2026-11-14/final-resource-network.stderr.bin": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "evidence/realignment/anythingllm-integration-1/loopback-relay-2026-11-14/final-resource-network.stdout.bin": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "evidence/realignment/anythingllm-integration-1/loopback-relay-2026-11-14/review.md": {
+    "bytes": 3167,
+    "sha256": "c282f1f4629ef628c42969ea7b2cb72c1c0e378b0faef5720dd251e5623c187b"
+  },
+  "evidence/realignment/anythingllm-integration-1/loopback-relay-2026-11-14/offline-v2.txt": {
+    "bytes": 1814,
+    "sha256": "4fd393656737f3efc30e10e0cdfe31f333cd6400607f55374d9693a7834be37e"
+  },
+  "evidence/realignment/anythingllm-integration-1/loopback-relay-2026-11-14/final-disposition-20261115.md": {
+    "bytes": 3780,
+    "sha256": "5e97715a717f6d6a45da8a9cf37ee4f7300d561033f55dd4847e838c998dd0b2"
+  }
+}

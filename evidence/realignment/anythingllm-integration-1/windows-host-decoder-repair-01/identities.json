@@ -1,0 +1,26 @@
+{
+  "new_files": {
+    ".local/project-local/skarva-development/anythingllm-integration-1/windows_host_decoder_01.py": {
+      "bytes": 1827,
+      "sha256": "07d2a805bee2388a87e36adc1b981b83c021bb731d7eef182c39f4fc11587256"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/test_windows_host_decoder_01.py": {
+      "bytes": 3121,
+      "sha256": "1bbc6f177f04444d7cadf25b1ae19f38b30aedef3c23bd33765a5e3fc80fb424"
+    }
+  },
+  "reconstructed_excerpt_sha256": "567026c716d97f9666913d21f1f916d10a6da798c141541173a364cf5fc6bafb",
+  "new_files_diff_sha256": "50101e9566ece70dbfa73b22ba37224fa46daa894cdb4f54a93b9ddfe8afb086",
+  "behavior_diff_sha256": "66cb1fa68b2e0c980ecb6e6bad2f60f0eb66f771919f37d080c961183af23514",
+  "test_log_sha256": "cdfcd5fda4efd5149bc3cddbab5c8c4066bcb588fed14fc4b0d77b5a1a8edd48",
+  "baseline_changes": [
+    "progress/README.md"
+  ],
+  "pins": {
+    "docs/architecture/decisions.md": "024f697c3edc825e3cced2d032286e4ea4d51791e20373c8b5c407f4193f833a",
+    "evidence/increment-7/reviewed-evidence.json": "b26f13cb05a6e37a3dccc35afd2b53a2aa569a4f55bb4094acd204a49068ceed"
+  },
+  "author_charge_minutes": 3,
+  "known_total_minutes": 121,
+  "runtime_actions": 0
+}

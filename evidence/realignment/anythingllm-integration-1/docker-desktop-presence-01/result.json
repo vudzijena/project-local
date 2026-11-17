@@ -1,0 +1,114 @@
+{
+  "started_utc": "2026-11-12T17:24:55.015711+00:00",
+  "ended_utc": "2026-11-12T17:25:01.151056+00:00",
+  "queries_attempted": 2,
+  "results": [
+    {
+      "query": "paths",
+      "exit_code": 0,
+      "elapsed_seconds": 2.7680689000007987,
+      "within_10_seconds": true,
+      "combined_output_bytes": 788,
+      "deadline_triggered": false,
+      "output_limit_triggered": false,
+      "helper_failure": null,
+      "reader_errors": [],
+      "both_streams_decoded": true,
+      "projected_schema_valid": true,
+      "capture_success": true,
+      "selected": [
+        {
+          "path": "C:\\Program Files\\Docker\\Docker\\Docker Desktop.exe",
+          "query_outcome": "present",
+          "productname": "Docker Desktop Launcher",
+          "productversion": "4.95.0.242831"
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Docker\\Docker\\Docker Desktop.exe",
+          "query_outcome": "not_found",
+          "productname": null,
+          "productversion": null
+        },
+        {
+          "path": "C:\\Users\\User\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{d376149d-5eb1-4a03-aa5d-5f2b759920f2}\\Programs\\DockerDesktop\\Docker Desktop.exe",
+          "query_outcome": "not_found",
+          "productname": null,
+          "productversion": null
+        },
+        {
+          "path": "C:\\Users\\User\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{d376149d-5eb1-4a03-aa5d-5f2b759920f2}\\Docker\\Docker Desktop.exe",
+          "query_outcome": "not_found",
+          "productname": null,
+          "productversion": null
+        }
+      ],
+      "stdout": {
+        "bytes": 788,
+        "sha256": "45b618b720affbe133f25bcf091589464ff529273f8e4b4ba021eaa3c4506b62",
+        "decode_failure": null
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "decode_failure": null,
+        "sanitized_status": "empty"
+      },
+      "parse_failure": null
+    },
+    {
+      "query": "registrations",
+      "exit_code": 2,
+      "elapsed_seconds": 3.3590949999997974,
+      "within_10_seconds": true,
+      "combined_output_bytes": 534,
+      "deadline_triggered": false,
+      "output_limit_triggered": false,
+      "helper_failure": null,
+      "reader_errors": [],
+      "both_streams_decoded": true,
+      "projected_schema_valid": true,
+      "capture_success": false,
+      "selected": [
+        {
+          "keypath": "Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+          "productname": null,
+          "displayversion": null,
+          "query_outcome": "access_denied"
+        },
+        {
+          "keypath": "Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+          "productname": null,
+          "displayversion": null,
+          "query_outcome": "access_denied"
+        },
+        {
+          "keypath": "Registry::HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+          "productname": null,
+          "displayversion": null,
+          "query_outcome": "access_denied"
+        }
+      ],
+      "stdout": {
+        "bytes": 534,
+        "sha256": "b9ff0e1a1b9d1bbffc332a579c28ca4262f87792de8f373df0bf5066bbfc8411",
+        "decode_failure": null
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "decode_failure": null,
+        "sanitized_status": "empty"
+      },
+      "parse_failure": null,
+      "qualification": "Do not infer successful host snapshot from stdout alone; inspect exit/decode/error flags."
+    }
+  ],
+  "retries": 0,
+  "target_changes": 0,
+  "docker_commands": 0,
+  "application_gets": 0,
+  "application_posts": 0,
+  "model_requests": 0,
+  "decoder_sha256": "07d2a805bee2388a87e36adc1b981b83c021bb731d7eef182c39f4fc11587256",
+  "retention": "Only projected stdout, raw-byte sizes/hashes/decode outcomes and sanitized stderr status; unprojected raw bytes discarded after reviewed retention/decoding in memory."
+}

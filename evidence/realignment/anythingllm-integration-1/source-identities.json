@@ -1,0 +1,39 @@
+{
+  "new_payloads": {
+    "src/project_local/meeting_coordinator.py": {
+      "bytes": 28071,
+      "sha256": "31c5947ef9498a62c03c2d2c1f138600e0c394423248201f8ca1a44f51cd068a"
+    },
+    "src/project_local/anythingllm_bridge.py": {
+      "bytes": 6591,
+      "sha256": "3ee1469a712e9b35908ff6551f8cb5053b7474bb169d582356b508c1c23b0920"
+    },
+    "src/project_local/meeting_control.py": {
+      "bytes": 4657,
+      "sha256": "ae50e25fd63fe29e237e9a69e1182e72d61101248e5b3cfd9594f6ee24245357"
+    },
+    "tests/project_local/test_anythingllm_integration.py": {
+      "bytes": 32364,
+      "sha256": "5e06e66fd1f194c66179f6aa48e642ffce67e61cb178f8862b9bc67af64c4106"
+    },
+    "docs/architecture/skarva-anythingllm-integration-1.md": {
+      "bytes": 7838,
+      "sha256": "50ff473ea0e803e05556374816641eabcf092912602245324353470262093488"
+    }
+  },
+  "pins": {
+    "docs/architecture/decisions.md": "024f697c3edc825e3cced2d032286e4ea4d51791e20373c8b5c407f4193f833a",
+    "evidence/increment-7/reviewed-evidence.json": "b26f13cb05a6e37a3dccc35afd2b53a2aa569a4f55bb4094acd204a49068ceed"
+  },
+  "proposed_diff_sha256": "75978b105cf2f58fbaf5264b4700c74387f33a48a4ef166c7b75097551851f47",
+  "provenance": {
+    "independent_audit": "66f89bbcbb38d4398f302bb9caa4feb9656d3e163892ba0aca248a83d8cddb58",
+    "primary_source_commit": "3e4f9411b67f2dd7fa9fc6f2b95dfacbda0633ba",
+    "original_docx_current_sha256": {
+      "Project Local Discovery Stage - Updated Findings (2).docx": "f914202a63be7624257fa7f28b5a35d7b0729542e643bf7407c8292d07cb762d",
+      "Updated Project Local Design Section 1 - Blue Audit Updates (1).docx": "fee2b140610f15c345e281fdaef4dcc37feb0c4ef3afc675ff5e2677217476b1",
+      "Updated Project Local Design Section 2 - Blue Audit Updates (1).docx": "8d5fcd29ca344be07c6ba28c4a6458fdbd9f64a33dc2138b5f474796eb7812c4",
+      "Updated Project Local Design Section 3 - Blue Audit Updates (1).docx": "ec080abfaf0b7d3ca59d530f80d93d235a7f47ecd0377bf12ff9aed6820cdfdc"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "proposal_only": true,
+  "runtime_released": false,
+  "commands": {
+    "absence": [
+      "docker",
+      "ps",
+      "-a",
+      "--filter",
+      "name=^/skarva-i1-network-none-preflight-20261112-01$",
+      "--format",
+      "{{.ID}}"
+    ],
+    "create": [
+      "docker",
+      "create",
+      "--pull=never",
+      "--name",
+      "skarva-i1-network-none-preflight-20261112-01",
+      "--label",
+      "skarva.preflight=skarva-i1-network-none-preflight-20261112-01",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--no-healthcheck",
+      "--user=1000:1000",
+      "--cpus=1",
+      "--memory=2g",
+      "--pids-limit=128",
+      "--tmpfs=/tmp:rw,noexec,nosuid,size=64m,uid=1000,gid=1000",
+      "--mount",
+      "type=bind,source=C:/Users/User/Project-Local/.local/project-local/skarva-development/anythingllm-integration-1/development-fake-provider-preparation/code/preflight.sh,target=/opt/preflight.sh,readonly",
+      "--entrypoint=/bin/sh",
+      "sha256:5461782e7db41318a516925949a8f8366e258dd576411fca7961fe77dff054cc",
+      "/opt/preflight.sh"
+    ],
+    "attach": [
+      "docker",
+      "start",
+      "--attach",
+      "<confirmed-create-id>"
+    ],
+    "inspect": [
+      "docker",
+      "inspect",
+      "--format",
+      "{\"running\":{{json .State.Running}},\"exit_code\":{{json .State.ExitCode}},\"oom_killed\":{{json .State.OOMKilled}}}",
+      "<confirmed-create-id>"
+    ],
+    "stop_if_running": [
+      "docker",
+      "stop",
+      "--time",
+      "2",
+      "<confirmed-create-id>"
+    ],
+    "second_inspect_if_stop_needed": [
+      "SAME EXACT INSPECT ONCE"
+    ],
+    "remove_if_confirmed_stopped": [
+      "docker",
+      "rm",
+      "<confirmed-create-id>"
+    ]
+  }
+}

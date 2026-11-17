@@ -1,0 +1,31 @@
+{
+  "manifest_sha256": "eb0741c0564af51dc3da8fee0d37dd0bf1dad209e92cc689ec145fc525099815",
+  "manifest": {
+    "code/client.py": "91499c681c8fe7badbafda6aecddc4f9d6289cf6caef0031021e75a6fe1bf649",
+    "code/policy.py": "5653d07dbc1bd18da5793bdf1783d92387f7ca2cafc2f817e51bf8a4195e9f7d",
+    "code/relay.py": "d000ae2ae7ab0c77d659135099c56ed46c382e657eaf1188a1d05e883a808e5d",
+    "code/routes.json": "501891f80897c8673c151973bd4611908d0bfc73a561fdc9ceebc592872d1bb1",
+    "app-code/bootstrap.cjs": "79da29d0c5239c33ad2eb9aa36a217cb66b1d25a1702c51926f2d84186f6ec36",
+    "app-code/guard.cjs": "0fcb6283d8f81ee9cffeb509f6e9b99f69d4ec7e222c1e1457f767e9d58a1796",
+    "app-code/listener.py": "ef58ceb72c7517692258db9925c82d0d0823c4ad75ffb50abd4842f7f5d65a7f",
+    "app-code/supervisor.py": "8788c83fb33f4e64373fce644ecc07a35f67ed3850c35a213cce4e74744d61bd",
+    "app-code/skarva/src/project_local/anythingllm_bridge.py": "4c75b2c3a2815c404f3fb4722a662ad5313d29629ca8bffc4257613b0a251aad",
+    "app-code/skarva/src/project_local/app.py": "e9c443449e1929fd4b909ef77868e5056a9e247ddd6bb8cc2599facd554c0601",
+    "app-code/skarva/src/project_local/client.py": "d4129a876345de76c37be632f24a02e783f768084ae9fb44b636b0bc3dee1bb6",
+    "app-code/skarva/src/project_local/meeting_coordinator.py": "31c5947ef9498a62c03c2d2c1f138600e0c394423248201f8ca1a44f51cd068a",
+    "app-code/skarva/src/project_local/ollama.py": "efb57edd1b3669ac9288a0fe97f02b7b193bd45e72d27f267ed214694dd685b1",
+    "app-code/skarva/src/project_local/summary_release.py": "45121fef4a89ab3515e75023d69b5d2157d0ba25dd23903881ef1b9806c685ed",
+    "app-code/skarva/src/project_local/__init__.py": "a5b2ea11815c8718ff4eff3478a2e371c9295461e23df9b3eb359abc2c7ad2bd",
+    "config/anythingllm.env": "33a019e17ef61399cc225043bbbb980aed6ae712ea9260e64ecab90d4d5c1b6d",
+    "controller.py": "c89f5034a60c32122023a1b718d5456c9d0441cfc526d656d70f9e761a719b84",
+    "test_relay.py": "d8761f97effc398a9f2bb90ff55be37beebb44e9c209dba9944e7a6f0b5ae3ab",
+    "launch-plan.json": "ab0cfb71dd99be716eb595e4b8680755370a69744e6efc185423ef94c4e2810e"
+  },
+  "I8_pins": {
+    "docs/architecture/decisions.md": "024f697c3edc825e3cced2d032286e4ea4d51791e20373c8b5c407f4193f833a",
+    "evidence/increment-7/reviewed-evidence.json": "b26f13cb05a6e37a3dccc35afd2b53a2aa569a4f55bb4094acd204a49068ceed"
+  },
+  "offline_first_sha256": "9e9599b8d45ea5e75730c7b2a79be22e8fee6eb6a0a140f0dccefa7e1d0178a7",
+  "offline_final_sha256": "a9301d0f11b57f35b7d87e4bd7b28fd863b02bc88ee43e82fa793aa378cc8ab4",
+  "recorded": "2026-11-15T12:25:18.786013-05:00"
+}

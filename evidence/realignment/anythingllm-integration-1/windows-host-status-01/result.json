@@ -1,0 +1,26 @@
+{
+  "authority": "Owner-approved one-pass Windows host snapshot; no retry",
+  "status": "incomplete_capture_failed",
+  "process_query_function_invocations": 1,
+  "service_query_function_invocations": 0,
+  "process_helper_creation": "unknown; transient capture metadata was lost",
+  "process_query_exit_code": "unknown; not persisted",
+  "process_query_elapsed_seconds": "unknown; not persisted",
+  "selected_process_fields": "unknown; not retained",
+  "service_status": "not queried",
+  "capture_failure": {
+    "class": "LookupError",
+    "reason": "unknown encoding: utf8-sig",
+    "origin": "author capture decoder; valid intended codec spelling is utf-8-sig; no corrected execution performed"
+  },
+  "execution_tool_wall_seconds": 3.8635771,
+  "per_query_bound_outcome": "unknown; no retained per-query timing/flags",
+  "retries": 0,
+  "target_process_or_service_changes": 0,
+  "docker_commands": 0,
+  "application_gets": 0,
+  "application_posts": 0,
+  "model_requests": 0,
+  "claim_sha256": "0ae628552ec15448cbf151de7a25ffa4bd3d07a05f47950bfd3ba38b8678328e",
+  "interpretation": "No usable host-status observations; do not infer not_found/access_denied/running/stopped from capture failure"
+}

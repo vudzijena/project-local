@@ -1,0 +1,26 @@
+{
+  "files": {
+    ".local/project-local/skarva-development/anythingllm-integration-1/stock-startup-20261115/plan.json": {
+      "bytes": 3377,
+      "sha256": "0d1f351f7e2668f87ea9b2f6ec2b7387d1964b86016fcc976c9d478fa9aaa026"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/stock-startup-20261115/commands.json": {
+      "bytes": 4215,
+      "sha256": "6bd16fc24f88cb4a33e88d4bdebec0459ea691fb27f2c5fdd0e47c9b3a06c4ca"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/stock-startup-20261115/prerequisite.cjs": {
+      "bytes": 2457,
+      "sha256": "f2f0b93567a543253151c4307a2fb8e02c9caa0108864b7dc35e22087378ff85"
+    },
+    "evidence/realignment/anythingllm-integration-1/stock-startup-2026-11-15/config-template.txt": {
+      "bytes": 156,
+      "sha256": "55c93048374c8fe9f8b49b4cf5dcf6ddd7d144bc9fc4e7f94c50371e2723f328"
+    }
+  },
+  "actual_initial_private_config_sha256_author_recorded": "55c93048374c8fe9f8b49b4cf5dcf6ddd7d144bc9fc4e7f94c50371e2723f328",
+  "reviewer_do_not_open_private_env": true,
+  "runtime_executed": false,
+  "initial_LF_serialization_hash_superseded": "e0cfc01260b1d2219125efef343d79a5acdbddb59c7a2e8b861357e41745077d",
+  "scope": "stockDEFAULTentrypoint afterfocusedreview; networknoneFSprerequisiteincluded; noSkarmount/guard/relay",
+  "charge": "author preparation5roundedactiveTOTAL includesfreeze correction/handoff, supersedes4/1; futureexecution8forecast =>I&I13<=15; sharedI13+D3+V3+owner3+M2=24<=26"
+}

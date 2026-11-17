@@ -1,0 +1,27 @@
+test_absence_error_is_not_absence (__main__.Tests.test_absence_error_is_not_absence) ... ok
+test_attach_timeout_still_checks_container (__main__.Tests.test_attach_timeout_still_checks_container) ... ok
+test_bad_probe_or_oom_not_success (__main__.Tests.test_bad_probe_or_oom_not_success) ... ok
+test_capture_overflow_bounded_separate (__main__.Tests.test_capture_overflow_bounded_separate) ... ok
+test_capture_timeout_and_exit_preserved (__main__.Tests.test_capture_timeout_and_exit_preserved) ... ok
+test_deadline_before_create_preserves_reserve (__main__.Tests.test_deadline_before_create_preserves_reserve) ... FAIL
+test_default_off_no_process (__main__.Tests.test_default_off_no_process) ... ok
+test_exact_restrictions (__main__.Tests.test_exact_restrictions) ... ok
+test_failed_inspect_no_unsafe_remove (__main__.Tests.test_failed_inspect_no_unsafe_remove) ... ok
+test_incomplete_create_no_name_cleanup (__main__.Tests.test_incomplete_create_no_name_cleanup) ... ok
+test_normal_five_and_never_compatibility_pass (__main__.Tests.test_normal_five_and_never_compatibility_pass) ... ok
+test_running_cleanup_seven (__main__.Tests.test_running_cleanup_seven) ... ok
+test_stop_failure_requires_second_inspect (__main__.Tests.test_stop_failure_requires_second_inspect) ... ok
+
+======================================================================
+FAIL: test_deadline_before_create_preserves_reserve (__main__.Tests.test_deadline_before_create_preserves_reserve)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Project-Local\.local\project-local\skarva-development\anythingllm-integration-1\network-none-executor-preparation-01\test_executor.py", line 105, in test_deadline_before_create_preserves_reserve
+    self.assertEqual(len(r['operations']),1); self.assertIn('cleanup_reserve',r['status'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.009s
+
+FAILED (failures=1)

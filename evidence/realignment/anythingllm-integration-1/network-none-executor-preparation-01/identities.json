@@ -1,0 +1,38 @@
+{
+  "preparation_only": true,
+  "identities_excludes_itself": {
+    ".local/project-local/skarva-development/anythingllm-integration-1/network-none-executor-preparation-01/executor.py": {
+      "bytes": 9968,
+      "sha256": "13d1f2788c20d66dee0e748ea04a68ef9ca98b3d35b941d9ea1a3ace6b098824"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/network-none-executor-preparation-01/test_executor.py": {
+      "bytes": 6866,
+      "sha256": "770a31345516ea5dcbc48340cb13fc383879596134338b92838ac3980c11a317"
+    },
+    "evidence/realignment/anythingllm-integration-1/network-none-executor-preparation-01/commands.json": {
+      "bytes": 1846,
+      "sha256": "ff93d1b84126fe8170f602cd37e28c7308449bdbe61e54fa473ca67bf6122ef3"
+    },
+    "evidence/realignment/anythingllm-integration-1/network-none-executor-preparation-01/preservation.json": {
+      "bytes": 1002,
+      "sha256": "a6b79f6f5f2140f0cf6847215c511d83bbb3d511d13c6a3944f632dfc4fec62d"
+    },
+    "evidence/realignment/anythingllm-integration-1/network-none-executor-preparation-01/readiness.md": {
+      "bytes": 8534,
+      "sha256": "e8364584729bb89eb7e844f5fc27b4ac3679ac9f233c615adf56f0de112fcb44"
+    },
+    "evidence/realignment/anythingllm-integration-1/network-none-executor-preparation-01/tests-final.txt": {
+      "bytes": 1726,
+      "sha256": "9b758ec29448229cd1ba8ebf2b362e56a6f2a6e9f6e856161f59da6f157ae6f7"
+    },
+    "evidence/realignment/anythingllm-integration-1/network-none-executor-preparation-01/tests-first.txt": {
+      "bytes": 2084,
+      "sha256": "2b322d68671cc52b7f7d4070e42a844b9782c96d37935fe8328e75b8515035a3"
+    },
+    "evidence/realignment/anythingllm-integration-1/network-none-executor-preparation-01/tests-retest.txt": {
+      "bytes": 1726,
+      "sha256": "ccfc3263680222089853ed9ef30ccc4b95198ed9a4f5475e1ffbde5af3ef67e0"
+    }
+  },
+  "checked_at": "2026-11-12T19:48:45.899146-05:00"
+}

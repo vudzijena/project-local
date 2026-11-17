@@ -1,0 +1,83 @@
+{
+  "final_assessment": "FAILED_USABLE_PAGE/PARTIAL_REACHABILITY; STOP_RELAY_APPROACH",
+  "controller_outcome_scope": "READY_FIRST_PAGE_ONLY proves rootHTMLreadiness, not browser usability",
+  "ready": {
+    "ready_utc": "2026-11-15T17:43:35.203590+00:00",
+    "deadline_utc": "2026-11-15T17:53:34.467799+00:00",
+    "container_id": "8cb554f410dc5fa84bbb0caa5b098f81c153cb77c762a0a7228b8e7bf815f823",
+    "relay_pid": 144,
+    "instance": "skarva-relay-20261114-first-page-01",
+    "url": "http://127.0.0.1:3002/",
+    "host_root_status": 200,
+    "body_bytes": 1926,
+    "body_sha256": "ca56afc721709ff4ac01a1c9798bb741305d51d238c5a4e08f2466e108b7ac9b",
+    "chat_or_generation_allowance": 0,
+    "note": "Actual page/browser observation still required; retain until MASTER acknowledgement or deadline"
+  },
+  "cleanup": {
+    "ended_utc": "2026-11-15T17:47:37.701874+00:00",
+    "outcome": "READY_FIRST_PAGE_ONLY",
+    "container_id": "8cb554f410dc5fa84bbb0caa5b098f81c153cb77c762a0a7228b8e7bf815f823",
+    "relay_pid": 144,
+    "relay_exit_code": 0,
+    "relay_children_confirmed_exited": true,
+    "cleanup": "REMOVED",
+    "network_cleanup": "REMOVED",
+    "operation_count": 10,
+    "actual_chat_or_generation": 0,
+    "limitations": "First-page-only; no approval or workflow acceptance; no global process/container attestation"
+  },
+  "relay_stop": {
+    "ended_utc": "2026-11-15T17:47:36.514336+00:00",
+    "children_confirmed_exited": true,
+    "handlers_drained": true,
+    "requests": 166
+  },
+  "logged_GETs": 36,
+  "logged_status_counts": {
+    "200": 18,
+    "304": 18
+  },
+  "named_module_entries": [
+    {
+      "started_utc": "2026-11-15T17:45:17.124685+00:00",
+      "ended_utc": "2026-11-15T17:45:17.646947+00:00",
+      "instance": "skarva-relay-20261114-first-page-01",
+      "container_id": "8cb554f410dc5fa84bbb0caa5b098f81c153cb77c762a0a7228b8e7bf815f823",
+      "method": "GET",
+      "route": "/assets/index-b2f15e29.js",
+      "status": 200,
+      "response_bytes": 6456,
+      "reason": null
+    },
+    {
+      "started_utc": "2026-11-15T17:45:40.638272+00:00",
+      "ended_utc": "2026-11-15T17:45:41.112558+00:00",
+      "instance": "skarva-relay-20261114-first-page-01",
+      "container_id": "8cb554f410dc5fa84bbb0caa5b098f81c153cb77c762a0a7228b8e7bf815f823",
+      "method": "GET",
+      "route": "/assets/index-b2f15e29.js",
+      "status": 304,
+      "response_bytes": 0,
+      "reason": null
+    },
+    {
+      "started_utc": "2026-11-15T17:46:06.577839+00:00",
+      "ended_utc": "2026-11-15T17:46:07.068042+00:00",
+      "instance": "skarva-relay-20261114-first-page-01",
+      "container_id": "8cb554f410dc5fa84bbb0caa5b098f81c153cb77c762a0a7228b8e7bf815f823",
+      "method": "GET",
+      "route": "/assets/index-b2f15e29.js",
+      "status": 304,
+      "response_bytes": 0,
+      "reason": null
+    }
+  ],
+  "unlogged_transport_rejections": "servercount includes TCP/admission attempts; rejected/saturated attempts not individually identified",
+  "owner_active_minutes": "NOT_SUPPLIED; do not assumezero",
+  "source_pin_checks": {
+    "docs/architecture/decisions.md": "024f697c3edc825e3cced2d032286e4ea4d51791e20373c8b5c407f4193f833a",
+    "evidence/increment-7/reviewed-evidence.json": "b26f13cb05a6e37a3dccc35afd2b53a2aa569a4f55bb4094acd204a49068ceed"
+  },
+  "recorded_utc": "2026-11-15T17:50:31.275642+00:00"
+}

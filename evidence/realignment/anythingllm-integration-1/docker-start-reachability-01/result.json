@@ -1,0 +1,66 @@
+{
+  "started_utc": "2026-11-12T17:31:09.943557+00:00",
+  "ended_utc": "2026-11-12T17:31:10.320506+00:00",
+  "launch_request": {
+    "status": "Start-Process returned",
+    "interactive_prompt_status": "Not accepted or inspected",
+    "runtime_health": "UNKNOWN",
+    "launch_count": 1,
+    "background_container_side_effects": "UNKNOWN",
+    "request_time_utc": "2026-11-12T17:29:25.0150397+00:00",
+    "pid": 10040
+  },
+  "fixed_settle_wait_seconds_observed": 45.0369,
+  "startup_poll_count": 0,
+  "queries_attempted": 2,
+  "results": [
+    {
+      "command": [
+        "docker",
+        "context",
+        "show"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.19269370000256458,
+      "within_10_seconds": true,
+      "combined_output_bytes": 14,
+      "deadline_triggered": false,
+      "output_limit_triggered": false,
+      "reader_errors": [],
+      "failure": null,
+      "decoded_both": true,
+      "selected": {
+        "context": "desktop-linux",
+        "sanitized_connection_failure": ""
+      }
+    },
+    {
+      "command": [
+        "docker",
+        "version"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 0.17922919999909936,
+      "within_10_seconds": true,
+      "combined_output_bytes": 335,
+      "deadline_triggered": false,
+      "output_limit_triggered": false,
+      "reader_errors": [],
+      "failure": null,
+      "decoded_both": true,
+      "selected": {
+        "client_version": "29.8.2",
+        "server_version": "unknown",
+        "connection_status": "connection_failed",
+        "sanitized_connection_failure": "permission denied while trying to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine"
+      }
+    }
+  ],
+  "retries": 0,
+  "application_gets": 0,
+  "application_posts": 0,
+  "model_requests": 0,
+  "background_container_autostart_side_effects": "UNKNOWN; not measured or inspected",
+  "interactive_prompts": "No acceptance or configuration action; prompt presence unobserved",
+  "retention": "Only selected context, client/server version, connection status/sanitized failure and bounded capture metadata. Other raw version fields discarded."
+}

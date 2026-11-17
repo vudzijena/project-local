@@ -1,0 +1,1 @@
+{"authority": "Direct owner approval2026-11-12: ONE diagnostic execution, separate stdout/stderr, no retry or continuation", "target": "project-local-candidate-a", "operation": "container inspect --format", "combined_output_limit": 16384, "maximum_seconds": 10, "format_sha256": "977937147ae194365b5c2a2a2da4bf20dc153b2930565ea9b78731ed7b062d5e"}

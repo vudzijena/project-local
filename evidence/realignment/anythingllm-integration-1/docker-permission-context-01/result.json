@@ -1,0 +1,95 @@
+{
+  "started_utc": "2026-11-12T17:37:49.061547+00:00",
+  "ended_utc": "2026-11-12T17:37:59.212327+00:00",
+  "pipe_acl": "SKIP_NOT_PERMITTED: endpoint-opening ACL APIs not attempted",
+  "identity_evidence": "Account name/user SID excluded from sharing derivative; exact originals preserved privately under ignored Development root.",
+  "queries_attempted": 2,
+  "results": [
+    {
+      "query": "identity-token",
+      "exit_code": 0,
+      "elapsed_seconds": 3.2636482999987493,
+      "within_10_seconds": true,
+      "combined_output_bytes": 264,
+      "deadline_triggered": false,
+      "output_limit_triggered": false,
+      "helper_failure": null,
+      "reader_errors": [],
+      "both_streams_decoded": true,
+      "projected_schema_valid": true,
+      "capture_success": true,
+      "selected": {
+        "identity_name": "PRIVATE_LOCAL_ONLY",
+        "identity_sid": "PRIVATE_LOCAL_ONLY",
+        "identity_outcome": "read",
+        "token_elevated": false,
+        "elevation_outcome": "read",
+        "integrity_sid": "S-1-16-4096",
+        "integrity_outcome": "read",
+        "token_read_error": null
+      },
+      "stdout": {
+        "bytes": 264,
+        "sha256": "b1eb5cf7f8218ad6d6605dfce0367b72e120ee43be970acad154d0baca4de34e",
+        "decode_failure": null
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "decode_failure": null,
+        "sanitized_status": "empty"
+      },
+      "parse_failure": null
+    },
+    {
+      "query": "docker-users",
+      "exit_code": 2,
+      "elapsed_seconds": 6.8822596999998495,
+      "within_10_seconds": true,
+      "combined_output_bytes": 179,
+      "deadline_triggered": false,
+      "output_limit_triggered": false,
+      "helper_failure": null,
+      "reader_errors": [],
+      "both_streams_decoded": true,
+      "projected_schema_valid": true,
+      "capture_success": false,
+      "selected": {
+        "group_name": "docker-users",
+        "group_outcome": "query_failed",
+        "current_sid": "PRIVATE_LOCAL_ONLY",
+        "membership": "unknown",
+        "membership_outcome": "unknown"
+      },
+      "stdout": {
+        "bytes": 179,
+        "sha256": "4c1b619775fa785d59369f558ae8e40f4dfd553547a254ebbc78dfc695a38098",
+        "decode_failure": null
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "decode_failure": null,
+        "sanitized_status": "empty"
+      },
+      "parse_failure": null,
+      "qualification": "Do not infer successful host snapshot from stdout alone; inspect exit/decode/error flags."
+    }
+  ],
+  "retries": 0,
+  "target_changes": 0,
+  "docker_commands": 0,
+  "application_gets": 0,
+  "application_posts": 0,
+  "model_requests": 0,
+  "decoder_sha256": "07d2a805bee2388a87e36adc1b981b83c021bb731d7eef182c39f4fc11587256",
+  "retention": "Only projected stdout, raw-byte sizes/hashes/decode outcomes and sanitized stderr status; unprojected raw bytes discarded after reviewed retention/decoding in memory.",
+  "private_original_evidence": {
+    "root": ".local/project-local/skarva-development/anythingllm-integration-1/private-evidence/docker-permission-context-01",
+    "sha256": {
+      "result.json": "ea851a0d895103efd62348a4b4b039f9841ad1ccceee0229f0e2daf3e83c3e22",
+      "identity-token-stdout.json": "2939aeab43d5e28d2675d780cfccf795e58ef434bef21db3db89eca89979e7f5",
+      "docker-users-stdout.json": "f05851df33548de52cc3e3feb1223f5464196b89446e1e17d522f1f76267a1b1"
+    }
+  }
+}

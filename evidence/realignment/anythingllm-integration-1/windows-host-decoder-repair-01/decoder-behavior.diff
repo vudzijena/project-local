@@ -1,0 +1,48 @@
+--- reconstructed failed inline excerpt (not original file)
++++ windows_host_decoder_01.py
+@@ -1,9 +1,37 @@
+-# Minimal reconstruction of the failed inline decode/return boundary, not an old file.
+-# stdout/stderr/exit existed only transiently; LookupError escaped before return.
++"""Offline bounded stream retention/decoding ONLY. No query or process capability."""
++import hashlib
+ import json
+-def prior_decode(stdout, stderr, exit_code):
+-    try:
+-        selected = json.loads(stdout.decode("utf8-sig"))
+-    except (ValueError, UnicodeError):
+-        selected = {"query_outcome": "capture_or_parse_failed"}
+-    return {"selected": selected, "exit_code": exit_code}
++
++LIMIT = 16384
++
++
++def retain_decode(stdout, stderr, exit_code, *, codec="utf-8-sig"):
++    """Retain exact bounded bytes/exit before decoding; never erase on decode error.
++
++    Caller supplies already-captured local bytes. No process execution or I/O here.
++    Raw bytes are returned for bounded private evidence, not automatic publication.
++    """
++    if type(stdout) is not bytes or type(stderr) is not bytes:
++        raise TypeError("Captured bytes required")
++    if len(stdout)+len(stderr)>LIMIT:
++        raise ValueError("Combined capture exceeds16KiB; no silent truncation")
++    if exit_code is not None and type(exit_code) is not int:
++        raise TypeError("Exit code must be integer or unknown")
++    result={"stdout_raw":stdout,"stderr_raw":stderr,"exit_code":exit_code,
++            "combined_output_bytes":len(stdout)+len(stderr),"streams":{}}
++    for name,data in (("stdout",stdout),("stderr",stderr)):
++        # Preserve this metadata and raw bytes regardless of decoding success.
++        entry={"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),
++               "text":None,"decode_failure":None}
++        result["streams"][name]=entry
++        try:entry["text"]=data.decode(codec)
++        except (LookupError,UnicodeError) as error:
++            entry["decode_failure"]={"class":type(error).__name__,"status":"decode_failed"}
++    stdout_text=result["streams"]["stdout"]["text"]
++    result["selected"]=None;result["parse_failure"]=None
++    if stdout_text is None:
++        result["parse_failure"]="stdout_decode_failed"
++    else:
++        try:result["selected"]=json.loads(stdout_text)
++        except (ValueError,RecursionError):result["parse_failure"]="stdout_json_parse_failed"
++    return result

@@ -1,0 +1,27 @@
+{
+  "actual_execution": true,
+  "retained_capture": {
+    ".local/project-local/skarva-development/anythingllm-integration-1/preflight-attempts/skarva-i1-network-none-preflight-20261112-01/1-absence-stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/preflight-attempts/skarva-i1-network-none-preflight-20261112-01/1-absence-stdout.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/preflight-attempts/skarva-i1-network-none-preflight-20261112-01/claimed.json": {
+      "bytes": 259,
+      "sha256": "14669c8d4be479cc98896de8f3527220963def8b4d9a0658868c9706e106241e"
+    },
+    ".local/project-local/skarva-development/anythingllm-integration-1/preflight-attempts/skarva-i1-network-none-preflight-20261112-01/result.json": {
+      "bytes": 1078,
+      "sha256": "25fc4aa037b830b5afe2de4c141dc2846e10a04ab4639330e3a4503e7e782e59"
+    }
+  },
+  "unchanged_I8_pins": {
+    "docs/architecture/decisions.md": "024f697c3edc825e3cced2d032286e4ea4d51791e20373c8b5c407f4193f833a",
+    "evidence/increment-7/reviewed-evidence.json": "b26f13cb05a6e37a3dccc35afd2b53a2aa569a4f55bb4094acd204a49068ceed"
+  },
+  "executor_sha256": "13d1f2788c20d66dee0e748ea04a68ef9ca98b3d35b941d9ea1a3ace6b098824",
+  "checked_at": "2026-11-13T02:17:24.442862-05:00"
+}

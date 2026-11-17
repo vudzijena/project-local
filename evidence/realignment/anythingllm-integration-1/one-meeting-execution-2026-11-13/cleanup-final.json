@@ -1,0 +1,18 @@
+{
+  "frontend_name": "skarva-i1-fake-20261112-01-ui",
+  "frontend_id": "bf56a287a610fb7fcbc2f8207cbeec9692040abadacc584cf7633f41f7f32f1a",
+  "network_name": "skarva-i1-fake-20261112-01-internal",
+  "network_id": "3b4e905d66cc3a167c349725c557d2905258d056e6ea751305b81f597a4d0da3",
+  "confirmed_stopped_state": {
+    "running": false,
+    "exit_code": 0
+  },
+  "remove_exit_code": 0,
+  "network_remove_exit_code": 0,
+  "fresh_named_volumes_created": 0,
+  "retained_state_directories": [
+    "C:\\Users\\User\\Project-Local\\.local\\project-local\\skarva-development\\anythingllm-integration-1\\frontend-one-meeting-20261113\\ui-state",
+    "C:\\Users\\User\\Project-Local\\.local\\project-local\\skarva-development\\anythingllm-integration-1\\frontend-one-meeting-20261113\\coordinator-state"
+  ],
+  "no_generated_result_approval": true
+}

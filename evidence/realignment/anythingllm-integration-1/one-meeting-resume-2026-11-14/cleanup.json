@@ -1,0 +1,20 @@
+{
+  "initial-replay": {
+    "container_id": "0e11684e2a4cdd805f156ec9cb5794ea9366b0140504f1a66351a20fbf4b5046",
+    "confirmed_stopped": {
+      "id": "0e11684e2a4cdd805f156ec9cb5794ea9366b0140504f1a66351a20fbf4b5046",
+      "running": false,
+      "exit_code": 0
+    },
+    "remove_exit": 0
+  },
+  "owner-window-": {
+    "container_id": "ff37b6e52dc06b0a259ee4ad375a5d635224254d46b96a37b91a3e7366439bef",
+    "confirmed_stopped": {
+      "id": "ff37b6e52dc06b0a259ee4ad375a5d635224254d46b96a37b91a3e7366439bef",
+      "running": false,
+      "exit_code": 0
+    },
+    "remove_exit": 0
+  }
+}

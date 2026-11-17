@@ -1,0 +1,89 @@
+{
+  "started_utc": "2026-11-12T17:20:07.435676+00:00",
+  "ended_utc": "2026-11-12T17:20:13.713594+00:00",
+  "queries_attempted": 2,
+  "results": [
+    {
+      "query": "processes",
+      "exit_code": 0,
+      "elapsed_seconds": 3.305660900001385,
+      "within_10_seconds": true,
+      "combined_output_bytes": 206,
+      "deadline_triggered": false,
+      "output_limit_triggered": false,
+      "helper_failure": null,
+      "reader_errors": [],
+      "both_streams_decoded": true,
+      "projected_schema_valid": true,
+      "capture_success": true,
+      "selected": [
+        {
+          "name": "Docker Desktop",
+          "pid": null,
+          "query_outcome": "not_found"
+        },
+        {
+          "name": "com.docker.backend",
+          "pid": null,
+          "query_outcome": "not_found"
+        },
+        {
+          "name": "com.docker.service",
+          "pid": null,
+          "query_outcome": "not_found"
+        }
+      ],
+      "stdout": {
+        "bytes": 206,
+        "sha256": "799944ed07e68e58f1207a0f3f028b6287fc1070f4f52e40df8dda566d56fbbc",
+        "decode_failure": null
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "decode_failure": null,
+        "sanitized_status": "empty"
+      },
+      "parse_failure": null
+    },
+    {
+      "query": "service",
+      "exit_code": 0,
+      "elapsed_seconds": 2.9570041000006313,
+      "within_10_seconds": true,
+      "combined_output_bytes": 73,
+      "deadline_triggered": false,
+      "output_limit_triggered": false,
+      "helper_failure": null,
+      "reader_errors": [],
+      "both_streams_decoded": true,
+      "projected_schema_valid": true,
+      "capture_success": true,
+      "selected": {
+        "name": "com.docker.service",
+        "status": null,
+        "query_outcome": "not_found"
+      },
+      "stdout": {
+        "bytes": 73,
+        "sha256": "03badd7dff5be91b7a03fba19b4b4cc846e7e1b91365321632e2ba82c171b130",
+        "decode_failure": null
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "decode_failure": null,
+        "sanitized_status": "empty"
+      },
+      "parse_failure": null
+    }
+  ],
+  "retries": 0,
+  "target_changes": 0,
+  "docker_commands": 0,
+  "application_gets": 0,
+  "application_posts": 0,
+  "model_requests": 0,
+  "decoder_sha256": "07d2a805bee2388a87e36adc1b981b83c021bb731d7eef182c39f4fc11587256",
+  "retention": "Only projected stdout, raw-byte sizes/hashes/decode outcomes and sanitized stderr status; unprojected raw bytes discarded after reviewed retention/decoding in memory."
+}

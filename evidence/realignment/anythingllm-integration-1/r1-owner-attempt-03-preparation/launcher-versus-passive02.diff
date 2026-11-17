@@ -1,0 +1,40 @@
+--- reviewed passive02 before
++++ new owner03 launcher
+@@ -1,4 +1,4 @@
+-"""Passive R1 capture, default OFF. Preparation uses only injected fake execution."""
++"""Owner R1 capture03, default OFF; execution context is owner-reported only."""
+ from contextlib import redirect_stdout
+ from io import StringIO
+ import argparse
+@@ -13,7 +13,7 @@
+ 
+ BLOCK_SHA = "281682e6b647f99bedcf226cda3b77590471c273e2b18da3948ecdcf2d2e3273"
+ FILENAME = "approved-r1-exact-block"
+-ATTEMPT = "anythingllm-integration-1-r1-attempt-02"
++ATTEMPT = "anythingllm-integration-1-r1-owner-attempt-03"
+ 
+ class Observer:
+     def __init__(self):
+@@ -101,11 +101,13 @@
+         print('OFF: separate owner release required.');return 1
+     here=Path(__file__).resolve().parent;repo=here.parents[3]
+     evidence=repo/'evidence/realignment/anythingllm-integration-1'
+-    result=evidence/'r1-attempt-02-result.json';claim=evidence/'r1-attempt-02-claimed.json'
++    result=evidence/'r1-owner-attempt-03-result.json';claim=evidence/'r1-owner-attempt-03-claimed.json'
+     proposal=evidence/'runtime-proposal.md';block_file=here/'r1-reviewed-block-02.py'
+     if Path.cwd().resolve()!=repo or any(p.resolve()!=p for p in (here,evidence,result,claim,proposal,block_file)):
+         raise SystemExit('STOP: directory/redirection mismatch')
+     if result.exists() or claim.exists():raise SystemExit('STOP: attempt consumed/colliding')
++    if hashlib.sha256(proposal.read_bytes()).hexdigest()!='da3864c6edd4af8a380dbdd68d428ffb1015c954e3f722b845642b8ba6ff2565':
++        raise SystemExit('STOP: reviewed proposal identity mismatch')
+     documented=re.findall(r'^```python\n(.*?)^```[ \t]*$',proposal.read_text(encoding='utf8'),re.M|re.S)
+     block=block_file.read_text(encoding='utf8')
+     if len(documented)!=1 or documented[0]!=block or hashlib.sha256(block.encode()).hexdigest()!=BLOCK_SHA:
+@@ -115,6 +117,7 @@
+         stream.flush();__import__('os').fsync(stream.fileno())
+     def exact_executor(code):exec(compile(code,FILENAME,'exec'),{'__name__':'__main__'})
+     record=capture(block,popen_factory=subprocess.Popen,executor=exact_executor,install_audit=True)
++    record['execution_context']={'reported':'Owner ordinary nonadmin PowerShell outside Codex','independently_verified':False}
+     with result.open('x',encoding='utf8') as stream:json.dump(record,stream,indent=2)
+     print(json.dumps(record,sort_keys=True))
+     return record['exit_code']

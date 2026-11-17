@@ -1,0 +1,13 @@
+{
+  "author_start": "2026-11-12T09:55:25-05:00",
+  "recorded_at": "2026-11-12T10:38:19.487153-05:00",
+  "author_active_minutes_charged": 44,
+  "closing_minutes_included": 1,
+  "known_carry_minutes": 26,
+  "known_total_minutes": 70,
+  "package_cap_minutes": 480,
+  "mandatory_checkpoint_minutes": 120,
+  "prior_master_intake": "UNKNOWN; not zero, not estimated",
+  "i13_historical_minutes_charged_again": 0,
+  "passive_model_wait_minutes": 0
+}

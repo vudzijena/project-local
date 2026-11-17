@@ -1,0 +1,1 @@
+{"authority": "Direct owner Windows native group pass relayed by MASTER", "commands": [["net", "localgroup", "docker-users"], ["whoami", "/groups"]], "per_command_seconds": 10, "per_command_combined_bytes": 16384, "retries": 0, "retention": "No other member names or unrelated token rows/SIDs"}

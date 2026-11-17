@@ -1,0 +1,1 @@
+{"authority": "Direct owner one-pass Windows snapshot02 approval relayed by MASTER; no continuation", "process_names": ["Docker Desktop", "com.docker.backend", "com.docker.service"], "service_name": "com.docker.service", "per_query_seconds": 10, "per_query_combined_bytes": 16384, "retries": 0}
