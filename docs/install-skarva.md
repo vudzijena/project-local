@@ -73,7 +73,7 @@ Ask 'What is the capital of France?'
 python scripts\skarva\listener_router.py stats
 ```
 
-Expected: `ORDINARY / calculated: 8`; `OPEN_LOCAL / unchecked: UNCHECKED LOCAL ANSWER ... Paris ...`
+Expected: `ORDINARY / calculated: CALCULATED (ordinary code, no AI): 2+2*3 = 8`; `OPEN_LOCAL / unchecked: UNCHECKED LOCAL ANSWER ... Paris ...`
 (CPU answer may take up to a minute); `stats` shows `open_local_calls` 1.
 
 ## 7. Connect AnythingLLM (not covered yet)
@@ -90,4 +90,10 @@ runner on port 39271. How a second user connects is pending the supervisor's dec
 
 ## Record
 
-(Filled in after the fresh-folder test.)
+18 Nov 2026, owner-run (VERIFIED), guide as tested `3278F2DF...`:
+- Fresh clone of `skarva-dev` at `1a3b92d` into `C:\Users\User\SKARVA PROJECT\install-test-2026-11-18`; no `.local` before setup.
+- Fingerprints: `listener_router.py` `47BB8A7E...`; `start-skarva.ps1` `5053F5FA...` (CRLF checkout; same content as `6ED2F6F2...` with LF).
+- Python 3.13.2, Ollama 0.40.4; 72 tests OK; preflight digest `357c53fb...`.
+- bootstrap, allow-alice, grant-open OK; LISTENING on 39274 with the clone's own state folder.
+- `calc 2+2*3` = 8 with no model call; "capital of France" answered Paris by local Qwen (12.6 s).
+- stats: open_local_calls 1, model_dispatches 0, 2 requests with status 200. AnythingLLM not connected in this test.
