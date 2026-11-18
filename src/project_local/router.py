@@ -18,6 +18,7 @@ import time
 from .app import Blocked
 from .anythingllm_bridge import Bridge, MODEL_ALIAS
 from .meeting_coordinator import permission, parse_json
+from .ordinary import calculate
 
 MEETING = re.compile(r"meeting ([a-z][a-z0-9-]{0,47}) revision ([1-9][0-9]{0,4})")
 ARITHMETIC = re.compile(r"(?:calc\s+)?[0-9(.\-][0-9\s.+\-*/()%]*")
@@ -86,6 +87,14 @@ class RouterBridge:
         self._log(lane, rule, text)
         if lane in self.enabled and lane == GOVERNED:
             return self.bridge.handle(method, route, body)
+        if lane in self.enabled and lane == ORDINARY:
+            try:
+                answer = calculate(text)
+            except Blocked as error:
+                return self._reply("Blocked: " + error.code + ". No AI used; please check the expression.",
+                                   {"status": "blocked", "reason": error.code, "lane": lane}, stream)
+            return self._reply(answer, {"status": "calculated", "lane": lane,
+                                        "authority": "Deterministic calculation; no AI call."}, stream)
         if lane in self.enabled and lane == OPEN_LOCAL and self.open_lane is not None:
             try:
                 answer = self.open_lane.answer(text)
