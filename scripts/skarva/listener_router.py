@@ -1,0 +1,202 @@
+"""Host runner for LOCAL-OLLAMA mode WITH the Stage 1 router (router.py). Same as listener_local.py except:
+- requests go through RouterBridge (governed lane unchanged; other lanes blocked, no model call)
+- decisions are appended to state-local/router-decisions.jsonl (hash + length only); `decisions` command prints them
+- port comes from SKARVA_PORT (default 39271)
+- calculations (e.g. `calc 2+2*3`) are answered by normal code, no AI (ordinary lane)
+- general questions go to the open-local lane (local Qwen, UNCHECKED) only under an allowance granted by
+  `grant-open <per_hour> <per_day> <expiry>`; `open-calls` prints its call log (no text)
+
+Original: Synthetic, non-confidential fixture only.
+
+Differences from the earlier SIMULATED runner (listener.py):
+- uses the reviewed local Ollama exchange (one bounded POST per authorization), not a fake
+- allows outbound sockets to exactly 127.0.0.1:11434 (Ollama); every other outbound socket is refused
+- counts model dispatches from the coordinator's own database events, not a fake counter
+- keeps its own state folder (state-local), so the earlier SIMULATED evidence is untouched
+
+Commands:  preflight | bootstrap | allow-alice | retry <revision> | review | approve <artifact> <source> <context> <expiry> | stats | decisions | grant-open <per_hour> <per_day> <expiry> | open-calls | serve
+"""
+import json, sys, hashlib, time, os, socket, sqlite3
+from pathlib import Path
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from datetime import datetime, timezone, timedelta
+
+os.environ["SKARVA_MEETING_MODE"] = "local-ollama"   # must be set BEFORE importing the coordinator
+ROOT = Path(__file__).resolve()
+while not (ROOT / 'src' / 'project_local').is_dir():
+    ROOT = ROOT.parent
+sys.path.insert(0, str(ROOT))
+from src.project_local import meeting_coordinator as c
+from src.project_local import meeting_local as ml
+from src.project_local.router import RouterBridge, GOVERNED, OPEN_LOCAL, ORDINARY
+from src.project_local.open_local import OpenLocalLane
+
+STATE = c.STATE
+CONFIRM_AUTH = c.POLICY["authorize_confirmation"]
+TEXT = 'SYNTHETIC TEST DATA\nNora approved 240 units.\nIvo sends invitations by 18 November 2026.\nVenue is undecided.\nBooking owner is not specified.\nNext meeting 20 November 2026.\n'
+RUBRIC = [dict(key=k, question=q, allow_unknown=u) for k, q, u in [
+    ('budget', 'What budget was approved?', False), ('invitations', 'Who sends invitations and when?', False),
+    ('venue', 'What is the venue decision?', False), ('owner', 'Who books the venue?', True),
+    ('next_date', 'When is the next meeting?', False)]]
+
+
+def write(name, value):
+    p = STATE / name
+    tmp = p.with_suffix('.tmp')
+    with tmp.open('w', encoding='utf8') as f:
+        json.dump(value, f); f.flush(); os.fsync(f.fileno())
+    os.replace(tmp, p)
+
+
+def read(name, default):
+    p = STATE / name
+    return json.loads(p.read_text()) if p.exists() else default
+
+
+def dispatches():
+    """Authoritative count: coordinator events of kind application_dispatch_boundary."""
+    path = STATE / 'coordinator.sqlite3'
+    if not path.exists():
+        return 0
+    db = sqlite3.connect(path.as_uri() + '?mode=ro', uri=True)
+    try:
+        return db.execute("select count(*) from events where kind='application_dispatch_boundary'").fetchone()[0]
+    finally:
+        db.close()
+
+
+def coordinator():
+    return c.Coordinator(STATE, exchange=ml.ReviewedOllamaExchange(), counter=ml.Utf8ByteUpperBoundCounter())
+
+
+def authorize(app, source_id, revision, now):
+    intent = app.intent_review('alice', source_id, revision)
+    app.authorize('alice', intent['request_id'], source_id, revision, (now + timedelta(minutes=29)).isoformat(), CONFIRM_AUTH)
+    return intent
+
+
+def control(action, args):
+    now = datetime.now(timezone.utc)
+    if action == 'preflight':
+        return ml.preflight()
+    if action == 'bootstrap':
+        ml.preflight()   # refuse to grant anything if Ollama / model / digest are not as pinned
+        STATE.mkdir(parents=True, exist_ok=True)
+        if (STATE / 'principal.json').exists():
+            raise SystemExit('STOP: bootstrap consumed')
+        app = coordinator()
+        app.register('alice', 'planning', 1, lambda: TEXT.encode(), RUBRIC, synthetic_confirmation='Reviewed synthetic non-confidential input')
+        app.approve_workflow('alice', c.WORKFLOW_SHA, (now + timedelta(hours=2)).isoformat(), 'I reviewed and approve this workflow')
+        intent = authorize(app, 'planning', 1, now)
+        write('principal.json', 'bob')
+        write('execution-authority.json', {'source': 'Owner-run local Ollama baseline', 'workflow_sha256': c.WORKFLOW_SHA,
+                                           'mode': c.POLICY['mode'], 'model': c.MODEL, 'model_digest': c.DIGEST,
+                                           'result_approval': 'NONE'})
+        return intent
+    if action == 'allow-alice':
+        if read('principal.json', None) != 'bob':
+            raise SystemExit('STOP: principal switch consumed')
+        write('principal.json', 'alice')
+        return {'principal': 'alice', 'trust': 'single trusted operator configuration; not message authority'}
+    if action == 'retry':
+        # A failed or unresolved attempt is final. A NEW source revision is the only way to try again.
+        revision = int(args[0])
+        ml.preflight()
+        app = coordinator()
+        app.register('alice', 'planning', revision, lambda: TEXT.encode(), RUBRIC, synthetic_confirmation='Reviewed synthetic non-confidential input')
+        return authorize(app, 'planning', revision, now)
+    if action == 'review':
+        revision = int(args[0]) if args else 1
+        return coordinator().review('alice', c.intent_identity('alice', 'planning', revision))
+    if action == 'approve':
+        if len(args) not in (4, 5):
+            raise SystemExit('artifact/source/context hashes and future expiry required (optional 5th: revision)')
+        artifact, source, context, expiry = args[:4]
+        revision = int(args[4]) if len(args) == 5 else 1
+        return coordinator().approve('alice', c.intent_identity('alice', 'planning', revision), artifact_sha=artifact,
+                                     source_sha=source, context_sha=context, expires=expiry, confirmation=c.CONFIRM_RESULT)
+    if action == 'grant-open':
+        if len(args) != 3:
+            raise SystemExit('grant-open <per_hour> <per_day> <expiry ISO with timezone>')
+        return OpenLocalLane(STATE).grant(*args)
+    if action == 'open-calls':
+        return OpenLocalLane(STATE).calls()
+    if action == 'decisions':
+        p = STATE / 'router-decisions.jsonl'
+        return [json.loads(line) for line in p.read_text(encoding='utf8').splitlines()] if p.exists() else []
+    if action == 'stats':
+        return {'model_dispatches': dispatches(), 'open_local_calls': sum(1 for x in OpenLocalLane(STATE).calls() if x.get('dispatched')), 'requests': read('requests.json', []), 'principal': read('principal.json', None)}
+    raise SystemExit('CONTROL_ACTION_REJECTED')
+
+
+class Handler(BaseHTTPRequestHandler):
+    response_mode = 'json'  # nonstreaming Generic OpenAI configuration
+
+    def setup(self):
+        super().setup(); self.connection.settimeout(10)
+
+    def log_message(self, *args):
+        pass
+
+    def do_GET(self):
+        self.send_error(405)
+
+    def do_POST(self):
+        requests = read('requests.json', [])
+        if len(requests) >= 1000:
+            self.send_error(429); return
+        principal = read('principal.json', 'DENIED')
+        app = coordinator(); before = dispatches()
+        started = time.monotonic()
+        try:
+            c.permission(principal)
+            if self.path != '/v1/chat/completions':
+                c.fail('CONNECTOR_ROUTE_REJECTED')
+            n = int(self.headers.get('Content-Length', '0'))
+            if not 0 < n <= 131072:
+                c.fail('CONNECTOR_BODY_LIMIT')
+            body = self.rfile.read(n)
+        except c.Blocked:
+            body = b''   # the bridge repeats the permission check first; no body or task read
+        status, kind, data = RouterBridge(app, principal=principal, response_mode=self.response_mode, log_path=STATE / 'router-decisions.jsonl',
+                                          enabled={GOVERNED, ORDINARY, OPEN_LOCAL}, open_lane=OpenLocalLane(STATE)).handle('POST', self.path, body)
+        requests.append({'principal': principal, 'source_reads': app.source_reads, 'dispatches_before': before,
+                         'dispatches_after': dispatches(), 'seconds': round(time.monotonic() - started, 1),
+                         'response_sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data), 'status': status})
+        write('requests.json', requests)
+        self.send_response(status); self.send_header('Content-Type', kind)
+        self.send_header('Content-Length', str(len(data))); self.send_header('Connection', 'close'); self.end_headers(); self.wfile.write(data)
+
+
+def restrict_outbound():
+    """Process-level guard (not an OS firewall): only 127.0.0.1:11434 may be connected to via create_connection."""
+    real = socket.create_connection
+
+    def only_ollama(address, *a, **k):
+        if tuple(address) != ('127.0.0.1', 11434):
+            raise RuntimeError('OUTBOUND_FORBIDDEN')
+        return real(address, *a, **k)
+    socket.create_connection = only_ollama
+
+
+def serve():
+    port = int(os.environ.get('SKARVA_PORT', '39271'))
+    print('Skarva starting: checking Ollama and the pinned Qwen model...', flush=True)
+    ml.preflight()   # fail early, before listening, if Ollama / model / digest are not as pinned
+    print('Model check OK.', flush=True)
+    restrict_outbound()
+    server = HTTPServer(('127.0.0.1', port), Handler)
+    print('LISTENING on 127.0.0.1:%d  (state: %s). Leave this window open; Ctrl+C stops Skarva.' % (port, STATE), flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print('Skarva stopped (Ctrl+C).', flush=True)
+    finally:
+        server.server_close()
+
+
+if __name__ == '__main__':
+    if sys.argv[1:] == ['serve']:
+        serve()
+    else:
+        print(json.dumps(control(sys.argv[1], sys.argv[2:]), sort_keys=True))
