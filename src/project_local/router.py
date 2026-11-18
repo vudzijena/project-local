@@ -73,6 +73,10 @@ class RouterBridge:
         try:
             payload = parse_json(body)
             text = payload["messages"][-1]["content"]
+            # System messages from the client (AnythingLLM: workspace prompt + uploaded-document context).
+            # Used only by the open-local lane; the governed lane still receives the unchanged body.
+            context = "\n\n".join(m["content"] for m in payload["messages"][:-1]
+                                    if isinstance(m, dict) and m.get("role") == "system" and isinstance(m.get("content"), str))
             if payload["messages"][-1]["role"] != "user" or not isinstance(text, str):
                 raise ValueError
             stream = payload.get("stream", False)
@@ -97,7 +101,7 @@ class RouterBridge:
                                         "authority": "Deterministic calculation; no AI call."}, stream)
         if lane in self.enabled and lane == OPEN_LOCAL and self.open_lane is not None:
             try:
-                answer = self.open_lane.answer(text)
+                answer = self.open_lane.answer(text, context)
             except Blocked as error:
                 return self._reply("Blocked: " + error.code + ". No answer returned; no automatic retry.",
                                    {"status": "blocked", "reason": error.code, "lane": lane}, stream)

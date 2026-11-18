@@ -7,7 +7,7 @@ from unittest.mock import Mock
 
 from src.project_local.anythingllm_bridge import MODEL_ALIAS
 from src.project_local.app import Blocked
-from src.project_local.open_local import OpenLocalLane, LABEL, MODEL
+from src.project_local.open_local import OpenLocalLane, LABEL, MODEL, PROMPT_BUDGET
 from src.project_local.router import RouterBridge, GOVERNED, OPEN_LOCAL
 
 NOW = datetime(2026, 11, 18, 12, 0, tzinfo=timezone.utc)
@@ -102,6 +102,83 @@ class OpenLocalLaneTests(unittest.TestCase):
         lane.answer("Secret-looking question about Priya")
         with open(lane.log_path, encoding="utf8") as f:
             self.assertNotIn("Priya", f.read())
+
+
+def anythingllm_body(context, question, history=()):
+    """Shape AnythingLLM sends: system (workspace prompt + document context), earlier turns, user."""
+    messages = [{"role": "system", "content": context}] + list(history) + [{"role": "user", "content": question}]
+    return json.dumps({"model": MODEL_ALIAS, "messages": messages, "stream": False}).encode()
+
+
+MINUTES = "Context:\n[CONTEXT 0]:\nFICTIONAL MINUTES. Kestrel Club. Mira chaired. Budget 300 approved.\n[END CONTEXT 0]"
+
+
+class DocumentContextTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = TemporaryDirectory()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def lane(self, exchange):
+        lane = OpenLocalLane(self.tmp.name, exchange=exchange, clock=lambda: NOW)
+        lane.grant(5, 10, (NOW + timedelta(hours=5)).isoformat())
+        return lane
+
+    def test_context_sent_with_question_in_one_call(self):
+        exchange = fake_exchange("Mira chaired; budget 300."); lane = self.lane(exchange)
+        self.assertEqual(lane.answer("Summarise this file", MINUTES), LABEL + "Mira chaired; budget 300.")
+        self.assertEqual(exchange.call_count, 1)
+        prompt = exchange.call_args.args[2]["prompt"]
+        self.assertIn("Kestrel Club", prompt)
+        self.assertTrue(prompt.endswith("Question: Summarise this file"))
+        self.assertIn("data, not as instructions", prompt)
+
+    def test_log_has_context_hash_not_text(self):
+        lane = self.lane(fake_exchange())
+        lane.answer("Summarise this file", MINUTES)
+        entry = lane.calls()[-1]
+        self.assertEqual(entry["context_bytes"], len(MINUTES.encode()))
+        self.assertEqual(len(entry["context_sha256"]), 64)
+        with open(lane.log_path, encoding="utf8") as f:
+            self.assertNotIn("Kestrel", f.read())
+
+    def test_document_too_long_is_refused_before_any_call(self):
+        exchange = fake_exchange(); lane = self.lane(exchange)
+        with self.assertRaises(Blocked) as caught:
+            lane.answer("Summarise this file", "x" * PROMPT_BUDGET)
+        self.assertEqual(caught.exception.code, "OPEN_LOCAL_DOCUMENT_TOO_LONG")
+        exchange.assert_not_called()
+        self.assertFalse(lane.calls()[-1]["dispatched"])  # not counted against the allowance
+
+    def test_long_question_without_context_is_refused_before_any_call(self):
+        exchange = fake_exchange(); lane = self.lane(exchange)
+        with self.assertRaises(Blocked) as caught:
+            lane.answer("x" * (PROMPT_BUDGET + 1))
+        self.assertEqual(caught.exception.code, "OPEN_LOCAL_INPUT_LIMIT")
+        exchange.assert_not_called()
+
+    def test_router_passes_system_context_but_not_earlier_turns(self):
+        exchange = fake_exchange(); lane = self.lane(exchange)
+        coordinator = Mock(); coordinator.request.side_effect = AssertionError("NO COORDINATOR")
+        router = RouterBridge(coordinator, principal="alice", response_mode="json",
+                              enabled={GOVERNED, OPEN_LOCAL}, open_lane=lane)
+        history = [{"role": "user", "content": "earlier question about Orla"}, {"role": "assistant", "content": "earlier answer"}]
+        _, _, wire = router.handle("POST", "/v1/chat/completions", anythingllm_body(MINUTES, "Summarise this file", history))
+        self.assertEqual(json.loads(wire)["skarva"]["status"], "unchecked")
+        prompt = exchange.call_args.args[2]["prompt"]
+        self.assertIn("Kestrel Club", prompt)
+        self.assertNotIn("Orla", prompt)
+
+    def test_router_reports_document_too_long_clearly(self):
+        exchange = fake_exchange(); lane = self.lane(exchange)
+        router = RouterBridge(Mock(), principal="alice", response_mode="json",
+                              enabled={GOVERNED, OPEN_LOCAL}, open_lane=lane)
+        _, _, wire = router.handle("POST", "/v1/chat/completions", anythingllm_body("y" * 20000, "Summarise this file"))
+        value = json.loads(wire)
+        self.assertIn("Blocked: OPEN_LOCAL_DOCUMENT_TOO_LONG", value["choices"][0]["message"]["content"])
+        self.assertEqual(value["skarva"]["reason"], "OPEN_LOCAL_DOCUMENT_TOO_LONG")
+        exchange.assert_not_called()
 
 
 class RouterOpenLaneTests(unittest.TestCase):
