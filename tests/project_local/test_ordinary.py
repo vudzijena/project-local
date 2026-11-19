@@ -37,6 +37,10 @@ class CalculateTests(unittest.TestCase):
         self.refused("(-8)**0.5", "CALC_RESULT_OUT_OF_RANGE")
         self.refused("1" * 201, "CALC_INPUT_LIMIT")
 
+    def test_float_overflow_is_refused_not_crashed(self):
+        self.refused("1000000000000000.0**100", "CALC_RESULT_OUT_OF_RANGE")
+        self.refused("calc 1e15**50", "CALC_RESULT_OUT_OF_RANGE")
+
 
 class RouterOrdinaryTests(unittest.TestCase):
     def test_router_answers_calculation_without_any_model(self):
@@ -50,6 +54,8 @@ class RouterOrdinaryTests(unittest.TestCase):
         self.assertEqual(value["skarva"]["status"], "calculated")
         _, _, wire = router.handle("POST", "/v1/chat/completions", body("1/0"))
         self.assertIn("CALC_DIVISION_BY_ZERO", wire.decode())
+        _, _, wire = router.handle("POST", "/v1/chat/completions", body("1000000000000000.0**100"))
+        self.assertIn("Blocked: CALC_RESULT_OUT_OF_RANGE", wire.decode())  # was an uncaught OverflowError (no reply)
 
     def test_calculator_stays_off_unless_enabled(self):
         router = RouterBridge(Mock(), principal="alice", response_mode="json")

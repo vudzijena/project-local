@@ -37,6 +37,8 @@ def _value(node):
             result = _BIN[type(node.op)](left, right)
         except ZeroDivisionError:
             _fail("CALC_DIVISION_BY_ZERO")
+        except ArithmeticError:  # e.g. OverflowError from float powers: refuse, never leave a request unanswered
+            _fail("CALC_RESULT_OUT_OF_RANGE")
         if isinstance(result, complex) or abs(result) > MAX_MAGNITUDE:
             _fail("CALC_RESULT_OUT_OF_RANGE")
         return result
