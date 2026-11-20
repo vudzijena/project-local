@@ -15,7 +15,7 @@ Differences from the earlier SIMULATED runner (listener.py):
 - counts model dispatches from the coordinator's own database events, not a fake counter
 - keeps its own state folder (state-local), so the earlier SIMULATED evidence is untouched
 
-Commands:  preflight | bootstrap | allow-alice | retry <revision> | review | approve <artifact> <source> <context> <expiry> | stats | decisions | grant-open <per_hour> <per_day> <expiry> | open-calls | serve
+Commands:  preflight | bootstrap | allow-alice | retry <revision> | review | approve <artifact> <source> <context> <expiry> | stats | decisions | grant-open <per_hour> <per_day> <expiry> | open-calls | renew-approvals <expiry> [revision] | revoke <revision> | serve
 """
 import json, sys, hashlib, time, os, socket, sqlite3
 from pathlib import Path
@@ -32,6 +32,7 @@ from src.project_local import meeting_local as ml
 from src.project_local.router import RouterBridge, GOVERNED, OPEN_LOCAL, ORDINARY
 from src.project_local.open_local import OpenLocalLane
 from src.project_local.runner_limits import RunCap
+from src.project_local.runner_commands import renew_approvals, revoke_result
 
 STATE = c.STATE
 CONFIRM_AUTH = c.POLICY["authorize_confirmation"]
@@ -117,6 +118,17 @@ def control(action, args):
         revision = int(args[4]) if len(args) == 5 else 1
         return coordinator().approve('alice', c.intent_identity('alice', 'planning', revision), artifact_sha=artifact,
                                      source_sha=source, context_sha=context, expires=expiry, confirmation=c.CONFIRM_RESULT)
+    if action == 'renew-approvals':
+        # Workflow approval + re-approval of an ALREADY approved result (same bytes); expiry <= 7 days.
+        if len(args) not in (1, 2):
+            raise SystemExit('renew-approvals <expiry ISO with timezone, at most 7 days ahead> [revision]')
+        revision = int(args[1]) if len(args) == 2 else 1
+        return renew_approvals(coordinator(), 'alice', args[0], c.intent_identity('alice', 'planning', revision))
+    if action == 'revoke':
+        # Revoked results are never reused or renewed; only a new revision can produce a new result.
+        if len(args) != 1:
+            raise SystemExit('revoke <revision>')
+        return revoke_result(coordinator(), 'alice', c.intent_identity('alice', 'planning', int(args[0])))
     if action == 'grant-open':
         if len(args) != 3:
             raise SystemExit('grant-open <per_hour> <per_day> <expiry ISO with timezone>')
