@@ -2,6 +2,7 @@
 - requests go through RouterBridge (governed lane unchanged; other lanes blocked, no model call)
 - decisions are appended to state-local/router-decisions.jsonl (hash + length only); `decisions` command prints them
 - port comes from SKARVA_PORT (default 39271)
+- request cap: 1000 requests per run of the runner (runner_limits.RunCap), not per lifetime of requests.json
 - calculations (e.g. `calc 2+2*3`) are answered by normal code, no AI (ordinary lane)
 - general questions go to the open-local lane (local Qwen, UNCHECKED) only under an allowance granted by
   `grant-open <per_hour> <per_day> <expiry>`; `open-calls` prints its call log (no text)
@@ -30,6 +31,7 @@ from src.project_local import meeting_coordinator as c
 from src.project_local import meeting_local as ml
 from src.project_local.router import RouterBridge, GOVERNED, OPEN_LOCAL, ORDINARY
 from src.project_local.open_local import OpenLocalLane
+from src.project_local.runner_limits import RunCap
 
 STATE = c.STATE
 CONFIRM_AUTH = c.POLICY["authorize_confirmation"]
@@ -131,6 +133,7 @@ def control(action, args):
 
 class Handler(BaseHTTPRequestHandler):
     response_mode = 'json'  # nonstreaming Generic OpenAI configuration
+    cap = RunCap(0)         # replaced in serve() with the count stored at start of this run
 
     def setup(self):
         super().setup(); self.connection.settimeout(10)
@@ -143,7 +146,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         requests = read('requests.json', [])
-        if len(requests) >= 1000:
+        if not Handler.cap.allow(len(requests)):
             self.send_error(429); return
         principal = read('principal.json', 'DENIED')
         app = coordinator(); before = dispatches()
@@ -185,6 +188,7 @@ def serve():
     ml.preflight()   # fail early, before listening, if Ollama / model / digest are not as pinned
     print('Model check OK.', flush=True)
     restrict_outbound()
+    Handler.cap = RunCap(len(read('requests.json', [])))
     server = HTTPServer(('127.0.0.1', port), Handler)
     print('LISTENING on 127.0.0.1:%d  (state: %s). Leave this window open; Ctrl+C stops Skarva.' % (port, STATE), flush=True)
     try:
