@@ -82,6 +82,9 @@ class OpenLocalLaneTests(unittest.TestCase):
         exchange = fake_exchange(); lane = self.lane(exchange); self.grant(lane)
         with self.assertRaises(Blocked) as caught:
             lane.answer("x" * 4001)
+        self.assertEqual(caught.exception.code, "OPEN_LOCAL_DOCUMENT_TOO_LONG")
+        with self.assertRaises(Blocked) as caught:
+            lane.answer("")
         self.assertEqual(caught.exception.code, "OPEN_LOCAL_INPUT_LIMIT")
         exchange.assert_not_called()
 
@@ -155,8 +158,20 @@ class DocumentContextTests(unittest.TestCase):
         exchange = fake_exchange(); lane = self.lane(exchange)
         with self.assertRaises(Blocked) as caught:
             lane.answer("x" * (PROMPT_BUDGET + 1))
-        self.assertEqual(caught.exception.code, "OPEN_LOCAL_INPUT_LIMIT")
+        self.assertEqual(caught.exception.code, "OPEN_LOCAL_DOCUMENT_TOO_LONG")
         exchange.assert_not_called()
+
+    def test_pinned_document_in_user_message_too_long(self):
+        """Live shape seen 19 Nov: AnythingLLM default prompt (322 B) as system, pinned file inside the user message."""
+        exchange = fake_exchange(); lane = self.lane(exchange)
+        router = RouterBridge(Mock(), principal="alice", response_mode="json",
+                              enabled={GOVERNED, OPEN_LOCAL}, open_lane=lane)
+        pinned = "Summarise this file\n\nFICTIONAL MINUTES. " + "Kestrel Club item. " * 800
+        _, _, wire = router.handle("POST", "/v1/chat/completions", anythingllm_body("d" * 322, pinned))
+        value = json.loads(wire)
+        self.assertIn("Blocked: OPEN_LOCAL_DOCUMENT_TOO_LONG", value["choices"][0]["message"]["content"])
+        exchange.assert_not_called()
+        self.assertFalse(lane.calls()[-1]["dispatched"])
 
     def test_router_passes_system_context_but_not_earlier_turns(self):
         exchange = fake_exchange(); lane = self.lane(exchange)

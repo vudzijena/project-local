@@ -9,7 +9,10 @@ Rules:
   No earlier turns, no reuse.
 - Length guard (no tokenizer): UTF-8 bytes are an upper bound on Qwen tokens, so the prompt is refused
   BEFORE any call when SYSTEM + prompt bytes exceed num_ctx minus the answer budget. Ollama would
-  otherwise cut the prompt silently. Too long -> OPEN_LOCAL_DOCUMENT_TOO_LONG (no call, not counted).
+  otherwise cut the prompt silently. Too long -> OPEN_LOCAL_DOCUMENT_TOO_LONG (no call, not counted),
+  whether the material came as a system message or inside the user message (AnythingLLM v1.18 puts a
+  PINNED document in the user message). Empty question -> OPEN_LOCAL_INPUT_LIMIT.
+  The system-message route is covered by unit tests only; live AnythingLLM tests have not exercised it.
 - Every answer is labelled UNCHECKED LOCAL ANSWER. The model is told to reply "I don't know" when unsure.
 - The call log stores time, SHA-256 and byte length of question and context, seconds and outcome;
   never the text.
@@ -25,7 +28,6 @@ from .app import Blocked
 from . import ollama
 
 MODEL = ollama.QWEN25_MODEL
-INPUT_LIMIT = 4000          # UTF-8 bytes of the user's question
 NUM_CTX, NUM_PREDICT = 4096, 512
 TEMPLATE_MARGIN = 64        # chat-template tokens added by Ollama around system and prompt
 TIMEOUT = 180               # seconds for one local generation (CPU)
@@ -109,14 +111,13 @@ class OpenLocalLane:
 
     def answer(self, text, context=""):
         data, ctx = text.encode("utf8"), (context or "").encode("utf8")
-        if not 0 < len(data) <= INPUT_LIMIT:
+        if not data:
             self._record(data, False, "OPEN_LOCAL_INPUT_LIMIT", 0, ctx)
             _fail("OPEN_LOCAL_INPUT_LIMIT")
         prompt = build_prompt(text, context)
         if len(prompt.encode("utf8")) > PROMPT_BUDGET:
-            code = "OPEN_LOCAL_DOCUMENT_TOO_LONG" if ctx else "OPEN_LOCAL_INPUT_LIMIT"
-            self._record(data, False, code, 0, ctx)
-            _fail(code)
+            self._record(data, False, "OPEN_LOCAL_DOCUMENT_TOO_LONG", 0, ctx)
+            _fail("OPEN_LOCAL_DOCUMENT_TOO_LONG")
         try:
             self._admit()
         except Blocked as error:
