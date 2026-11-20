@@ -56,3 +56,10 @@ class RunnerCommandTests(unittest.TestCase):
         with self.assertRaises(Blocked):
             self.reuse()
         self.assertEqual(len(self.wire.requests), 1)   # one original call; no replacement call
+
+    def test_renewal_before_any_result_renews_workflow_only(self):
+        self.register()
+        result = renew_approvals(self.app, "alice", (self.now + timedelta(days=1)).isoformat(), str(uuid.uuid4()))
+        self.assertEqual((result["result_status"], result["result_renewed"], result["reason"]), (None, False, "NO_RESULT_FOR_REVISION"))
+        self.authorize()                     # workflow approval is valid again, so a new run can be authorized
+        self.assertFalse(self.wire.requests)

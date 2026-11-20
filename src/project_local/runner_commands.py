@@ -22,9 +22,10 @@ def renew_approvals(app, actor, expires, job_id, *, now=None):
     app.approve_workflow(actor, c.WORKFLOW_SHA, expiry, WORKFLOW_CONFIRMATION)
     with app.database() as db:
         row = db.execute("SELECT state, approval FROM jobs WHERE id=?", (job_id,)).fetchone()
-    if row is None:
-        c.fail("RESULT_NOT_FOUND")
-    outcome = {"workflow_expires": expiry, "result_id": job_id, "result_status": row["state"], "result_renewed": False}
+    outcome = {"workflow_expires": expiry, "result_id": job_id, "result_status": row["state"] if row else None, "result_renewed": False}
+    if row is None:  # workflow renewed; nothing to re-approve yet (e.g. before a new revision is run)
+        outcome["reason"] = "NO_RESULT_FOR_REVISION"
+        return outcome
     if row["state"] != "approved":
         outcome["reason"] = "ONLY_APPROVED_RESULTS_ARE_RENEWED"
         return outcome
