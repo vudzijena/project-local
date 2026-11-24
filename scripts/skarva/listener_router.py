@@ -6,6 +6,11 @@
 - calculations (e.g. `calc 2+2*3`) are answered by normal code, no AI (ordinary lane)
 - general questions go to the open-local lane (local Qwen, UNCHECKED) only under an allowance granted by
   `grant-open <per_hour> <per_day> <expiry>`; `open-calls` prints its call log (no text)
+- external lane (Item 7, Development): ONLY when the environment variable SKARVA_EXTERNAL=fake is set in
+  the window that starts the runner. It uses an IN-PROCESS fake provider (no socket; restrict_outbound
+  unchanged). Owner commands: `grant-external <per_hour> <per_day> <expiry>`, `external-calls` (no text),
+  `guard-check` (shows that connections other than 127.0.0.1:11434 raise OUTBOUND_FORBIDDEN).
+  Without the variable the external lane stays LANE_NOT_ENABLED_EXTERNAL (Demo default).
 
 Original: Synthetic, non-confidential fixture only.
 
@@ -15,7 +20,7 @@ Differences from the earlier SIMULATED runner (listener.py):
 - counts model dispatches from the coordinator's own database events, not a fake counter
 - keeps its own state folder (state-local), so the earlier SIMULATED evidence is untouched
 
-Commands:  preflight | bootstrap | allow-alice | retry <revision> | review | approve <artifact> <source> <context> <expiry> | stats | decisions | grant-open <per_hour> <per_day> <expiry> | open-calls | renew-approvals <expiry> [revision] | revoke <revision> | serve
+Commands:  preflight | bootstrap | allow-alice | retry <revision> | review | approve <artifact> <source> <context> <expiry> | stats | decisions | grant-open <per_hour> <per_day> <expiry> | open-calls | renew-approvals <expiry> [revision] | revoke <revision> | grant-external <per_hour> <per_day> <expiry> | external-calls | guard-check | serve
 """
 import json, sys, hashlib, time, os, socket, sqlite3
 from pathlib import Path
@@ -29,12 +34,15 @@ while not (ROOT / 'src' / 'project_local').is_dir():
 sys.path.insert(0, str(ROOT))
 from src.project_local import meeting_coordinator as c
 from src.project_local import meeting_local as ml
-from src.project_local.router import RouterBridge, GOVERNED, OPEN_LOCAL, ORDINARY
+from src.project_local.router import RouterBridge, GOVERNED, OPEN_LOCAL, ORDINARY, EXTERNAL
+from src.project_local.external import ExternalLane, FakeProvider
 from src.project_local.open_local import OpenLocalLane
 from src.project_local.runner_limits import RunCap
 from src.project_local.runner_commands import renew_approvals, revoke_result
 
 STATE = c.STATE
+EXTERNAL_FAKE = os.environ.get('SKARVA_EXTERNAL') == 'fake'   # Development only; off by default
+FAKE_PROVIDER = FakeProvider()                                 # in-process; opens no socket
 CONFIRM_AUTH = c.POLICY["authorize_confirmation"]
 TEXT = 'SYNTHETIC TEST DATA\nNora approved 240 units.\nIvo sends invitations by 18 November 2026.\nVenue is undecided.\nBooking owner is not specified.\nNext meeting 20 November 2026.\n'
 RUBRIC = [dict(key=k, question=q, allow_unknown=u) for k, q, u in [
@@ -135,11 +143,29 @@ def control(action, args):
         return OpenLocalLane(STATE).grant(*args)
     if action == 'open-calls':
         return OpenLocalLane(STATE).calls()
+    if action == 'grant-external':
+        if len(args) != 3:
+            raise SystemExit('grant-external <per_hour> <per_day> <expiry ISO with timezone>')
+        return ExternalLane(STATE, provider=FAKE_PROVIDER).grant(*args)
+    if action == 'external-calls':
+        return ExternalLane(STATE, provider=FAKE_PROVIDER).calls()
+    if action == 'guard-check':
+        restrict_outbound()
+        results = {}
+        for host, port in (('127.0.0.1', 39271), ('127.0.0.1', 39273), ('127.0.0.1', 8080), ('10.0.0.1', 443), ('93.184.216.34', 80)):
+            try:
+                socket.create_connection((host, port), timeout=2).close()
+                results['%s:%d' % (host, port)] = 'CONNECTED (GUARD FAILED)'
+            except RuntimeError as error:
+                results['%s:%d' % (host, port)] = str(error)
+            except OSError as error:
+                results['%s:%d' % (host, port)] = 'OSError (guard did not stop it): %s' % error
+        return {'allowed_only': '127.0.0.1:11434', 'checks': results}
     if action == 'decisions':
         p = STATE / 'router-decisions.jsonl'
         return [json.loads(line) for line in p.read_text(encoding='utf8').splitlines()] if p.exists() else []
     if action == 'stats':
-        return {'model_dispatches': dispatches(), 'open_local_calls': sum(1 for x in OpenLocalLane(STATE).calls() if x.get('dispatched')), 'requests': read('requests.json', []), 'principal': read('principal.json', None)}
+        return {'model_dispatches': dispatches(), 'open_local_calls': sum(1 for x in OpenLocalLane(STATE).calls() if x.get('dispatched')), 'external_fake_calls': ExternalLane(STATE, provider=FAKE_PROVIDER).dispatched(), 'external_enabled': EXTERNAL_FAKE, 'requests': read('requests.json', []), 'principal': read('principal.json', None)}
     raise SystemExit('CONTROL_ACTION_REJECTED')
 
 
@@ -174,7 +200,9 @@ class Handler(BaseHTTPRequestHandler):
         except c.Blocked:
             body = b''   # the bridge repeats the permission check first; no body or task read
         status, kind, data = RouterBridge(app, principal=principal, response_mode=self.response_mode, log_path=STATE / 'router-decisions.jsonl',
-                                          enabled={GOVERNED, ORDINARY, OPEN_LOCAL}, open_lane=OpenLocalLane(STATE)).handle('POST', self.path, body)
+                                          enabled={GOVERNED, ORDINARY, OPEN_LOCAL} | ({EXTERNAL} if EXTERNAL_FAKE else set()),
+                                          open_lane=OpenLocalLane(STATE),
+                                          external_lane=ExternalLane(STATE, provider=FAKE_PROVIDER) if EXTERNAL_FAKE else None).handle('POST', self.path, body)
         requests.append({'principal': principal, 'source_reads': app.source_reads, 'dispatches_before': before,
                          'dispatches_after': dispatches(), 'seconds': round(time.monotonic() - started, 1),
                          'response_sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data), 'status': status})
@@ -203,6 +231,7 @@ def serve():
     Handler.cap = RunCap(len(read('requests.json', [])))
     server = HTTPServer(('127.0.0.1', port), Handler)
     print('LISTENING on 127.0.0.1:%d  (state: %s). Leave this window open; Ctrl+C stops Skarva.' % (port, STATE), flush=True)
+    print('External lane: %s' % ('ENABLED with in-process FAKE provider (Development)' if EXTERNAL_FAKE else 'off'), flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
