@@ -6,6 +6,10 @@ Design (Discovery Task 4: simple deterministic rules can be enough; Design S1/S3
   -> ordinary (plain arithmetic) -> open-local (everything else, the most restricted default).
 - Only the governed lane is plugged in. It is delegated UNCHANGED to the existing Bridge, which repeats
   every validation. All other lanes answer "Blocked: LANE_NOT_ENABLED_<LANE>" and make no model call.
+  (Later stages: ordinary, open-local and, in Development, external are plugged in by the runner.)
+- External lane (Item 7): "external: <question>" asks before sending; "confirm <6-character code>" as the
+  last user message confirms. Both go to the external lane with the WHOLE conversation, so its
+  confidential-marker check sees every message, not only the last one.
 - Anything the router cannot parse is delegated to the Bridge, so existing error behaviour is preserved.
 - The decision log is append-only and stores only lane, rule, SHA-256 and byte length of the request text,
   never the text itself.
@@ -22,6 +26,7 @@ from .ordinary import calculate
 
 MEETING = re.compile(r"meeting ([a-z][a-z0-9-]{0,47}) revision ([1-9][0-9]{0,4})")
 ARITHMETIC = re.compile(r"(?:calc\s+)?[0-9(.\-][0-9\s.+\-*/()%]*")
+CONFIRM_CODE = re.compile(r"confirm\s+[A-Za-z0-9]{6}", re.IGNORECASE)
 GOVERNED, EXTERNAL, ORDINARY, OPEN_LOCAL = "GOVERNED", "EXTERNAL", "ORDINARY", "OPEN_LOCAL"
 ENABLED = frozenset({GOVERNED})
 
@@ -39,6 +44,8 @@ def classify(text):
             pass
     if stripped.lower().startswith("external:"):
         return EXTERNAL, "external-prefix"
+    if CONFIRM_CODE.fullmatch(stripped):
+        return EXTERNAL, "external-confirm"
     expression = stripped[5:] if stripped.lower().startswith("calc ") else stripped
     if ARITHMETIC.fullmatch(stripped) and re.search(r"[0-9]", expression) and re.search(r"[0-9)]\s*[+\-*/%]", expression):
         return ORDINARY, "arithmetic"
@@ -46,9 +53,11 @@ def classify(text):
 
 
 class RouterBridge:
-    def __init__(self, coordinator, *, principal, response_mode=None, log_path=None, enabled=ENABLED, open_lane=None):
+    def __init__(self, coordinator, *, principal, response_mode=None, log_path=None, enabled=ENABLED, open_lane=None,
+                 external_lane=None):
         self.bridge = Bridge(coordinator, principal=principal, response_mode=response_mode)
         self.open_lane = open_lane  # OpenLocalLane, only when the owner has plugged it in.
+        self.external_lane = external_lane  # ExternalLane (Development: in-process fake provider).
         self.principal = principal
         self.response_mode = response_mode
         self.log_path = log_path
@@ -110,6 +119,20 @@ class RouterBridge:
                                    {"status": "blocked", "reason": "OPEN_LOCAL_FAILURE", "lane": lane}, stream)
             return self._reply(answer, {"status": "unchecked", "lane": lane,
                                         "authority": "Unchecked local draft; grants no approval."}, stream)
+        if lane in self.enabled and lane == EXTERNAL and self.external_lane is not None:
+            try:
+                answer, code = self.external_lane.handle(payload["messages"])
+            except Blocked as error:
+                return self._reply("Blocked: " + error.code + ". Nothing sent; no automatic retry.",
+                                   {"status": "blocked", "reason": error.code, "lane": lane}, stream)
+            except Exception:
+                return self._reply("Blocked: EXTERNAL_FAILURE. Nothing sent; no automatic retry.",
+                                   {"status": "blocked", "reason": "EXTERNAL_FAILURE", "lane": lane}, stream)
+            if code is not None:
+                return self._reply(answer, {"status": "confirmation_required", "lane": lane,
+                                            "authority": "Nothing sent. Confirmation code is single-use."}, stream)
+            return self._reply(answer, {"status": "unchecked", "lane": lane,
+                                        "authority": "Unchecked external draft (fake provider); grants no approval."}, stream)
         return self._blocked("LANE_NOT_ENABLED_" + lane, lane, stream)
 
     def _blocked(self, code, lane, stream):
