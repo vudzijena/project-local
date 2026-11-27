@@ -11,6 +11,8 @@
   unchanged). Owner commands: `grant-external <per_hour> <per_day> <expiry>`, `external-calls` (no text),
   `guard-check` (shows that connections other than 127.0.0.1:11434 raise OUTBOUND_FORBIDDEN).
   Without the variable the external lane stays LANE_NOT_ENABLED_EXTERNAL (Demo default).
+  With it, an open-local "I don't know" answer is followed by an escalation offer; `yes <code>` sends
+  only the original question to the fake provider (`external:` stays as a test trigger).
 
 Original: Synthetic, non-confidential fixture only.
 

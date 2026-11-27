@@ -33,6 +33,7 @@ TEMPLATE_MARGIN = 64        # chat-template tokens added by Ollama around system
 TIMEOUT = 180               # seconds for one local generation (CPU)
 LABEL = "UNCHECKED LOCAL ANSWER (local Qwen 2.5 3B; not verified, may be wrong):\n\n"
 UNKNOWN = "I don't know"
+NOT_SURE_NOTE = "\n\n(Skarva: the local model is not sure. Checked or external answers are not enabled yet.)"
 SYSTEM = ("You are a careful local assistant. Answer briefly and plainly. "
           "You cannot browse the internet and you do not know today's news. "
           "If you are not sure of the answer, reply exactly: I don't know.")
@@ -110,6 +111,14 @@ class OpenLocalLane:
             log.write(json.dumps(entry, sort_keys=True) + "\n")
 
     def answer(self, text, context=""):
+        answer, unknown = self.answer_detail(text, context)
+        if unknown:
+            answer += NOT_SURE_NOTE
+        return answer
+
+    def answer_detail(self, text, context=""):
+        """Same rules and one call as answer(); returns (labelled answer, unknown) so the router can offer
+        the external lane (Item 7 escalation offer). The offer itself is made by the router, never here."""
         data, ctx = text.encode("utf8"), (context or "").encode("utf8")
         if not data:
             self._record(data, False, "OPEN_LOCAL_INPUT_LIMIT", 0, ctx)
@@ -138,6 +147,4 @@ class OpenLocalLane:
             _fail("OPEN_LOCAL_MODEL_FAILURE")
         unknown = UNKNOWN.lower() in answer.lower()
         self._record(data, True, "unknown" if unknown else "answered", time.monotonic() - started, ctx)
-        if unknown:
-            answer += ("\n\n(Skarva: the local model is not sure. Checked or external answers are not enabled yet.)")
-        return LABEL + answer
+        return LABEL + answer, unknown

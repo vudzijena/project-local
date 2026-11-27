@@ -10,6 +10,13 @@ Order for every external request, fixed (expected-outcomes-item7.md):
    recent earlier `external:` question in the conversation must hash to the bound value. The code is
    marked used BEFORE the call, so a resend/regenerate cannot cause a second call. Allowance is checked
    again and one unit is used before the call; a failed call still uses its unit. One call, no retry.
+4. Escalation offer (Item 7, 27 Nov): when the open-local answer says "I don't know", the ROUTER calls
+   offer(). Same order: marker in all messages and context first, then cap, then allowance; only then a
+   one-time code (kind "offer") is issued, bound to SHA-256 of the original question alone. The offer
+   shows the allowance left. "yes <code>" (or "confirm <code>") as the LAST user message sends ONLY that
+   question: the most recent earlier user message that is not itself a yes/confirm reply must hash to
+   the bound value. Earlier turns, documents and the workspace prompt are never sent. A low-confidence
+   local answer only triggers the OFFER; the owner's code, the marker check and the allowance admit.
 - The allowance comes only from the owner command (grant); the chat cannot grant or widen it.
 - Logs store reason codes, SHA-256 and byte lengths only, never text.
 Contract values (proposed by Chat 5 on 23 Nov; MASTER/Chat 2 may change): marker "confidential",
@@ -29,7 +36,7 @@ ATTEMPT_CAP = 6000                  # UTF-8 bytes of the prompt sent in one atte
 CODE_LIFETIME = timedelta(minutes=10)
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 PREFIX = "external:"
-CONFIRM = re.compile(r"confirm\s+([A-Z0-9]{6})", re.IGNORECASE)
+CONFIRM = re.compile(r"(?:confirm|yes)\s+([A-Z0-9]{6})", re.IGNORECASE)
 LABEL = "UNCHECKED EXTERNAL ANSWER (FAKE provider in Development; no real external service):\n\n"
 
 
@@ -97,6 +104,10 @@ class ExternalLane:
         self.state.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(value, sort_keys=True), encoding="utf8")
 
+    def has_code(self, code):
+        """True if this code was ever issued (used or not), so a resend still reaches the lane and is refused."""
+        return code.upper() in self._pending()
+
     def _pending(self):
         return json.loads(self.pending_path.read_text(encoding="utf8")) if self.pending_path.exists() else {}
 
@@ -154,18 +165,58 @@ class ExternalLane:
             hour, day = self._allowance_left()
         except Blocked as error:
             self._refuse("ask", error.code, question)
-        code = "".join(secrets.choice(CODE_ALPHABET) for _ in range(6))
-        expires = self.clock() + CODE_LIFETIME
-        pending = {k: v for k, v in self._pending().items()
-                   if datetime.fromisoformat(v["expires"]) > self.clock() - timedelta(days=1)}
-        pending[code] = {"request_sha256": _sha(question), "bytes": size, "expires": expires.isoformat(), "used": False}
-        self._write(self.pending_path, pending)
+        code = self._issue(question, size, "prefix")
         self._record("ask", "CONFIRMATION_REQUESTED", question)
         return ("ASK BEFORE SEND. Nothing has been sent.\n"
                 "Would send %d bytes (sha256 %s...) to the EXTERNAL provider (FAKE in Development).\n"
                 "Allowance left: %d this hour, %d today.\n"
                 "To send it once, reply with exactly: confirm %s  (valid 10 minutes, single use)."
                 % (size, _sha(question)[:12], hour, day, code)), code
+
+    def _issue(self, question, size, kind):
+        code = "".join(secrets.choice(CODE_ALPHABET) for _ in range(6))
+        expires = self.clock() + CODE_LIFETIME
+        pending = {k: v for k, v in self._pending().items()
+                   if datetime.fromisoformat(v["expires"]) > self.clock() - timedelta(days=1)}
+        pending[code] = {"request_sha256": _sha(question), "bytes": size, "expires": expires.isoformat(),
+                         "used": False, "kind": kind}
+        self._write(self.pending_path, pending)
+        return code
+
+    def offer(self, messages, question, context=""):
+        """Escalation offer, called by the router only after an "I don't know" local answer. No call."""
+        question = question.strip()
+        if contains_marker(messages, context):                       # 1. before anything else
+            self._refuse("offer", "EXTERNAL_CONFIDENTIAL", question)
+        if not question:
+            self._refuse("offer", "EXTERNAL_EMPTY_QUESTION")
+        size = len(question.encode("utf8"))
+        if size > ATTEMPT_CAP:
+            self._refuse("offer", "EXTERNAL_ATTEMPT_CAP", question)
+        try:
+            hour, day = self._allowance_left()
+        except Blocked as error:
+            self._refuse("offer", error.code, question)
+        code = self._issue(question, size, "offer")
+        self._record("offer", "OFFER_MADE", question)
+        return ("Skarva can ask the EXTERNAL provider instead (FAKE in Development). Nothing has been sent.\n"
+                "Marker check passed (fixture rule only, not a privacy guarantee).\n"
+                "Would send ONLY your question: %d bytes (sha256 %s...). Not sent: earlier messages, documents, "
+                "workspace prompt.\n"
+                "Allowance left: %d this hour, %d today.\n"
+                "To send it once, reply with exactly: yes %s  (valid 10 minutes, single use). "
+                "Any other reply sends nothing."
+                % (size, _sha(question)[:12], hour, day, code)), code
+
+    @staticmethod
+    def _original_question(messages, kind):
+        users = [m["content"] for m in messages[:-1] if isinstance(m, dict) and m.get("role") == "user"
+                 and isinstance(m.get("content"), str)]
+        if kind == "offer":
+            earlier = [t for t in users if not CONFIRM.fullmatch(t.strip())]
+            return earlier[-1].strip() if earlier else None
+        earlier = [t for t in users if t.strip().lower().startswith(PREFIX)]
+        return question_of(earlier[-1]) if earlier else None
 
     def _confirm(self, code, messages):
         pending = self._pending()
@@ -176,11 +227,9 @@ class ExternalLane:
             self._refuse("confirm", "EXTERNAL_CODE_USED")
         if datetime.fromisoformat(entry["expires"]) <= self.clock():
             self._refuse("confirm", "EXTERNAL_CODE_EXPIRED")
-        earlier = [m["content"] for m in messages[:-1] if isinstance(m, dict) and m.get("role") == "user"
-                   and isinstance(m.get("content"), str) and m["content"].strip().lower().startswith(PREFIX)]
-        if not earlier or _sha(question_of(earlier[-1])) != entry["request_sha256"]:
+        question = self._original_question(messages, entry.get("kind", "prefix"))
+        if question is None or _sha(question) != entry["request_sha256"]:
             self._refuse("confirm", "EXTERNAL_CODE_REQUEST_MISMATCH")
-        question = question_of(earlier[-1])
         try:
             self._allowance_left()
         except Blocked as error:

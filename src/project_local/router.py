@@ -10,6 +10,10 @@ Design (Discovery Task 4: simple deterministic rules can be enough; Design S1/S3
 - External lane (Item 7): "external: <question>" asks before sending; "confirm <6-character code>" as the
   last user message confirms. Both go to the external lane with the WHOLE conversation, so its
   confidential-marker check sees every message, not only the last one.
+- Escalation offer (Item 7, 27 Nov): only when the external lane is plugged in, an open-local answer that
+  says "I don't know" is followed by the external lane's offer (marker check first, allowance shown,
+  one-time code). "yes <code>" goes to the external lane only if that code was issued; otherwise (e.g.
+  "yes please", or no external lane, as in Production) it stays an ordinary open-local message.
 - Anything the router cannot parse is delegated to the Bridge, so existing error behaviour is preserved.
 - The decision log is append-only and stores only lane, rule, SHA-256 and byte length of the request text,
   never the text itself.
@@ -27,6 +31,7 @@ from .ordinary import calculate
 MEETING = re.compile(r"meeting ([a-z][a-z0-9-]{0,47}) revision ([1-9][0-9]{0,4})")
 ARITHMETIC = re.compile(r"(?:calc\s+)?[0-9(.\-][0-9\s.+\-*/()%]*")
 CONFIRM_CODE = re.compile(r"confirm\s+[A-Za-z0-9]{6}", re.IGNORECASE)
+YES_CODE = re.compile(r"yes\s+([A-Za-z0-9]{6})", re.IGNORECASE)
 GOVERNED, EXTERNAL, ORDINARY, OPEN_LOCAL = "GOVERNED", "EXTERNAL", "ORDINARY", "OPEN_LOCAL"
 ENABLED = frozenset({GOVERNED})
 
@@ -46,6 +51,8 @@ def classify(text):
         return EXTERNAL, "external-prefix"
     if CONFIRM_CODE.fullmatch(stripped):
         return EXTERNAL, "external-confirm"
+    if YES_CODE.fullmatch(stripped):
+        return EXTERNAL, "external-yes"
     expression = stripped[5:] if stripped.lower().startswith("calc ") else stripped
     if ARITHMETIC.fullmatch(stripped) and re.search(r"[0-9]", expression) and re.search(r"[0-9)]\s*[+\-*/%]", expression):
         return ORDINARY, "arithmetic"
@@ -97,6 +104,9 @@ class RouterBridge:
             self._log("BRIDGE", "unparsed-delegated")
             return self.bridge.handle(method, route, body)
         lane, rule = classify(text)
+        escalation = EXTERNAL in self.enabled and self.external_lane is not None
+        if rule == "external-yes" and not (escalation and self.external_lane.has_code(YES_CODE.fullmatch(text.strip()).group(1))):
+            lane, rule = OPEN_LOCAL, "yes-without-issued-code"
         self._log(lane, rule, text)
         if lane in self.enabled and lane == GOVERNED:
             return self.bridge.handle(method, route, body)
@@ -110,13 +120,18 @@ class RouterBridge:
                                         "authority": "Deterministic calculation; no AI call."}, stream)
         if lane in self.enabled and lane == OPEN_LOCAL and self.open_lane is not None:
             try:
-                answer = self.open_lane.answer(text, context)
+                if escalation:
+                    answer, unknown = self.open_lane.answer_detail(text, context)
+                else:
+                    answer, unknown = self.open_lane.answer(text, context), False
             except Blocked as error:
                 return self._reply("Blocked: " + error.code + ". No answer returned; no automatic retry.",
                                    {"status": "blocked", "reason": error.code, "lane": lane}, stream)
             except Exception:
                 return self._reply("Blocked: OPEN_LOCAL_FAILURE. No answer returned; no automatic retry.",
                                    {"status": "blocked", "reason": "OPEN_LOCAL_FAILURE", "lane": lane}, stream)
+            if unknown:
+                return self._offer(answer, text, context, payload["messages"], stream)
             return self._reply(answer, {"status": "unchecked", "lane": lane,
                                         "authority": "Unchecked local draft; grants no approval."}, stream)
         if lane in self.enabled and lane == EXTERNAL and self.external_lane is not None:
@@ -134,6 +149,20 @@ class RouterBridge:
             return self._reply(answer, {"status": "unchecked", "lane": lane,
                                         "authority": "Unchecked external draft (fake provider); grants no approval."}, stream)
         return self._blocked("LANE_NOT_ENABLED_" + lane, lane, stream)
+
+    def _offer(self, answer, text, context, messages, stream):
+        self._log(EXTERNAL, "escalation-offer", text)
+        try:
+            offer, _code = self.external_lane.offer(messages, text, context)
+        except Blocked as error:
+            note = ("\n\n(Skarva: the local model is not sure. External lane not offered: " + error.code +
+                    ". Nothing sent.)")
+            return self._reply(answer + note, {"status": "unchecked", "lane": OPEN_LOCAL, "escalation": "not_offered",
+                                               "reason": error.code,
+                                               "authority": "Unchecked local draft; grants no approval."}, stream)
+        return self._reply(answer + "\n\n" + offer, {"status": "confirmation_required", "lane": OPEN_LOCAL,
+                                                     "escalation": "offered",
+                                                     "authority": "Nothing sent. Confirmation code is single-use."}, stream)
 
     def _blocked(self, code, lane, stream):
         content = "Blocked: " + code + ". No model call made; this lane is not enabled yet."
