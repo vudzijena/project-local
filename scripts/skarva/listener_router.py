@@ -22,7 +22,7 @@ Differences from the earlier SIMULATED runner (listener.py):
 - counts model dispatches from the coordinator's own database events, not a fake counter
 - keeps its own state folder (state-local), so the earlier SIMULATED evidence is untouched
 
-Commands:  preflight | bootstrap | allow-alice | retry <revision> | review | approve <artifact> <source> <context> <expiry> | stats | decisions | grant-open <per_hour> <per_day> <expiry> | open-calls | renew-approvals <expiry> [revision] | revoke <revision> | grant-external <per_hour> <per_day> <expiry> | external-calls | guard-check | serve
+Commands:  preflight | bootstrap | allow-alice | retry <revision> | review | approve <artifact> <source> <context> <expiry> | stats | decisions | grant-open <per_hour> <per_day> <expiry> | open-calls | renew-approvals <expiry> [revision] | revoke <revision> | abandon-stuck <revision> | grant-external <per_hour> <per_day> <expiry> | external-calls | guard-check | serve
 """
 import json, sys, hashlib, time, os, socket, sqlite3
 from pathlib import Path
@@ -40,7 +40,7 @@ from src.project_local.router import RouterBridge, GOVERNED, OPEN_LOCAL, ORDINAR
 from src.project_local.external import ExternalLane, FakeProvider
 from src.project_local.open_local import OpenLocalLane
 from src.project_local.runner_limits import RunCap
-from src.project_local.runner_commands import renew_approvals, revoke_result
+from src.project_local.runner_commands import renew_approvals, revoke_result, abandon_stuck
 
 STATE = c.STATE
 EXTERNAL_FAKE = os.environ.get('SKARVA_EXTERNAL') == 'fake'   # Development only; off by default
@@ -139,6 +139,12 @@ def control(action, args):
         if len(args) != 1:
             raise SystemExit('revoke <revision>')
         return revoke_result(coordinator(), 'alice', c.intent_identity('alice', 'planning', int(args[0])))
+    if action == 'abandon-stuck':
+        # Closes an in_flight job left by a stopped runner: unresolved, no artifact, no model call.
+        # The same revision stays refused; register a new revision with `retry <n>` to run again.
+        if len(args) != 1:
+            raise SystemExit('abandon-stuck <revision>')
+        return abandon_stuck(coordinator(), 'alice', c.intent_identity('alice', 'planning', int(args[0])))
     if action == 'grant-open':
         if len(args) != 3:
             raise SystemExit('grant-open <per_hour> <per_day> <expiry ISO with timezone>')
