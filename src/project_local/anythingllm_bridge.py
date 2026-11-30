@@ -5,7 +5,45 @@ import re
 from .app import Blocked
 from .meeting_coordinator import permission, parse_json, fail, WIRE_LIMIT, intent_identity
 
-MODEL_ALIAS = "skarva-meeting-v1"
+MODEL_ALIAS = "skarva-v1"
+RETIRED_ALIAS = "skarva-meeting-v1"  # Renamed 30 Nov 2026 (owner decision): refused, no transition period.
+
+
+_ID = r"([a-z][a-z0-9-]{0,47})"
+COMMAND = re.compile(r"meeting " + _ID + r" revision ([1-9][0-9]{0,4})")
+PHRASE = re.compile(r"(?:summarise meeting|summarize meeting|meeting summary) " + _ID)
+
+
+def meeting_text(text):
+    """Governed meeting text (30 Nov 2026, owner decision, change (c)). Pure, no I/O.
+
+    Spaces at the start or end are trimmed and capital letters are ignored (ASCII text only); nothing else is
+    tolerated (no extra inner spaces, no trailing full stop). Returns (rule, source_id, revision) or None.
+    - "meeting <id> revision <n>"                                      -> exact-meeting-command, revision n
+    - "summarise meeting <id>" / "summarize meeting <id>" / "meeting summary <id>"
+                                                                       -> fixed-meeting-phrase, revision None
+      (None = the LATEST registered revision, looked up by the coordinator at request time).
+    """
+    if not isinstance(text, str) or not text.isascii():
+        return None
+    text = text.strip(" ").lower()
+    found = COMMAND.fullmatch(text)
+    if found:
+        return "exact-meeting-command", found[1], int(found[2])
+    found = PHRASE.fullmatch(text)
+    if found:
+        return "fixed-meeting-phrase", found[1], None
+    return None
+
+
+def model_refusal(name):
+    """Plain message for a refused model name. Never echoes a client-supplied name other than the old one."""
+    if name == RETIRED_ALIAS:
+        said = "The model name " + RETIRED_ALIAS + " was renamed to " + MODEL_ALIAS + "."
+    else:
+        said = "This model name is not accepted; the only Skarva model name is " + MODEL_ALIAS + "."
+    return ("Blocked: MODEL_NAME_RETIRED. " + said + " Change the model name in AnythingLLM to " + MODEL_ALIAS +
+            ". Nothing was processed; no automatic retry.")
 
 
 class Bridge:
@@ -25,6 +63,7 @@ class Bridge:
 
     def handle(self, method, route, body):
         streaming = self.response_mode == "sse"
+        refused_model = None
         try:
             permission(self.principal)  # Before decoding content or touching store.
             if (method, route) != ("POST", "/v1/chat/completions"):
@@ -36,7 +75,10 @@ class Bridge:
                 fail("CONNECTOR_FIELDS_REQUIRED")
             if set(payload) - {"model", "messages", "stream", "temperature", "max_tokens", "stream_options"}:
                 fail("TOOLS_OR_OVERRIDE_REJECTED")
-            if payload["model"] != MODEL_ALIAS or type(payload.get("stream", False)) is not bool:
+            if payload["model"] != MODEL_ALIAS:
+                refused_model = payload["model"]
+                fail("MODEL_NAME_RETIRED")
+            if type(payload.get("stream", False)) is not bool:
                 fail("CONNECTOR_MODEL_OR_STREAM_REJECTED")
             requested_stream = payload.get("stream", False)
             if self.response_mode is not None and requested_stream != streaming:
@@ -62,8 +104,10 @@ class Bridge:
                 fail("EXPLICIT_USER_INTENT_REQUIRED")
             # Ignore prior system/assistant/user history as authority; use only the
             # last explicit typed intent. None of it is sent to a model.
-            command = re.fullmatch(r"meeting ([a-z][a-z0-9-]{0,47}) revision ([1-9][0-9]{0,4})", messages[-1]["content"])
-            intent = ({"workflow": "meeting-summary", "source_id": command[1], "revision": int(command[2])}
+            command = meeting_text(messages[-1]["content"])
+            if command and command[2] is None:  # Fixed phrase: latest registered revision, read now.
+                command = command[:2] + (self.coordinator.latest_revision(self.principal, command[1]),)
+            intent = ({"workflow": "meeting-summary", "source_id": command[1], "revision": command[2]}
                       if command else parse_json(messages[-1]["content"]))
             required = {"workflow", "source_id", "revision"}
             if (not isinstance(intent, dict) or not required <= set(intent)
@@ -82,7 +126,8 @@ class Bridge:
                      "result_responses": result["responses"]}
             identity = "skarva-" + result["id"]
         except Blocked as error:
-            content = "Blocked: " + error.code + ". No protected content returned; no automatic retry."
+            content = (model_refusal(refused_model) if error.code == "MODEL_NAME_RETIRED"
+                       else "Blocked: " + error.code + ". No protected content returned; no automatic retry.")
             state = {"status": "blocked", "reason": error.code, "authority": "No approval or execution authority."}
             identity = "skarva-blocked"
         except Exception:

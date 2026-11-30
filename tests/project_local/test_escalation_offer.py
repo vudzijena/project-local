@@ -58,7 +58,7 @@ class Base(unittest.TestCase):
     def offer(self, *history, question=QUESTION):
         text, state = self.send(*history, U(question))
         self.assertEqual((state["lane"], state["status"], state["escalation"]), (OPEN_LOCAL, "confirmation_required", "offered"))
-        return text, text.split("reply with exactly: yes ")[1].split()[0]
+        return text, text.split("\n\nyes ")[1].split("\n")[0]
 
 
 class OfferTests(Base):
@@ -114,6 +114,45 @@ class OfferTests(Base):
         text, state = self.send(U("What is the capital of France?"))
         self.assertEqual(state["status"], "unchecked"); self.assertNotIn("escalation", state)
         self.assertNotIn("yes ", text); self.assertEqual(self.lane._pending(), {})
+
+
+class OfferLayoutTests(Base):
+    """Change (d), 30 Nov 2026 (owner decision): the line the user must type, exactly "yes <code>", on its own
+    line with a blank line before and after."""
+
+    def test_yes_line_stands_alone_with_blank_lines_around_it(self):
+        self.grant()
+        text, code = self.offer()
+        self.assertEqual(text.count("\n\nyes " + code + "\n\n"), 1)
+        lines = text.split("\n")
+        self.assertEqual([line for line in lines if code in line], ["yes " + code])   # code nowhere else
+        i = lines.index("yes " + code)
+        self.assertEqual((lines[i - 1], lines[i + 1]), ("", ""))
+        self.assertRegex(code, r"^[A-Za-z0-9]{6}$")
+
+    def test_rest_of_the_offer_is_unchanged(self):
+        self.grant(hour=5, day=10)
+        text, _ = self.offer()
+        for part in ("Nothing has been sent.", "Marker check passed", "Would send ONLY your question: ",
+                     " bytes (sha256 ", "Not sent: earlier messages, documents, workspace prompt.",
+                     "Allowance left: 5 this hour, 10 today.", "valid 10 minutes, single use",
+                     "reply with exactly this line:", "Any other reply sends nothing."):
+            self.assertIn(part, text)
+        self.assertTrue(text.endswith("\n\nAny other reply sends nothing."))
+
+    def test_copying_the_line_as_the_next_message_sends_once(self):
+        self.grant()
+        offer, code = self.offer()
+        line = [x for x in offer.split("\n") if x.startswith("yes ")][0]
+        _, state = self.send(U(QUESTION), A(offer), U(line))
+        self.assertEqual((state["lane"], state["status"]), (EXTERNAL, "unchecked"))
+        self.assertEqual(self.provider.calls, 1)
+
+    def test_not_offered_case_shows_no_yes_line(self):
+        self.grant()
+        text, state = self.send(S("CONFIDENTIAL"), U(QUESTION))
+        self.assertEqual(state["escalation"], "not_offered")
+        self.assertFalse([x for x in text.split("\n") if x.startswith("yes ")])
 
 
 class MarkerAndAllowanceTests(Base):

@@ -204,7 +204,10 @@ class ExternalLane:
                 "Would send ONLY your question: %d bytes (sha256 %s...). Not sent: earlier messages, documents, "
                 "workspace prompt.\n"
                 "Allowance left: %d this hour, %d today.\n"
-                "To send it once, reply with exactly: yes %s  (valid 10 minutes, single use). "
+                "To send it once (valid 10 minutes, single use), reply with exactly this line:\n"
+                "\n"
+                "yes %s\n"
+                "\n"
                 "Any other reply sends nothing."
                 % (size, _sha(question)[:12], hour, day, code)), code
 

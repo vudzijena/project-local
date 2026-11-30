@@ -2,7 +2,7 @@
 
 Design (Discovery Task 4: simple deterministic rules can be enough; Design S1/S3 core flow):
 - Permission is checked before any message content is decoded.
-- Lanes, in order: governed (exact meeting command or strict JSON intent) -> external ("external:" prefix)
+- Lanes, in order: governed (exact meeting command, fixed meeting phrase or strict JSON intent) -> external ("external:" prefix)
   -> ordinary (plain arithmetic) -> open-local (everything else, the most restricted default).
 - Only the governed lane is plugged in. It is delegated UNCHANGED to the existing Bridge, which repeats
   every validation. All other lanes answer "Blocked: LANE_NOT_ENABLED_<LANE>" and make no model call.
@@ -14,6 +14,13 @@ Design (Discovery Task 4: simple deterministic rules can be enough; Design S1/S3
   says "I don't know" is followed by the external lane's offer (marker check first, allowance shown,
   one-time code). "yes <code>" goes to the external lane only if that code was issued; otherwise (e.g.
   "yes please", or no external lane, as in Production) it stays an ordinary open-local message.
+- Governed text (30 Nov, owner decision): spaces at the start/end are trimmed and case is ignored. The exact
+  command "meeting <id> revision <n>" keeps rule exact-meeting-command. The fixed phrases "summarise meeting <id>",
+  "summarize meeting <id>" and "meeting summary <id>" (rule fixed-meeting-phrase) ask for the LATEST registered
+  revision. No extra inner spaces, no trailing full stop. Free text mentioning a meeting stays OPEN_LOCAL.
+- Model name (30 Nov, owner decision): only "skarva-v1" is accepted. The old name "skarva-meeting-v1" and any
+  other name get "Blocked: MODEL_NAME_RETIRED ..." (HTTP 200) in EVERY lane, checked after permission and
+  before routing, so nothing is classified, offered, confirmed or sent.
 - Anything the router cannot parse is delegated to the Bridge, so existing error behaviour is preserved.
 - The decision log is append-only and stores only lane, rule, SHA-256 and byte length of the request text,
   never the text itself.
@@ -24,11 +31,10 @@ import re
 import time
 
 from .app import Blocked
-from .anythingllm_bridge import Bridge, MODEL_ALIAS
+from .anythingllm_bridge import Bridge, MODEL_ALIAS, meeting_text, model_refusal
 from .meeting_coordinator import permission, parse_json
 from .ordinary import calculate
 
-MEETING = re.compile(r"meeting ([a-z][a-z0-9-]{0,47}) revision ([1-9][0-9]{0,4})")
 ARITHMETIC = re.compile(r"(?:calc\s+)?[0-9(.\-][0-9\s.+\-*/()%]*")
 CONFIRM_CODE = re.compile(r"confirm\s+[A-Za-z0-9]{6}", re.IGNORECASE)
 YES_CODE = re.compile(r"yes\s+([A-Za-z0-9]{6})", re.IGNORECASE)
@@ -38,8 +44,9 @@ ENABLED = frozenset({GOVERNED})
 
 def classify(text):
     """Return (lane, rule) for the last explicit user message. Pure function, no I/O."""
-    if MEETING.fullmatch(text):
-        return GOVERNED, "exact-meeting-command"
+    meeting = meeting_text(text)  # Exact command or one of the three fixed phrases (trim + any case).
+    if meeting:
+        return GOVERNED, meeting[0]
     stripped = text.strip()
     if stripped.startswith("{"):
         try:
@@ -100,9 +107,14 @@ class RouterBridge:
                 raise ValueError
             if self.response_mode is not None:
                 stream = self.response_mode == "sse"  # Trusted configuration wins, as in the Bridge.
+            model = payload["model"]
         except Exception:
             self._log("BRIDGE", "unparsed-delegated")
             return self.bridge.handle(method, route, body)
+        if model != MODEL_ALIAS:  # Every lane, before routing: nothing is classified, offered or sent.
+            self._log("REFUSED", "model-name-retired")
+            return self._reply(model_refusal(model), {"status": "blocked", "reason": "MODEL_NAME_RETIRED",
+                                                      "authority": "No approval or execution authority."}, stream)
         lane, rule = classify(text)
         escalation = EXTERNAL in self.enabled and self.external_lane is not None
         if rule == "external-yes" and not (escalation and self.external_lane.has_code(YES_CODE.fullmatch(text.strip()).group(1))):

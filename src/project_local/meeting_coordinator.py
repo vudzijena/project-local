@@ -268,6 +268,17 @@ class Coordinator:
             fail("SOURCE_SUPERSEDED")
         return row
 
+    def latest_revision(self, actor, input_id):
+        """Latest registered revision of a meeting (fixed phrases, 30 Nov 2026). Reads no source data."""
+        permission(actor)
+        if not isinstance(input_id, str) or not re.fullmatch(r"[a-z][a-z0-9-]{0,47}", input_id):
+            fail("INVALID_INTENT")
+        with self.database() as db:
+            latest = db.execute("SELECT max(revision) FROM sources WHERE id=? AND scope='alice-only'", (input_id,)).fetchone()[0]
+        if latest is None:
+            fail("SOURCE_NOT_REGISTERED")
+        return int(latest)
+
     def context(self, source):
         return canonical({"workflow_sha": WORKFLOW_SHA, "source_id": source["id"],
                           "revision": source["revision"], "source_sha": source["sha"],
