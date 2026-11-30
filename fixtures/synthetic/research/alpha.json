@@ -1,0 +1,21 @@
+{
+  "topic": "alpha",
+  "data_class": "fictional",
+  "researched_on": "2026-11-10",
+  "search_from": "2025-11-01",
+  "search_to": "2026-11-01",
+  "sources": [
+    {
+      "title": "Fictional Alpha Orchard bulletin, issue 4",
+      "source_date": "2026-10-12",
+      "accessed": "2026-11-10",
+      "passage": "Alpha orchards reported 3 harvests in the fictional 2026 season."
+    }
+  ],
+  "findings": [
+    "ALPHA-FINDING-1: Alpha orchards had 3 harvests in the fictional 2026 season."
+  ],
+  "contradictions": "",
+  "limits": "Fictional fixture for Skarva tests; invented names and numbers; not real data.",
+  "confidence": "low"
+}

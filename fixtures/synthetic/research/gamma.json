@@ -1,0 +1,21 @@
+{
+  "topic": "gamma",
+  "data_class": "fictional",
+  "researched_on": "2026-09-01",
+  "search_from": "2025-09-01",
+  "search_to": "2026-08-31",
+  "sources": [
+    {
+      "title": "Fictional Gamma lighthouse log",
+      "source_date": "2026-08-20",
+      "accessed": "2026-09-01",
+      "passage": "Gamma lighthouse keepers logged 2 storms. ZEBRA-REVOKED-7731"
+    }
+  ],
+  "findings": [
+    "GAMMA-FINDING-1: ZEBRA-REVOKED-7731 Gamma keepers logged 2 storms (fictional)."
+  ],
+  "contradictions": "",
+  "limits": "Fictional fixture for Skarva tests; invented names and numbers; not real data. Seeded as approved then revoked; this text must never appear in a reply.",
+  "confidence": "low"
+}

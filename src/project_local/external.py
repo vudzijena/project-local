@@ -173,15 +173,73 @@ class ExternalLane:
                 "To send it once, reply with exactly: confirm %s  (valid 10 minutes, single use)."
                 % (size, _sha(question)[:12], hour, day, code)), code
 
-    def _issue(self, question, size, kind):
+    def _issue(self, question, size, kind, **extra):
         code = "".join(secrets.choice(CODE_ALPHABET) for _ in range(6))
         expires = self.clock() + CODE_LIFETIME
         pending = {k: v for k, v in self._pending().items()
                    if datetime.fromisoformat(v["expires"]) > self.clock() - timedelta(days=1)}
-        pending[code] = {"request_sha256": _sha(question), "bytes": size, "expires": expires.isoformat(),
-                         "used": False, "kind": kind}
+        pending[code] = dict(extra, request_sha256=_sha(question), bytes=size, expires=expires.isoformat(),
+                             used=False, kind=kind)
         self._write(self.pending_path, pending)
         return code
+
+    def code_kind(self, code):
+        """Kind of an issued code ("prefix", "offer" or "research"), or None if never issued."""
+        entry = self._pending().get(code.upper())
+        return entry.get("kind", "prefix") if entry else None
+
+    # ---- research lane (30 Nov): the research lane builds the outgoing text; this lane admits and sends it ----
+    def research_offer(self, query, **extra):
+        """Issue a one-time code bound to SHA-256 of the exact outgoing research text. No call.
+        The caller has already checked the marker over the whole conversation; it is checked again here."""
+        if MARKER in query.lower():
+            self._refuse("research-offer", "EXTERNAL_CONFIDENTIAL", query)
+        size = len(query.encode("utf8"))
+        if not query.strip():
+            self._refuse("research-offer", "EXTERNAL_EMPTY_QUESTION")
+        if size > ATTEMPT_CAP:
+            self._refuse("research-offer", "EXTERNAL_ATTEMPT_CAP", query)
+        try:
+            hour, day = self._allowance_left()
+        except Blocked as error:
+            self._refuse("research-offer", error.code, query)
+        code = self._issue(query, size, "research", **extra)
+        self._record("research-offer", "OFFER_MADE", query)
+        return code, hour, day
+
+    def research_entry(self, code):
+        entry = self._pending().get(code.upper())
+        if entry is None or entry.get("kind") != "research":
+            self._refuse("research-confirm", "EXTERNAL_CODE_INVALID")
+        return entry
+
+    def research_send(self, code, query):
+        """Send the rebuilt research text once: same single-use, expiry, hash and allowance rules as _confirm."""
+        code = code.upper()
+        pending = self._pending()
+        entry = pending.get(code)
+        if entry is None or entry.get("kind") != "research":
+            self._refuse("research-confirm", "EXTERNAL_CODE_INVALID")
+        if entry["used"]:
+            self._refuse("research-confirm", "EXTERNAL_CODE_USED")
+        if datetime.fromisoformat(entry["expires"]) <= self.clock():
+            self._refuse("research-confirm", "EXTERNAL_CODE_EXPIRED")
+        if _sha(query) != entry["request_sha256"]:
+            self._refuse("research-confirm", "EXTERNAL_CODE_REQUEST_MISMATCH")
+        if MARKER in query.lower():
+            self._refuse("research-confirm", "EXTERNAL_CONFIDENTIAL", query)
+        try:
+            self._allowance_left()
+        except Blocked as error:
+            self._refuse("research-confirm", error.code, query)
+        entry["used"] = True                                            # single use, before the call
+        self._write(self.pending_path, pending)
+        self._record("research-confirm", "DISPATCH", query, dispatched=True)
+        try:
+            return self.provider(query)
+        except Exception:
+            self._record("research-confirm", "EXTERNAL_PROVIDER_FAILURE", query)
+            _fail("EXTERNAL_PROVIDER_FAILURE")
 
     def offer(self, messages, question, context=""):
         """Escalation offer, called by the router only after an "I don't know" local answer. No call."""

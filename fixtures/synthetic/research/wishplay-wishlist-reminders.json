@@ -1,0 +1,28 @@
+{
+  "topic": "wishplay wishlist reminder timing",
+  "data_class": "fictional",
+  "researched_on": "2026-11-25",
+  "search_from": "2026-05-01",
+  "search_to": "2026-11-20",
+  "sources": [
+    {
+      "title": "Fictional Wishplay demo panel summary (invented for the Skarva demo)",
+      "source_date": "2026-11-15",
+      "accessed": "2026-11-25",
+      "passage": "In the invented demo panel, 18 of 30 fictional parents preferred a reminder 7 days before a birthday over 1 day before."
+    },
+    {
+      "title": "Fictional Wishplay demo app log summary (invented)",
+      "source_date": "2026-11-18",
+      "accessed": "2026-11-25",
+      "passage": "Invented log: reminders sent on weekend mornings were opened more often than weekday evening reminders."
+    }
+  ],
+  "findings": [
+    "WISHPLAY-DEMO-1: In the invented panel, most fictional parents preferred a wishlist reminder about 7 days before the birthday.",
+    "WISHPLAY-DEMO-2: Invented logs suggest weekend-morning reminders are opened more often than weekday-evening ones."
+  ],
+  "contradictions": "The two invented sources measure different things (stated preference vs opens).",
+  "limits": "Fictional demo record made for the Skarva Production demo. Not real Wishplay data, users or results. Small invented sample.",
+  "confidence": "low"
+}

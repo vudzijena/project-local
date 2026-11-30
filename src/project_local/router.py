@@ -21,6 +21,11 @@ Design (Discovery Task 4: simple deterministic rules can be enough; Design S1/S3
 - Model name (30 Nov, owner decision): only "skarva-v1" is accepted. The old name "skarva-meeting-v1" and any
   other name get "Blocked: MODEL_NAME_RETIRED ..." (HTTP 200) in EVERY lane, checked after permission and
   before routing, so nothing is classified, offered, confirmed or sent.
+- Research (30 Nov, owner decisions): the fixed phrase "research <topic>" (outer spaces trimmed, any case) goes to
+  lane RESEARCH, rule fixed-research-phrase, after the permission and model-name checks. The topic key is
+  normalised by research.topic_key (lowercase, inner spaces collapsed, one trailing full stop removed; exact
+  match only). Free text that only mentions research stays OPEN_LOCAL. Without a research lane plugged in the
+  reply is LANE_NOT_ENABLED_RESEARCH and nothing is read.
 - Anything the router cannot parse is delegated to the Bridge, so existing error behaviour is preserved.
 - The decision log is append-only and stores only lane, rule, SHA-256 and byte length of the request text,
   never the text itself.
@@ -34,12 +39,29 @@ from .app import Blocked
 from .anythingllm_bridge import Bridge, MODEL_ALIAS, meeting_text, model_refusal
 from .meeting_coordinator import permission, parse_json
 from .ordinary import calculate
+from .research import topic_key
 
 ARITHMETIC = re.compile(r"(?:calc\s+)?[0-9(.\-][0-9\s.+\-*/()%]*")
 CONFIRM_CODE = re.compile(r"confirm\s+[A-Za-z0-9]{6}", re.IGNORECASE)
 YES_CODE = re.compile(r"yes\s+([A-Za-z0-9]{6})", re.IGNORECASE)
 GOVERNED, EXTERNAL, ORDINARY, OPEN_LOCAL = "GOVERNED", "EXTERNAL", "ORDINARY", "OPEN_LOCAL"
+RESEARCH = "RESEARCH"
 ENABLED = frozenset({GOVERNED})
+RESEARCH_WORD = "research "
+
+
+def research_topic(text):
+    """Topic key for the fixed phrase "research <topic>" (30 Nov, owner decision), else None. Pure, no I/O.
+    Outer spaces trimmed, case ignored, topic normalised by research.topic_key (decision R9: exact key)."""
+    if not isinstance(text, str):
+        return None
+    lowered = text.strip(" ").lower()
+    if not lowered.startswith(RESEARCH_WORD):
+        return None
+    try:
+        return topic_key(lowered[len(RESEARCH_WORD):])
+    except Blocked:
+        return None
 
 
 def classify(text):
@@ -47,6 +69,8 @@ def classify(text):
     meeting = meeting_text(text)  # Exact command or one of the three fixed phrases (trim + any case).
     if meeting:
         return GOVERNED, meeting[0]
+    if research_topic(text) is not None:
+        return RESEARCH, "fixed-research-phrase"
     stripped = text.strip()
     if stripped.startswith("{"):
         try:
@@ -68,10 +92,11 @@ def classify(text):
 
 class RouterBridge:
     def __init__(self, coordinator, *, principal, response_mode=None, log_path=None, enabled=ENABLED, open_lane=None,
-                 external_lane=None):
+                 external_lane=None, research_lane=None):
         self.bridge = Bridge(coordinator, principal=principal, response_mode=response_mode)
         self.open_lane = open_lane  # OpenLocalLane, only when the owner has plugged it in.
         self.external_lane = external_lane  # ExternalLane (Development: in-process fake provider).
+        self.research_lane = research_lane  # ResearchLane (reuse always; offers only with its external lane).
         self.principal = principal
         self.response_mode = response_mode
         self.log_path = log_path
@@ -117,9 +142,28 @@ class RouterBridge:
                                                       "authority": "No approval or execution authority."}, stream)
         lane, rule = classify(text)
         escalation = EXTERNAL in self.enabled and self.external_lane is not None
-        if rule == "external-yes" and not (escalation and self.external_lane.has_code(YES_CODE.fullmatch(text.strip()).group(1))):
+        code = None
+        if rule in ("external-yes", "external-confirm"):
+            code = re.fullmatch(r"(?:yes|confirm)\s+([A-Za-z0-9]{6})", text.strip(), re.IGNORECASE).group(1)
+            if (escalation and RESEARCH in self.enabled and self.research_lane is not None
+                    and self.external_lane.code_kind(code) == "research"):
+                lane, rule = RESEARCH, "research-yes"   # a code issued by a research offer
+        if rule == "external-yes" and not (escalation and self.external_lane.has_code(code)):
             lane, rule = OPEN_LOCAL, "yes-without-issued-code"
         self._log(lane, rule, text)
+        if lane == RESEARCH and lane in self.enabled and self.research_lane is not None:
+            try:
+                if rule == "research-yes":
+                    answer, state = self.research_lane.confirm(code, payload["messages"], context)
+                else:
+                    answer, state = self.research_lane.handle(research_topic(text), payload["messages"], context)
+            except Blocked as error:
+                return self._reply("Blocked: " + error.code + ". Nothing sent; no automatic retry.",
+                                   {"status": "blocked", "reason": error.code, "lane": lane}, stream)
+            except Exception:
+                return self._reply("Blocked: RESEARCH_FAILURE. Nothing sent; no automatic retry.",
+                                   {"status": "blocked", "reason": "RESEARCH_FAILURE", "lane": lane}, stream)
+            return self._reply(answer, dict(state, lane=lane), stream)
         if lane in self.enabled and lane == GOVERNED:
             return self.bridge.handle(method, route, body)
         if lane in self.enabled and lane == ORDINARY:

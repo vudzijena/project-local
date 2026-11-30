@@ -1,0 +1,21 @@
+{
+  "topic": "beta",
+  "data_class": "fictional",
+  "researched_on": "2026-08-01",
+  "search_from": "2025-07-01",
+  "search_to": "2026-07-15",
+  "sources": [
+    {
+      "title": "Fictional Beta River survey",
+      "source_date": "2026-07-10",
+      "accessed": "2026-08-01",
+      "passage": "The Beta river ferry ran 14 crossings a day (fictional)."
+    }
+  ],
+  "findings": [
+    "BETA-FINDING-1: The Beta river ferry ran 14 crossings a day (fictional)."
+  ],
+  "contradictions": "",
+  "limits": "Fictional fixture for Skarva tests; invented names and numbers; not real data. Seeded as approved but past its review date.",
+  "confidence": "low"
+}

@@ -1,0 +1,21 @@
+{
+  "topic": "epsilon",
+  "data_class": "fictional",
+  "researched_on": "2026-11-05",
+  "search_from": "2025-11-01",
+  "search_to": "2026-11-01",
+  "sources": [
+    {
+      "title": "Fictional Epsilon guild minutes",
+      "source_date": "2026-10-30",
+      "accessed": "2026-11-05",
+      "passage": "The Epsilon guild drafted 5 rules (fictional)."
+    }
+  ],
+  "findings": [
+    "EPSILON-DRAFT-FINDING-1: The Epsilon guild drafted 5 rules (fictional)."
+  ],
+  "contradictions": "",
+  "limits": "Fictional fixture for Skarva tests; invented names and numbers; not real data. Seeded as a DRAFT only; never reused.",
+  "confidence": "low"
+}

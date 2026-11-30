@@ -1,0 +1,21 @@
+{
+  "topic": "zeta lantern yields",
+  "data_class": "fictional",
+  "researched_on": "2026-11-20",
+  "search_from": "2025-11-01",
+  "search_to": "2026-11-15",
+  "sources": [
+    {
+      "title": "Fictional Zeta lantern almanac",
+      "source_date": "2026-10-02",
+      "accessed": "2026-11-20",
+      "passage": "Zeta lanterns yield 12 glows per night (fictional)."
+    }
+  ],
+  "findings": [
+    "ZETA-FINDING-1: Zeta lanterns yield about 12 glows per night (fictional)."
+  ],
+  "contradictions": "",
+  "limits": "Fictional fixture for Skarva tests; invented names and numbers; not real data. Not seeded: used to try register-research and approve-research by hand.",
+  "confidence": "low"
+}

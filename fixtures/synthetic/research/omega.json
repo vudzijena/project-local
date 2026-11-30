@@ -1,0 +1,21 @@
+{
+  "topic": "omega",
+  "data_class": "fictional",
+  "researched_on": "2026-11-18",
+  "search_from": "2025-11-01",
+  "search_to": "2026-11-15",
+  "sources": [
+    {
+      "title": "Fictional Omega station notes",
+      "source_date": "2026-11-01",
+      "accessed": "2026-11-18",
+      "passage": "Omega station notes are marked confidential (fixture marker)."
+    }
+  ],
+  "findings": [
+    "OMEGA-FINDING-1: Omega station recorded 7 visitors (fictional)."
+  ],
+  "contradictions": "",
+  "limits": "Fictional fixture for Skarva tests; invented names and numbers; not real data. Contains the confidential marker on purpose: register-research must refuse it.",
+  "confidence": "low"
+}

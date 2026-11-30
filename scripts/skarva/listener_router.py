@@ -22,7 +22,14 @@ Differences from the earlier SIMULATED runner (listener.py):
 - counts model dispatches from the coordinator's own database events, not a fake counter
 - keeps its own state folder (state-local), so the earlier SIMULATED evidence is untouched
 
-Commands:  preflight | bootstrap | allow-alice | retry <revision> | review | approve <artifact> <source> <context> <expiry> | stats | decisions | grant-open <per_hour> <per_day> <expiry> | open-calls | renew-approvals <expiry> [revision] | revoke <revision> | abandon-stuck <revision> | grant-external <per_hour> <per_day> <expiry> | external-calls | guard-check | serve
+- research (30 Nov, owner decisions): owner-only commands on state-local/research.sqlite3 (separate file; the
+  meeting database is not changed): register-research, approve-research, renew-research, revoke-research,
+  review-research, research-records; seed-research-fixtures (Development/Testing only, empty state only).
+  "research <topic>" requests go to the research lane: approved fresh records are reused with no AI call in
+  every environment; stale/none offers need SKARVA_EXTERNAL=fake, otherwise "Research lane not enabled.
+  Nothing sent." See src/project_local/research.py.
+
+Commands:  preflight | bootstrap | allow-alice | retry <revision> | review | approve <artifact> <source> <context> <expiry> | stats | decisions | grant-open <per_hour> <per_day> <expiry> | open-calls | renew-approvals <expiry> [revision] | revoke <revision> | abandon-stuck <revision> | grant-external <per_hour> <per_day> <expiry> | external-calls | guard-check | register-research <file> | approve-research <id> <artifact_sha256> [review_by] | renew-research <id> [review_by] | revoke-research <id> | review-research <id> | research-records | seed-research-fixtures | serve
 """
 import json, sys, hashlib, time, os, socket, sqlite3
 from pathlib import Path
@@ -36,11 +43,22 @@ while not (ROOT / 'src' / 'project_local').is_dir():
 sys.path.insert(0, str(ROOT))
 from src.project_local import meeting_coordinator as c
 from src.project_local import meeting_local as ml
-from src.project_local.router import RouterBridge, GOVERNED, OPEN_LOCAL, ORDINARY, EXTERNAL
+from src.project_local.router import RouterBridge, GOVERNED, OPEN_LOCAL, ORDINARY, EXTERNAL, RESEARCH
 from src.project_local.external import ExternalLane, FakeProvider
 from src.project_local.open_local import OpenLocalLane
 from src.project_local.runner_limits import RunCap
 from src.project_local.runner_commands import renew_approvals, revoke_result, abandon_stuck
+from src.project_local.research import (ResearchStore, ResearchLane, register_research, approve_research, renew_research,
+                                        revoke_research, review_research, research_records, seed_fixtures)
+
+RESEARCH_COMMANDS = {
+    'register-research': ('register-research <file>', 1, 1, register_research),
+    'approve-research': ('approve-research <id> <artifact_sha256> [days 1-180 or YYYY-MM-DD; default 90]', 2, 3, approve_research),
+    'renew-research': ('renew-research <id> [days 1-180 or YYYY-MM-DD; default 90]', 1, 2, renew_research),
+    'revoke-research': ('revoke-research <id>', 1, 1, revoke_research),
+    'review-research': ('review-research <id>', 1, 1, review_research),
+    'research-records': ('research-records', 0, 0, research_records),
+}
 
 STATE = c.STATE
 EXTERNAL_FAKE = os.environ.get('SKARVA_EXTERNAL') == 'fake'   # Development only; off by default
@@ -76,6 +94,14 @@ def dispatches():
         return db.execute("select count(*) from events where kind='application_dispatch_boundary'").fetchone()[0]
     finally:
         db.close()
+
+
+def research_counts():
+    """Record count per state in research.sqlite3 (read only; {} if the file does not exist yet)."""
+    counts = {}
+    for record in ResearchStore(STATE).records():
+        counts[record['status']] = counts.get(record['status'], 0) + 1
+    return counts
 
 
 def coordinator():
@@ -145,6 +171,24 @@ def control(action, args):
         if len(args) != 1:
             raise SystemExit('abandon-stuck <revision>')
         return abandon_stuck(coordinator(), 'alice', c.intent_identity('alice', 'planning', int(args[0])))
+    if action == 'seed-research-fixtures':
+        # Development/Testing only: loads the fictional fixtures into an EMPTY research.sqlite3.
+        if ROOT.name not in ('Project-Local-dev', 'Project-Local-test'):
+            return {'status': 'refused', 'reason': 'SEED_DEVELOPMENT_OR_TESTING_ONLY', 'changed': False}
+        try:
+            return seed_fixtures(ResearchStore(STATE), read('principal.json', 'DENIED'), ROOT / 'fixtures' / 'synthetic' / 'research')
+        except c.Blocked as error:
+            return {'status': 'refused', 'reason': error.code, 'detail': getattr(error, 'detail', '') or error.code, 'changed': False}
+    if action in RESEARCH_COMMANDS:
+        # Owner-only research commands (research.sqlite3, separate from the meeting database). The actor is the
+        # configured principal, checked first; a refusal prints its code and detail, no traceback, no change.
+        usage, low, high, run = RESEARCH_COMMANDS[action]
+        if not low <= len(args) <= high:
+            raise SystemExit(usage)
+        try:
+            return run(ResearchStore(STATE), read('principal.json', 'DENIED'), *args)
+        except c.Blocked as error:
+            return {'status': 'refused', 'reason': error.code, 'detail': getattr(error, 'detail', '') or error.code, 'changed': False}
     if action == 'grant-open':
         if len(args) != 3:
             raise SystemExit('grant-open <per_hour> <per_day> <expiry ISO with timezone>')
@@ -173,7 +217,7 @@ def control(action, args):
         p = STATE / 'router-decisions.jsonl'
         return [json.loads(line) for line in p.read_text(encoding='utf8').splitlines()] if p.exists() else []
     if action == 'stats':
-        return {'model_dispatches': dispatches(), 'open_local_calls': sum(1 for x in OpenLocalLane(STATE).calls() if x.get('dispatched')), 'external_fake_calls': ExternalLane(STATE, provider=FAKE_PROVIDER).dispatched(), 'external_enabled': EXTERNAL_FAKE, 'requests': read('requests.json', []), 'principal': read('principal.json', None)}
+        return {'model_dispatches': dispatches(), 'open_local_calls': sum(1 for x in OpenLocalLane(STATE).calls() if x.get('dispatched')), 'external_fake_calls': ExternalLane(STATE, provider=FAKE_PROVIDER).dispatched(), 'external_enabled': EXTERNAL_FAKE, 'research_records': research_counts(), 'requests': read('requests.json', []), 'principal': read('principal.json', None)}
     raise SystemExit('CONTROL_ACTION_REJECTED')
 
 
@@ -207,10 +251,11 @@ class Handler(BaseHTTPRequestHandler):
             body = self.rfile.read(n)
         except c.Blocked:
             body = b''   # the bridge repeats the permission check first; no body or task read
+        external = ExternalLane(STATE, provider=FAKE_PROVIDER) if EXTERNAL_FAKE else None
         status, kind, data = RouterBridge(app, principal=principal, response_mode=self.response_mode, log_path=STATE / 'router-decisions.jsonl',
-                                          enabled={GOVERNED, ORDINARY, OPEN_LOCAL} | ({EXTERNAL} if EXTERNAL_FAKE else set()),
-                                          open_lane=OpenLocalLane(STATE),
-                                          external_lane=ExternalLane(STATE, provider=FAKE_PROVIDER) if EXTERNAL_FAKE else None).handle('POST', self.path, body)
+                                          enabled={GOVERNED, ORDINARY, OPEN_LOCAL, RESEARCH} | ({EXTERNAL} if EXTERNAL_FAKE else set()),
+                                          open_lane=OpenLocalLane(STATE), external_lane=external,
+                                          research_lane=ResearchLane(ResearchStore(STATE), external_lane=external)).handle('POST', self.path, body)
         requests.append({'principal': principal, 'source_reads': app.source_reads, 'dispatches_before': before,
                          'dispatches_after': dispatches(), 'seconds': round(time.monotonic() - started, 1),
                          'response_sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data), 'status': status})

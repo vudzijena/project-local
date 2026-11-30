@@ -1,0 +1,21 @@
+{
+  "topic": "cognitive decline screening",
+  "data_class": "fictional",
+  "researched_on": "2026-11-12",
+  "search_from": "2025-11-01",
+  "search_to": "2026-11-01",
+  "sources": [
+    {
+      "title": "Fictional Northvale clinic newsletter",
+      "source_date": "2026-10-15",
+      "accessed": "2026-11-12",
+      "passage": "The fictional Northvale clinic used a 10-minute screening checklist."
+    }
+  ],
+  "findings": [
+    "CDS-FINDING-1: The fictional Northvale clinic used a 10-minute screening checklist."
+  ],
+  "contradictions": "",
+  "limits": "Fictional fixture for Skarva tests; invented names and numbers; not real data. No real patient or clinical data; used to show that 'cognitive decline tests' does not match.",
+  "confidence": "low"
+}
