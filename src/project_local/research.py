@@ -515,8 +515,10 @@ class ResearchLane:
                                                                               _day(record["review_by"]))]
         return "\n".join(lines)
 
-    def handle(self, key, messages, context=""):
-        """Returns (reply text, state). Reads research.sqlite3 only; never writes it."""
+    def handle(self, key, messages, context="", setting="ask_first"):
+        """Returns (reply text, state). Approved fresh records are reused first in every setting.
+        Routing policy (1 Dec): local_only -> no offer, nothing sent; ask_first -> offer with a code (unchanged);
+        external -> send the same fixed text once with no code and save a DRAFT (only then is the file written)."""
         record = self.store.approved(key)
         if self.reusable(record):
             return self._reuse_text(record), {"status": "reused", "record_id": record["id"], "ai_calls": 0,
@@ -532,6 +534,9 @@ class ResearchLane:
         if _contains_marker(messages, context):                       # before any offer, allowance or code
             return (header + "\n\nBlocked: EXTERNAL_CONFIDENTIAL. No offer made; nothing sent.",
                     {"status": "blocked", "outcome": outcome, "reason": "EXTERNAL_CONFIDENTIAL"})
+        if setting == "local_only":
+            return (header + "\n\nNot offered: the routing policy for research is local_only. Nothing sent.",
+                    {"status": "local_only", "outcome": outcome, "reason": "ROUTING_POLICY_LOCAL_ONLY"})
         if self.external is None:
             return header + "\n\n" + NOT_ENABLED, {"status": "not_enabled", "outcome": outcome,
                                                    "reason": "RESEARCH_LANE_NOT_ENABLED"}
@@ -542,6 +547,9 @@ class ResearchLane:
         except Blocked as error:
             return (header + "\n\nBlocked: " + error.code + ". No offer made; nothing sent.",
                     {"status": "blocked", "outcome": outcome, "reason": error.code})
+        if setting == "external":                                      # owner policy: no code, one call
+            text, state = self._send_and_save(code, key, query, record["id"] if stale else None, cutoff)
+            return header + "\n\nSent once to the EXTERNAL provider (routing policy: external).\n\n" + text, state
         ask = ("To research only what changed on %s since %s, reply with exactly this line (valid 10 minutes, single use):"
                % (key, cutoff) if stale else
                "To ask for new research once, reply with exactly this line (valid 10 minutes, single use):")
@@ -582,6 +590,9 @@ class ResearchLane:
             query = update_query(key, cutoff)
         else:
             cutoff, query = None, new_query(key)
+        return self._send_and_save(code, key, query, previous_id, cutoff)
+
+    def _send_and_save(self, code, key, query, previous_id, cutoff):
         answer = self.external.research_send(code, query)          # exactly one call, single-use code
         today = self.store.clock().date().isoformat()
         content = {"topic_key": key, "topic_text": key, "data_class": "fake-external", "researched_on": today,

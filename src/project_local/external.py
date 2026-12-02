@@ -19,6 +19,10 @@ Order for every external request, fixed (expected-outcomes-item7.md):
    local answer only triggers the OFFER; the owner's code, the marker check and the allowance admit.
 - The allowance comes only from the owner command (grant); the chat cannot grant or widen it.
 - Logs store reason codes, SHA-256 and byte lengths only, never text.
+5. Routing policy (1 Dec, routing_policy.py): when the owner's file says "external" for a task, the router calls
+   send_direct(): same order (marker in all messages and context first, then cap, then allowance), then ONE call
+   with ONLY the typed request text. No code. Offers record the task they were made for (code_task), so the router
+   can refuse a "yes <code>" if the owner has since set that task to local_only.
 Contract values (proposed by Chat 5 on 23 Nov; MASTER/Chat 2 may change): marker "confidential",
 per-attempt cap 6000 bytes, code 6 characters, valid 10 minutes.
 """
@@ -183,6 +187,13 @@ class ExternalLane:
         self._write(self.pending_path, pending)
         return code
 
+    def code_task(self, code):
+        """Task an issued code was made for (routing policy), or None if never issued. Older codes: general_question."""
+        entry = self._pending().get(code.upper())
+        if entry is None:
+            return None
+        return entry.get("task") or ("research" if entry.get("kind") == "research" else "general_question")
+
     def code_kind(self, code):
         """Kind of an issued code ("prefix", "offer" or "research"), or None if never issued."""
         entry = self._pending().get(code.upper())
@@ -241,7 +252,7 @@ class ExternalLane:
             self._record("research-confirm", "EXTERNAL_PROVIDER_FAILURE", query)
             _fail("EXTERNAL_PROVIDER_FAILURE")
 
-    def offer(self, messages, question, context=""):
+    def offer(self, messages, question, context="", task="general_question"):
         """Escalation offer, called by the router only after an "I don't know" local answer. No call."""
         question = question.strip()
         if contains_marker(messages, context):                       # 1. before anything else
@@ -255,7 +266,7 @@ class ExternalLane:
             hour, day = self._allowance_left()
         except Blocked as error:
             self._refuse("offer", error.code, question)
-        code = self._issue(question, size, "offer")
+        code = self._issue(question, size, "offer", task=task)
         self._record("offer", "OFFER_MADE", question)
         return ("Skarva can ask the EXTERNAL provider instead (FAKE in Development). Nothing has been sent.\n"
                 "Marker check passed (fixture rule only, not a privacy guarantee).\n"
@@ -268,6 +279,28 @@ class ExternalLane:
                 "\n"
                 "Any other reply sends nothing."
                 % (size, _sha(question)[:12], hour, day, code)), code
+
+    def send_direct(self, messages, question, context="", task="general_question"):
+        """Routing policy "external" (1 Dec): send ONLY the typed request text once, no code. Same admission order
+        as every other path: marker in all messages and context, cap, allowance. Unit used before the call."""
+        question = question.strip()
+        if contains_marker(messages, context):                       # 1. before anything else
+            self._refuse("direct", "EXTERNAL_CONFIDENTIAL", question)
+        if not question:
+            self._refuse("direct", "EXTERNAL_EMPTY_QUESTION")
+        if len(question.encode("utf8")) > ATTEMPT_CAP:
+            self._refuse("direct", "EXTERNAL_ATTEMPT_CAP", question)
+        try:
+            self._allowance_left()
+        except Blocked as error:
+            self._refuse("direct", error.code, question)
+        self._record("direct-" + task, "DISPATCH", question, dispatched=True)
+        try:
+            answer = self.provider(question)
+        except Exception:
+            self._record("direct-" + task, "EXTERNAL_PROVIDER_FAILURE", question)
+            _fail("EXTERNAL_PROVIDER_FAILURE")
+        return LABEL + answer
 
     @staticmethod
     def _original_question(messages, kind):

@@ -29,7 +29,12 @@ Differences from the earlier SIMULATED runner (listener.py):
   every environment; stale/none offers need SKARVA_EXTERNAL=fake, otherwise "Research lane not enabled.
   Nothing sent." See src/project_local/research.py.
 
-Commands:  preflight | bootstrap | allow-alice | retry <revision> | review | approve <artifact> <source> <context> <expiry> | stats | decisions | grant-open <per_hour> <per_day> <expiry> | open-calls | renew-approvals <expiry> [revision] | revoke <revision> | abandon-stuck <revision> | grant-external <per_hour> <per_day> <expiry> | external-calls | guard-check | register-research <file> | approve-research <id> <artifact_sha256> [review_by] | renew-research <id> [review_by] | revoke-research <id> | review-research <id> | research-records | seed-research-fixtures | serve
+- routing policy (1 Dec, David's task): state-local/routing-policy.json, edited by the owner by hand, is read on
+  EVERY request (an edit applies to the next request, no restart). Keys summary, math, general_question,
+  research; settings local_only | ask_first | external. Missing or broken file = local_only for everything.
+  `policy` prints what is in force and why; `stats` shows it too. See src/project_local/routing_policy.py.
+
+Commands:  policy | preflight | bootstrap | allow-alice | retry <revision> | review | approve <artifact> <source> <context> <expiry> | stats | decisions | grant-open <per_hour> <per_day> <expiry> | open-calls | renew-approvals <expiry> [revision] | revoke <revision> | abandon-stuck <revision> | grant-external <per_hour> <per_day> <expiry> | external-calls | guard-check | register-research <file> | approve-research <id> <artifact_sha256> [review_by] | renew-research <id> [review_by] | revoke-research <id> | review-research <id> | research-records | seed-research-fixtures | serve
 """
 import json, sys, hashlib, time, os, socket, sqlite3
 from pathlib import Path
@@ -47,6 +52,7 @@ from src.project_local.router import RouterBridge, GOVERNED, OPEN_LOCAL, ORDINAR
 from src.project_local.external import ExternalLane, FakeProvider
 from src.project_local.open_local import OpenLocalLane
 from src.project_local.runner_limits import RunCap
+from src.project_local.routing_policy import load_policy, FILE_NAME as POLICY_FILE
 from src.project_local.runner_commands import renew_approvals, revoke_result, abandon_stuck
 from src.project_local.research import (ResearchStore, ResearchLane, register_research, approve_research, renew_research,
                                         revoke_research, review_research, research_records, seed_fixtures)
@@ -213,11 +219,17 @@ def control(action, args):
             except OSError as error:
                 results['%s:%d' % (host, port)] = 'OSError (guard did not stop it): %s' % error
         return {'allowed_only': '127.0.0.1:11434', 'checks': results}
+    if action == 'policy':
+        policy, status = load_policy(STATE)
+        return {'file': str(STATE / POLICY_FILE), 'status': status, 'in_force': policy,
+                'external_enabled_in_this_window': EXTERNAL_FAKE,
+                'note': 'Confidential marker keeps any request local. Without SKARVA_EXTERNAL=fake in the runner window, external acts as local_only.'}
     if action == 'decisions':
         p = STATE / 'router-decisions.jsonl'
         return [json.loads(line) for line in p.read_text(encoding='utf8').splitlines()] if p.exists() else []
     if action == 'stats':
-        return {'model_dispatches': dispatches(), 'open_local_calls': sum(1 for x in OpenLocalLane(STATE).calls() if x.get('dispatched')), 'external_fake_calls': ExternalLane(STATE, provider=FAKE_PROVIDER).dispatched(), 'external_enabled': EXTERNAL_FAKE, 'research_records': research_counts(), 'requests': read('requests.json', []), 'principal': read('principal.json', None)}
+        policy, status = load_policy(STATE)
+        return {'routing_policy': dict(policy, status=status), 'model_dispatches': dispatches(), 'open_local_calls': sum(1 for x in OpenLocalLane(STATE).calls() if x.get('dispatched')), 'external_fake_calls': ExternalLane(STATE, provider=FAKE_PROVIDER).dispatched(), 'external_enabled': EXTERNAL_FAKE, 'research_records': research_counts(), 'requests': read('requests.json', []), 'principal': read('principal.json', None)}
     raise SystemExit('CONTROL_ACTION_REJECTED')
 
 
@@ -252,10 +264,12 @@ class Handler(BaseHTTPRequestHandler):
         except c.Blocked:
             body = b''   # the bridge repeats the permission check first; no body or task read
         external = ExternalLane(STATE, provider=FAKE_PROVIDER) if EXTERNAL_FAKE else None
+        policy, _policy_status = load_policy(STATE)   # read on every request; missing/broken -> all local_only
         status, kind, data = RouterBridge(app, principal=principal, response_mode=self.response_mode, log_path=STATE / 'router-decisions.jsonl',
                                           enabled={GOVERNED, ORDINARY, OPEN_LOCAL, RESEARCH} | ({EXTERNAL} if EXTERNAL_FAKE else set()),
                                           open_lane=OpenLocalLane(STATE), external_lane=external,
-                                          research_lane=ResearchLane(ResearchStore(STATE), external_lane=external)).handle('POST', self.path, body)
+                                          research_lane=ResearchLane(ResearchStore(STATE), external_lane=external),
+                                          policy=policy).handle('POST', self.path, body)
         requests.append({'principal': principal, 'source_reads': app.source_reads, 'dispatches_before': before,
                          'dispatches_after': dispatches(), 'seconds': round(time.monotonic() - started, 1),
                          'response_sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data), 'status': status})
@@ -285,6 +299,8 @@ def serve():
     server = HTTPServer(('127.0.0.1', port), Handler)
     print('LISTENING on 127.0.0.1:%d  (state: %s). Leave this window open; Ctrl+C stops Skarva.' % (port, STATE), flush=True)
     print('External lane: %s' % ('ENABLED with in-process FAKE provider (Development)' if EXTERNAL_FAKE else 'off'), flush=True)
+    policy, status = load_policy(STATE)
+    print('Routing policy: %s %s (read again on every request)' % (status, json.dumps(policy, sort_keys=True)), flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -77,7 +77,9 @@ class RouterTests(unittest.TestCase):
         self.send("research Zebra Topic")
         raw = self.log.read_text(encoding="utf8")
         self.assertNotIn("zebra", raw.lower())
-        self.assertEqual(set(self.decisions()[0]), {"time", "lane", "rule", "sha256", "bytes"})
+        # 1 Dec: routing policy adds task, setting and why (fixed short codes, never request text).
+        self.assertEqual(set(self.decisions()[0]), {"time", "lane", "rule", "sha256", "bytes", "task", "setting", "why"})
+        self.assertEqual((self.decisions()[0]["task"], self.decisions()[0]["setting"]), ("research", "ask_first"))
 
 
 if __name__ == "__main__":
