@@ -1,89 +1,93 @@
 # How Skarva works
 
-Last updated: 26 Nov 2026. Written from the code on branch `skarva-dev`. Anything not confirmed in the code is marked INFERENCE; owner-run observations are marked VERIFIED.
+Last updated: 2 Dec 2026 (Production commit `0ed7b61`, tag `demo-2026-12-02-public-prompt`). Written from the code. Owner-run observations are marked VERIFIED; anything not tested is marked INFERENCE.
 
 ## Purpose
 
-Organisations often send every job to the same expensive, remote AI. They do this even when the work has already been done, when normal software could do it, or when privacy rules say the data should not leave. Skarva lets a person ask for work in one familiar chat window without choosing a model. It first checks permission. Then it picks the simplest suitable route: reuse approved work, normal code, or the local AI. It records how each request was handled.
+Organisations often send every job to the same expensive, remote AI. They do this even when the work has already been done, when normal software could do it, or when privacy rules say the data should not leave. Skarva lets a person ask for work in one familiar chat window without choosing a model. It first checks permission and confidentiality. Then it picks the cheapest suitable route: reuse approved work, normal code, the local AI, and only when allowed, outside AI. It records how each request was handled, without storing the text.
 
 ## The layers
 
 ```
-AnythingLLM (front end: the chat window the person uses)
+AnythingLLM (front end: the chat window)
+   |  workspace "My Workspace"     -> model skarva-v1     (confidential)
+   |  workspace "Public research"  -> model skarva-public (public, if nothing else blocks)
    |  sends each message to http://host.docker.internal:39271/v1
    v
-Skarva runner (back end: listener_router.py)
-   |  1. checks permission (only the configured user "alice" is allowed)
+Skarva runner (listener_router.py)
+   |  1. permission: only the configured user "alice"
+   |  2. confidentiality class (confidentiality.py, fixed rules, no AI)
+   |  3. routing policy (routing-policy.json, owner-edited)
    v
-Router (orchestration: router.py, fixed rules, no AI)
-   |  2. picks a lane and writes one line to the decision log
+Router (router.py, fixed rules, no AI): picks a lane, writes one log line
+   - Meeting     "summarise meeting planning" or "meeting planning revision 1" -> approved reuse, else local Qwen draft
+   - Research    "research <topic>"                                            -> approved record reused, no AI call
+   - Calculator  plain arithmetic, e.g. "2+3"                                  -> normal code, no AI
+   - Local Qwen  everything else                                               -> local AI, labelled UNCHECKED
+   - Outside AI  only Public requests the policy allows                        -> FAKE provider in Development/Testing; OFF in Production
    v
-Lanes
-   - Meeting      exact "meeting <name> revision <n>"   -> local Qwen draft, then owner approval and reuse
-   - Calculator   plain arithmetic, e.g. "calc 2+2*3"   -> normal code, no AI
-   - Local Qwen   everything else                       -> local AI, answer labelled UNCHECKED
-   - External     starts with "external:"               -> NOT BUILT: refused, no AI call
-   |
-   v
-Ollama + Qwen 2.5 3B (AI model, on this computer, 127.0.0.1:11434)
+Ollama + Qwen 2.5 3B (on this computer, 127.0.0.1:11434)
 ```
 
-The runner refuses to connect anywhere except Ollama on this computer. This guard sits inside the Skarva program. It is not a firewall.
+The runner refuses to connect anywhere except Ollama on this computer. This guard is inside the Skarva program; it is not a firewall.
 
-## What happens to one message
+## The order of checks (cheapest first)
 
-Every message follows the same first steps. AnythingLLM sends it to the runner. The runner checks that the configured user is allowed before it reads the message. The router then looks at the last message only and picks a lane using fixed rules, in this order: meeting, external, calculator, local Qwen.
-
-**"calc 2+2*3" (calculator lane).** The rule "arithmetic" matches. Python's own expression reader works out the answer. The reply is `CALCULATED (ordinary code, no AI): 2+2*3 = 8`. No AI is used, and neither AI call counter changes. Anything that is not plain arithmetic is refused with a reason, for example `CALC_DIVISION_BY_ZERO` or `CALC_LOOKS_LIKE_A_DATE`.
-
-**"What is the capital of France?" (local Qwen lane).** No other rule matches, so the rule "default-open-local" applies. Skarva first checks the owner's allowance (calls per hour, per day, and an end date). It also checks that the question plus any document fits in the model's window, and refuses rather than cutting the text. It then makes one call to Qwen. The answer comes back starting with `UNCHECKED LOCAL ANSWER (local Qwen 2.5 3B; not verified, may be wrong)`. Qwen is told to say "I don't know" when unsure. When it does, Skarva adds a note that checked or outside answers are not enabled yet. `open_local_calls` goes up by one.
-
-**"meeting planning revision 1" (meeting lane).** The rule "exact-meeting-command" matches. "planning" is a fictional set of meeting notes registered at setup. On the first request, Qwen pulls five facts from the notes. Skarva checks that each fact is an exact quote from the notes, then stores the result as a draft. `model_dispatches` goes up by one. The owner then reads the draft (`review`) and approves those exact bytes (`approve`), with an end date. After that, the same message returns the stored, approved result with no new AI call, so `model_dispatches` does not change.
-
-**"external: ..." (external lane).** The reply is `Blocked: LANE_NOT_ENABLED_EXTERNAL. No model call made; this lane is not enabled yet.`
-
-## How to prove each part
-
-Run these in a second PowerShell window, in the environment's folder. The runner stays open in the first window.
-
-| What to prove | How |
-|---|---|
-| Which lane and rule each message took, without storing the text | `python scripts\skarva\listener_router.py decisions`. Each line holds time, lane, rule, a fingerprint (SHA-256) and the length. The message text is never stored. |
-| Whether AI was used | `python scripts\skarva\listener_router.py stats` before and after a message. `model_dispatches` counts meeting-lane AI calls and `open_local_calls` counts local Qwen calls. A calculation or an approved reuse leaves both unchanged. |
-| Local Qwen call details | `python scripts\skarva\listener_router.py open-calls` shows time, length, seconds and outcome, with no text. |
-| Permission is checked before anything is read | The first entry in `stats` shows principal `bob`, `source_reads` 0. Live: in a fresh state a message as bob is refused; after `allow-alice` it works. |
-| AnythingLLM really depends on Skarva | Press Ctrl+C in the runner window, then send a message in AnythingLLM. VERIFIED 17 Nov (owner screenshot): with the runner not serving, every AnythingLLM message showed "Could not respond to message. Connection error." Restart Skarva and it works again. |
-| The address AnythingLLM uses | In AnythingLLM, open the LLM settings. VERIFIED 19 Nov (owner screenshots): Generic OpenAI, base URL `http://host.docker.internal:39271/v1`, model `skarva-meeting-v1`, context window 4096, max tokens 768. In the code, the runner listens only on `127.0.0.1:39271`. |
+1. **Permission.** The configured user must be allowed before anything is read.
+2. **Confidentiality class.** Every request is **confidential by default**. It is public only if all of these hold:
+   - the model name is `skarva-public` (the Public research workspace);
+   - any system message is exactly the owner-approved prompt (`approve-public-prompt`), so pinned documents or extra context make it confidential;
+   - the whole conversation passes the tripwire: no words such as confidential, private, patient, resident or "do not share"; no name from the fictional roster; no phone, email, date-of-birth or health-card pattern.
+   The tripwire can only block, never allow. Any error means confidential.
+3. **Routing policy.** One setting per task (summary, math, general question, research): `local_only`, `ask_first` (offer outside AI with a one-time owner code) or `external`. Confidential forces `local_only`. A missing or broken file means `local_only` for everything. `external` without a code works only with the fake provider; a real provider always needs the owner code.
+4. **Reuse before AI.** Approved meeting results and approved research records are returned with no AI call.
+5. **Normal code** (calculator) before AI.
+6. **Local Qwen**, with an owner allowance (calls per hour and per day).
+7. **Outside AI** only when all the above allow it, within an hourly and daily allowance and a 6,000-byte cap. Only the single question is sent.
 
 ## What is reused and what never is
 
-- **Meeting results** are reused only after the owner has approved the exact result, and only until the approval ends. `renew-approvals` extends an approval by up to 7 days for the same result bytes. `revoke` stops reuse for good. After that, only a new revision can produce a new result.
-- **Local Qwen answers** are never reused. Every question makes a new call, and every answer is labelled UNCHECKED.
-- **Calculations** are worked out fresh each time. No AI is involved, so there is nothing to reuse.
+- **Meeting results:** reused only after the owner approves the exact result, until the approval ends (renew up to 7 days at a time). `revoke` stops reuse for good.
+- **Research records:** reused only when approved and before their review date (default 90 days, maximum 180). A stale record is never shown; it triggers an update offer. Revoked records are never shown or renewed. New research from outside AI is saved as a draft and reused only after owner approval.
+- **Local Qwen answers:** never reused; every answer is labelled UNCHECKED.
+- **Calculations:** worked out fresh; no AI involved.
+
+## How to prove each part
+
+Run in a second PowerShell window, in the environment's folder, as `python scripts\skarva\listener_router.py <command>`.
+
+| What to prove | How |
+|---|---|
+| Lane, class and rule for each message, without the text | `decisions`: time, lane, rule, task, setting, class, rule codes, SHA-256 and length. System messages: only their SHA-256 and length. |
+| Whether AI was used | `stats` before and after: `model_dispatches` (meeting AI), `open_local_calls` (Qwen), `external_fake_calls` (outside, fake). |
+| The policy in force | `policy` |
+| Research records | `research-records`, `review-research <id>` |
+| Outside calls | `external-calls` (hashes and sizes only) |
+| AnythingLLM depends on Skarva | Stop the runner: AnythingLLM shows "Connection error" (VERIFIED 17 Nov). |
+| AnythingLLM's own helpers are local | Settings: embedder = AnythingLLM Embedder, vector database = LanceDB, transcription = built-in Whisper, telemetry off, agent web search and scraping off (VERIFIED 2 Dec, screenshots in `evidence\`). |
 
 ## Starting Skarva and the main owner commands
 
-- Start (Window 1, keep it open): `powershell -ExecutionPolicy Bypass -File scripts\skarva\start-skarva.ps1`. Add `-Port 39273` in Development or `-Port 39272` in Testing. It stops if Ollama is not running, if the port is already in use, or if the Qwen model is not the pinned one.
-- `preflight`: checks Ollama, the model and its fingerprint.
-- `bootstrap`: one-time setup. Registers the fictional meeting notes and approves the workflow.
-- `allow-alice`: switches the configured user from the refused test user "bob" to "alice". This can be done once.
-- `grant-open <per_hour> <per_day> <end date>`: sets the local Qwen allowance.
-- `review` and `approve ...`: the owner reads and approves a meeting draft.
-- `renew-approvals <end date>` and `revoke <revision>`: extend or end meeting reuse.
-- `stats`, `decisions` and `open-calls`: the proof commands above.
-
-Each one is run as `python scripts\skarva\listener_router.py <command>`.
+- **Start** (Window 1, keep open): `powershell -ExecutionPolicy Bypass -File scripts\skarva\start-skarva.ps1` (add `-Port 39273` in Development, `-Port 39272` in Testing). It stops if Ollama is not running, the port is in use, or the model is not the pinned one.
+- **Start guard:** `SKARVA_EXTERNAL=fake` is accepted only in the Development and Testing folders. In Production the runner refuses to start (VERIFIED 2 Dec). **Always start Production in a fresh PowerShell window.**
+- Setup: `preflight`, `bootstrap`, `allow-alice`.
+- Allowances: `grant-open <per_hour> <per_day> <end>`, `grant-external <per_hour> <per_day> <end>`.
+- Meetings: `review`, `approve ...`, `renew-approvals <end> [revision]`, `revoke <revision>`, `abandon-stuck <revision>` (closes an unfinished attempt after a stop).
+- Research: `register-research <file>`, `approve-research <id> <hash> [review date]`, `renew-research`, `revoke-research`. (`seed-research-fixtures` is Development/Testing only.)
+- Confidentiality: `approve-public-prompt <file>`, `revoke-public-prompt`.
+- Proof: `stats`, `decisions`, `open-calls`, `external-calls`, `policy`.
 
 ## Environments
 
-There are three copies of Skarva: Development (port 39273), Testing (port 39272) and Production (port 39271, the only one connected to AnythingLLM). Each has its own state. A change moves only one way, Development to Testing to Production, after the tests pass, and can be rolled back. Details are in `docs/environments.md`.
+Development (port 39273), Testing (39272) and Production (39271, the only one connected to AnythingLLM). Each has its own state. Changes move one way, Development to Testing to Production, after tests pass, with a tag at each Production change. Details: `docs/environments.md`.
 
 ## Honest limits
 
-- People must type exactly `meeting <name> revision <n>` or start with `external:`. Planned fix: a meeting shortcut in AnythingLLM, and Skarva offering outside AI when Qwen says "I don't know" (after a confidentiality check).
-- There is one configured user, with no real logins. AnythingLLM's own users are not checked by Skarva.
-- Documents must be about one page or less (4,096-token window) and pinned in AnythingLLM first. Longer ones are refused, not cut.
-- The external (OpenAI) route is not built. A fake-provider version exists only on a separate Development branch.
-- Synthetic (fictional) data only.
-- There is no privacy-isolation claim. AnythingLLM keeps its own copy of the chat history, which Skarva cannot revoke. The three environments share one Ollama.
-- The local answers have not been quality-checked.
+- Outside AI is **off in Production**. Real OpenAI is not connected; it waits for the supervisor's key and a Testing check with the owner code.
+- Confidentiality is a rule-based check on fictional data. It over-blocks by design (for example any full date). It is not proof of privacy, and names in an unknown spelling are not caught.
+- **Do not use the browser microphone in AnythingLLM:** "System native" speech-to-text in Chrome sends audio to Google.
+- One configured user, no real logins. AnythingLLM keeps its own chat history, which Skarva cannot revoke.
+- Documents must be about one page or less (4,096-token window). Longer ones are refused, not cut.
+- Stopping during a Qwen call: Ctrl+C waits for Qwen to finish (about 23 s, INFERENCE); AnythingLLM's Stop button is not detected. Nothing is stored for a stopped request; the owner clears it with `abandon-stuck`.
+- Research topics match exactly (no fuzzy search), by design.
+- Synthetic (fictional) data only. The three environments share one Ollama.

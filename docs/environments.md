@@ -1,6 +1,6 @@
 # Skarva environments, promotion and rollback
 
-Established 17 November 2026 by the project owner (supervisor Task 3). Evidence labels:
+Established 17 November 2026 by the project owner (supervisor Task 3). Last updated 2 December 2026. Evidence labels:
 VERIFIED = owner-run output; INFERENCE = not yet tested.
 
 > **Correction, 25 November 2026 (owner).** The environment called "Demo" below and in earlier records is
@@ -37,6 +37,37 @@ No privacy-isolation claim is made for any environment.
 - Code: `git reset --hard <previous tag>` in the environment being rolled back (owner-run, after checking with the auditor), then re-run tests and compare fingerprints. Roll back Testing the same way if it holds the same change.
 - Runner files under `.local` (not in Git): restore from `C:\skarva-baseline\evidence-qwen\` backups and compare fingerprints.
 - Runtime state (`state-local`, AnythingLLM storage) is NOT covered by Git rollback. Full-state restore remains an open item.
+
+> **Rule added 2 December 2026 (owner).** Always start Production in a **new** PowerShell window. On 2 Dec Production was
+> started by mistake in a window that still had `SKARVA_EXTERNAL=fake` from Development (the fake provider is in-process;
+> nothing left the computer). Since commit `b0f4d8a` the runner refuses to start with that setting outside the Development
+> and Testing folders (`EXTERNAL_FAKE_DEVELOPMENT_OR_TESTING_ONLY`), VERIFIED live in Production on 2 Dec.
+
+## Record of promotions to Production, 19 Nov to 2 Dec 2026 (VERIFIED)
+
+Times are UTC, from the Git reflog. Every promotion was a fast-forward, with the runner test suite passing in Testing and Production before the tag.
+
+| Date (UTC) | Production commit | Tag | Change | Tests in Production |
+|---|---|---|---|---|
+| 20 Nov 02:31 | `d64665b` | `demo-2026-11-19-batch` | Batch of runner fixes (promoted from Development before Testing existed) | not recorded here |
+| 20 Nov 02:52 | `1b4c896` | `demo-2026-11-19-revoke` | `renew-approvals`, `revoke`; acceptance test 2 met in Development (revision 2) | 88 OK |
+| 25 Nov 22:56 | `f477718` | `demo-2026-11-25-environments-doc` | Environments doc (Testing created) | 88 OK |
+| 26 Nov 00:18 | `27e2538` | `demo-2026-11-25-build-plan` | Build plan | 88 OK |
+| 26 Nov 00:57 | `21e892b` | `demo-2026-11-25-how-skarva-works` | How Skarva works | 88 OK |
+| 28 Nov 19:31 | `f813183` | `demo-2026-11-28-abandon-stuck` | `abandon-stuck` (restart work) | see deviation below |
+| 30 Nov 18:59 | `45b9aac` | `demo-2026-11-30-skarva-v1` | Model `skarva-v1`, plain meeting phrases, plus the Development work since 25 Nov (including the fake outside-AI route, off in Production) | 149 OK |
+| 30 Nov 23:35 | `f050d1b` | `demo-2026-11-30-research` | Research reuse; Wishplay record registered and approved in Production | 207 OK |
+| 2 Dec 08:24 | `b0f4d8a` | `demo-2026-12-02-confidentiality` | Routing policy, confidentiality check, start guard; Production policy file added | 262 OK |
+| 2 Dec 09:01 | `0ed7b61` | `demo-2026-12-02-public-prompt` | Owner-approved public prompt for `skarva-public`; Public research workspace | 270 OK |
+
+**Deviation, 28 Nov 2026.** A cherry-pick of the restart work onto Testing conflicted and was aborted. The Testing-ready version
+(`f813183`, branch `abandon-stuck-for-test`) was made inside the Testing folder, not in Development, then fast-forwarded into
+`skarva-test` and Production. On 30 Nov `skarva-demo` was merged back into `skarva-dev` (merge commit `45b9aac`) so later
+promotions are fast-forwards again. No code was lost; the rule "changes start in Development" was broken once and is recorded here.
+
+**Runtime state changed in Production on purpose** (not in Git): Qwen allowance 30/h, 100/day until 2026-12-31; meeting approval
+renewed to 2026-12-07T04:59Z; Wishplay research record `bcc7e929...` approved (review by 2027-02-28); `routing-policy.json`
+(summary/math `local_only`, general question/research `ask_first`); approved public prompt `ba35b60a...` (27 bytes).
 
 ## Record of 25 November 2026: Testing environment created (VERIFIED)
 
