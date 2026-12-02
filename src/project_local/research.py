@@ -547,6 +547,8 @@ class ResearchLane:
         except Blocked as error:
             return (header + "\n\nBlocked: " + error.code + ". No offer made; nothing sent.",
                     {"status": "blocked", "outcome": outcome, "reason": error.code})
+        if setting == "external" and getattr(self.external.provider, "simulated", False) is not True:
+            setting = "ask_first"                                      # 2 Dec: a real provider always needs a code
         if setting == "external":                                      # owner policy: no code, one call
             text, state = self._send_and_save(code, key, query, record["id"] if stale else None, cutoff)
             return header + "\n\nSent once to the EXTERNAL provider (routing policy: external).\n\n" + text, state

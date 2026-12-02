@@ -7,6 +7,21 @@ from .meeting_coordinator import permission, parse_json, fail, WIRE_LIMIT, inten
 
 MODEL_ALIAS = "skarva-v1"
 RETIRED_ALIAS = "skarva-meeting-v1"  # Renamed 30 Nov 2026 (owner decision): refused, no transition period.
+# 2 Dec 2026 (owner, confidentiality option D): two accepted names = two data classes. skarva-public is the ONLY
+# Public class; skarva-v1 (and any other name, which is refused anyway) is Confidential.
+PUBLIC_ALIAS = "skarva-public"
+MODEL_NAMES = (MODEL_ALIAS, PUBLIC_ALIAS)
+
+
+def model_class(name):
+    """'public' only for skarva-public; everything else (skarva-v1, unknown, not a string) is 'confidential'."""
+    return "public" if name == PUBLIC_ALIAS else "confidential"
+
+
+def models_list():
+    """GET /v1/models body (OpenAI format). Lists only the accepted names."""
+    return {"object": "list", "data": [{"id": name, "object": "model", "created": 0, "owned_by": "skarva",
+                                        "skarva_class": model_class(name)} for name in MODEL_NAMES]}
 
 
 _ID = r"([a-z][a-z0-9-]{0,47})"
@@ -41,7 +56,8 @@ def model_refusal(name):
     if name == RETIRED_ALIAS:
         said = "The model name " + RETIRED_ALIAS + " was renamed to " + MODEL_ALIAS + "."
     else:
-        said = "This model name is not accepted; the only Skarva model name is " + MODEL_ALIAS + "."
+        said = ("This model name is not accepted; the Skarva model names are " + MODEL_ALIAS + " (confidential) and " +
+                PUBLIC_ALIAS + " (public).")
     return ("Blocked: MODEL_NAME_RETIRED. " + said + " Change the model name in AnythingLLM to " + MODEL_ALIAS +
             ". Nothing was processed; no automatic retry.")
 
@@ -75,7 +91,7 @@ class Bridge:
                 fail("CONNECTOR_FIELDS_REQUIRED")
             if set(payload) - {"model", "messages", "stream", "temperature", "max_tokens", "stream_options"}:
                 fail("TOOLS_OR_OVERRIDE_REJECTED")
-            if payload["model"] != MODEL_ALIAS:
+            if payload["model"] not in MODEL_NAMES:
                 refused_model = payload["model"]
                 fail("MODEL_NAME_RETIRED")
             if type(payload.get("stream", False)) is not bool:

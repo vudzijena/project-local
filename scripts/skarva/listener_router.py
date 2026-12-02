@@ -51,7 +51,8 @@ from src.project_local import meeting_local as ml
 from src.project_local.router import RouterBridge, GOVERNED, OPEN_LOCAL, ORDINARY, EXTERNAL, RESEARCH
 from src.project_local.external import ExternalLane, FakeProvider
 from src.project_local.open_local import OpenLocalLane
-from src.project_local.runner_limits import RunCap
+from src.project_local.runner_limits import RunCap, external_fake_refusal
+from src.project_local.anythingllm_bridge import models_list
 from src.project_local.routing_policy import load_policy, FILE_NAME as POLICY_FILE
 from src.project_local.runner_commands import renew_approvals, revoke_result, abandon_stuck
 from src.project_local.research import (ResearchStore, ResearchLane, register_research, approve_research, renew_research,
@@ -244,7 +245,18 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def do_GET(self):
-        self.send_error(405)
+        # 2 Dec: GET /v1/models lists skarva-v1 (Confidential) and skarva-public (Public). Permission first.
+        try:
+            c.permission(read('principal.json', 'DENIED'))
+            if self.path.split('?')[0] != '/v1/models':
+                self.send_error(405); return
+            status, data = 200, json.dumps(models_list(), sort_keys=True).encode()
+        except c.Blocked:
+            status, data = 403, b'{"error": {"code": "PERMISSION_DENIED"}}'
+        except Exception:
+            status, data = 500, b'{"error": {"code": "MODELS_FAILURE"}}'
+        self.send_response(status); self.send_header('Content-Type', 'application/json')
+        self.send_header('Content-Length', str(len(data))); self.send_header('Connection', 'close'); self.end_headers(); self.wfile.write(data)
 
     def do_POST(self):
         requests = read('requests.json', [])
@@ -269,7 +281,7 @@ class Handler(BaseHTTPRequestHandler):
                                           enabled={GOVERNED, ORDINARY, OPEN_LOCAL, RESEARCH} | ({EXTERNAL} if EXTERNAL_FAKE else set()),
                                           open_lane=OpenLocalLane(STATE), external_lane=external,
                                           research_lane=ResearchLane(ResearchStore(STATE), external_lane=external),
-                                          policy=policy).handle('POST', self.path, body)
+                                          policy=policy, classes=True).handle('POST', self.path, body)
         requests.append({'principal': principal, 'source_reads': app.source_reads, 'dispatches_before': before,
                          'dispatches_after': dispatches(), 'seconds': round(time.monotonic() - started, 1),
                          'response_sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data), 'status': status})
@@ -290,6 +302,10 @@ def restrict_outbound():
 
 
 def serve():
+    refusal = external_fake_refusal(ROOT.name, os.environ.get('SKARVA_EXTERNAL'))
+    if refusal:   # 2 Dec: before Ollama, listening or reading any state
+        print(refusal, flush=True)
+        sys.exit(2)
     port = int(os.environ.get('SKARVA_PORT', '39271'))
     print('Skarva starting: checking Ollama and the pinned Qwen model...', flush=True)
     ml.preflight()   # fail early, before listening, if Ollama / model / digest are not as pinned

@@ -69,7 +69,7 @@ def load_policy(state):
         return dict(ALL_LOCAL), "broken:POLICY_UNREADABLE"
 
 
-def effective(policy, task, *, marker, external_running):
+def effective(policy, task, *, marker, external_running, confidential=False):
     """(setting, why) for one request. Pure. why: policy | confidential-marker | external-lane-off | no-task.
 
     external + confidential marker -> local_only. ask_first + marker stays ask_first because every offer path
@@ -78,6 +78,8 @@ def effective(policy, task, *, marker, external_running):
     with the lane off makes no offer (as in Production today)."""
     if task not in TASKS:
         return LOCAL_ONLY, "no-task"
+    if confidential:                         # 2 Dec: Confidential class -> local_only for EVERY task and setting
+        return LOCAL_ONLY, "confidential-class"
     setting = (policy or {}).get(task, LOCAL_ONLY)
     if setting not in SETTINGS:
         return LOCAL_ONLY, "policy"

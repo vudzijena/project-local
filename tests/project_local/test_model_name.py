@@ -114,7 +114,7 @@ class RetiredNameTests(Base):
                 with self.subTest(name=name, text=text):
                     status, content, state, _ = self.send(name, U(text))
                     self.assert_refused(content, state, status, old=False)
-                    self.assertIn("the only Skarva model name is skarva-v1", content)
+                    self.assertIn("the Skarva model names are skarva-v1 (confidential) and skarva-public (public)", content)
                     if name:
                         self.assertNotIn(str(name).strip(), content.replace("skarva-v1", ""))
         self.assertEqual(self.counters(), (0, 0, 0))

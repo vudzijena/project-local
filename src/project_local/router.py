@@ -37,6 +37,9 @@ Design (Discovery Task 4: simple deterministic rules can be enough; Design S1/S3
   read only), the same as research; only without one does it go outside (log why=approved-reuse when reused).
   Under local_only, an "I don't know" answer gets a note that the routing policy (or the confidential marker) keeps
   the task local, instead of the older "not enabled yet" note.
+- Data class (2 Dec, owner, confidentiality option D): skarva-public is the only Public class; skarva-v1 is
+  Confidential. With classes on (the runner), Confidential forces local_only for every task, whatever the policy
+  file says (why=confidential-class). The decision log adds class and rules (codes only).
 - Anything the router cannot parse is delegated to the Bridge, so existing error behaviour is preserved.
 - The decision log is append-only and stores only lane, rule, SHA-256 and byte length of the request text,
   never the text itself.
@@ -47,11 +50,12 @@ import re
 import time
 
 from .app import Blocked
-from .anythingllm_bridge import Bridge, MODEL_ALIAS, meeting_text, model_refusal
+from .anythingllm_bridge import Bridge, MODEL_ALIAS, MODEL_NAMES, meeting_text, model_refusal, model_class
 from .meeting_coordinator import permission, parse_json
 from .ordinary import calculate
 from .research import topic_key
 from .external import contains_marker
+from .confidentiality import Classifier
 from .routing_policy import LEGACY, LOCAL_ONLY, ASK_FIRST, EXTERNAL as POLICY_EXTERNAL, effective
 
 ARITHMETIC = re.compile(r"(?:calc\s+)?[0-9(.\-][0-9\s.+\-*/()%]*")
@@ -111,7 +115,7 @@ def classify(text):
 
 class RouterBridge:
     def __init__(self, coordinator, *, principal, response_mode=None, log_path=None, enabled=ENABLED, open_lane=None,
-                 external_lane=None, research_lane=None, policy=None):
+                 external_lane=None, research_lane=None, policy=None, classes=False):
         self.bridge = Bridge(coordinator, principal=principal, response_mode=response_mode)
         self.open_lane = open_lane  # OpenLocalLane, only when the owner has plugged it in.
         self.external_lane = external_lane  # ExternalLane (Development: in-process fake provider).
@@ -122,6 +126,8 @@ class RouterBridge:
         self.enabled = frozenset(enabled)
         # Owner routing policy (routing_policy.load_policy in the runner). None = behaviour before 1 Dec (tests only).
         self.policy = dict(LEGACY) if policy is None else dict(policy)
+        # Data class (2 Dec). True or a Classifier in the runner: the class decides first. False = before 2 Dec (older tests).
+        self.classes = Classifier() if classes is True else classes
 
     def _log(self, lane, rule, text=None, **policy):
         if self.log_path is None:
@@ -157,7 +163,7 @@ class RouterBridge:
         except Exception:
             self._log("BRIDGE", "unparsed-delegated")
             return self.bridge.handle(method, route, body)
-        if model != MODEL_ALIAS:  # Every lane, before routing: nothing is classified, offered or sent.
+        if model not in MODEL_NAMES:  # Every lane, before routing: nothing is classified, offered or sent.
             self._log("REFUSED", "model-name-retired")
             return self._reply(model_refusal(model), {"status": "blocked", "reason": "MODEL_NAME_RETIRED",
                                                       "authority": "No approval or execution authority."}, stream)
@@ -174,14 +180,19 @@ class RouterBridge:
         task = POLICY_TASK.get(lane)
         if code is not None and escalation and self.external_lane.code_task(code):
             task = self.external_lane.code_task(code)      # a reply to an offer: the task the offer was made for
+        data_class, rules = self._data_class(model, payload["messages"], context)
         setting, why = effective(self.policy, task, marker=contains_marker(payload["messages"], context),
-                                 external_running=escalation)
+                                 external_running=escalation, confidential=data_class == "confidential")
+        if (setting == POLICY_EXTERNAL and escalation
+                and getattr(self.external_lane.provider, "simulated", False) is not True):
+            setting, why = ASK_FIRST, "real-provider-needs-code"     # 2 Dec: no-code external is FAKE-only
         reuse_first = (lane == GOVERNED and setting == POLICY_EXTERNAL and lane in self.enabled
                        and self._approved_meeting(text))
         if reuse_first:
             why = "approved-reuse"
-        self._log(lane, rule, text, task=task, setting=setting, why=why)
-        policy = {"task": task, "setting": setting, "why": why}
+        extra = {"class": data_class, "rules": rules} if self.classes else {}  # codes only, never text
+        self._log(lane, rule, text, task=task, setting=setting, why=why, **extra)
+        policy = dict({"task": task, "setting": setting, "why": why}, **extra)
         if lane in (EXTERNAL, RESEARCH) and code is not None and setting == LOCAL_ONLY:
             return self._reply("Blocked: ROUTING_POLICY_LOCAL_ONLY. The routing policy for " + str(task) +
                                " is local_only. Nothing sent; no automatic retry.",
@@ -194,6 +205,10 @@ class RouterBridge:
                                stream)
         if (setting == POLICY_EXTERNAL and not reuse_first and lane in (GOVERNED, ORDINARY, OPEN_LOCAL) and lane in self.enabled
                 and EXTERNAL in self.enabled and self.external_lane is not None):
+            if self.classes and data_class != "public":                # 2 Dec: no-code external is Public-only
+                return self._reply("Blocked: EXTERNAL_DIRECT_PUBLIC_ONLY. Nothing sent; no automatic retry.",
+                                   {"status": "blocked", "reason": "EXTERNAL_DIRECT_PUBLIC_ONLY", "lane": EXTERNAL,
+                                    "policy": policy}, stream)
             return self._direct(lane, task, text, context, payload["messages"], policy, stream)
         if lane == RESEARCH and lane in self.enabled and self.research_lane is not None:
             try:
@@ -263,6 +278,18 @@ class RouterBridge:
             return self._reply(answer, {"status": "unchecked", "lane": lane,
                                         "authority": "Unchecked external draft (fake provider); grants no approval."}, stream)
         return self._blocked("LANE_NOT_ENABLED_" + lane, lane, stream)
+
+    def _data_class(self, model, messages, context):
+        """('public'|'confidential'|None, [rule codes]). None when classes are off (older tests)."""
+        if not self.classes:
+            return None, []
+        try:                                                           # change 5: any error = block
+            data_class, rules = self.classes.classify(model, messages, context)
+            if data_class != "public" or rules:
+                return "confidential", sorted(set(rules)) or ["classifier-error"]
+            return "public", []
+        except Exception:
+            return "confidential", ["classifier-error"]
 
     def _approved_meeting(self, text):
         """True only if the meeting command/phrase names a revision with an approved, reusable result. Read only."""

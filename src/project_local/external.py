@@ -284,6 +284,8 @@ class ExternalLane:
         """Routing policy "external" (1 Dec): send ONLY the typed request text once, no code. Same admission order
         as every other path: marker in all messages and context, cap, allowance. Unit used before the call."""
         question = question.strip()
+        if getattr(self.provider, "simulated", False) is not True:   # 2 Dec: a real provider always needs a code
+            self._refuse("direct", "EXTERNAL_DIRECT_FAKE_ONLY", question)
         if contains_marker(messages, context):                       # 1. before anything else
             self._refuse("direct", "EXTERNAL_CONFIDENTIAL", question)
         if not question:
