@@ -279,6 +279,23 @@ class Coordinator:
             fail("SOURCE_NOT_REGISTERED")
         return int(latest)
 
+    def approved_result(self, actor, input_id, revision):
+        """Read only (routing policy, 2 Dec 2026): True only if the newest job for this source revision is an approved
+        result that request() would reuse right now with no model call (same checks as result(reuse=True)).
+        Never writes, never dispatches. Any refusal -> False."""
+        permission(actor)
+        try:
+            with self.database() as db:
+                source = self.metadata(db, input_id, revision)
+                row = db.execute("SELECT * FROM jobs WHERE input_id=? AND revision=? ORDER BY rowid DESC LIMIT 1",
+                                 (input_id, revision)).fetchone()
+                if row is None or row["state"] != "approved":
+                    return False
+                self.result(db, row, self.context(source), reuse=True)
+                return True
+        except Blocked:
+            return False
+
     def context(self, source):
         return canonical({"workflow_sha": WORKFLOW_SHA, "source_id": source["id"],
                           "revision": source["revision"], "source_sha": source["sha"],

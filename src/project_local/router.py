@@ -33,6 +33,10 @@ Design (Discovery Task 4: simple deterministic rules can be enough; Design S1/S3
   the external lane (Production) external becomes local_only. "yes/confirm <code>" is refused with
   ROUTING_POLICY_LOCAL_ONLY if the code's task is now local_only. "external" sends ONLY the typed text, never the
   meeting source, documents or earlier turns. The decision log adds task, setting and why (short codes, no text).
+- 2 Dec (owner): summary with setting external first reuses an approved meeting result (Coordinator.approved_result,
+  read only), the same as research; only without one does it go outside (log why=approved-reuse when reused).
+  Under local_only, an "I don't know" answer gets a note that the routing policy (or the confidential marker) keeps
+  the task local, instead of the older "not enabled yet" note.
 - Anything the router cannot parse is delegated to the Bridge, so existing error behaviour is preserved.
 - The decision log is append-only and stores only lane, rule, SHA-256 and byte length of the request text,
   never the text itself.
@@ -57,6 +61,10 @@ GOVERNED, EXTERNAL, ORDINARY, OPEN_LOCAL = "GOVERNED", "EXTERNAL", "ORDINARY", "
 RESEARCH = "RESEARCH"
 ENABLED = frozenset({GOVERNED})
 RESEARCH_WORD = "research "
+LOCAL_ONLY_NOTE = {
+    False: "\n\n(Skarva: the local model is not sure. The routing policy keeps this task local; nothing was offered or sent.)",
+    True: "\n\n(Skarva: the local model is not sure. The confidential marker keeps this request local; nothing was offered or sent.)",
+}
 POLICY_TASK = {GOVERNED: "summary", ORDINARY: "math", OPEN_LOCAL: "general_question", RESEARCH: "research",
                EXTERNAL: "general_question"}
 
@@ -168,6 +176,10 @@ class RouterBridge:
             task = self.external_lane.code_task(code)      # a reply to an offer: the task the offer was made for
         setting, why = effective(self.policy, task, marker=contains_marker(payload["messages"], context),
                                  external_running=escalation)
+        reuse_first = (lane == GOVERNED and setting == POLICY_EXTERNAL and lane in self.enabled
+                       and self._approved_meeting(text))
+        if reuse_first:
+            why = "approved-reuse"
         self._log(lane, rule, text, task=task, setting=setting, why=why)
         policy = {"task": task, "setting": setting, "why": why}
         if lane in (EXTERNAL, RESEARCH) and code is not None and setting == LOCAL_ONLY:
@@ -180,7 +192,7 @@ class RouterBridge:
                                "local_only. Nothing sent; no automatic retry.",
                                {"status": "blocked", "reason": "ROUTING_POLICY_LOCAL_ONLY", "lane": lane, "policy": policy},
                                stream)
-        if (setting == POLICY_EXTERNAL and lane in (GOVERNED, ORDINARY, OPEN_LOCAL) and lane in self.enabled
+        if (setting == POLICY_EXTERNAL and not reuse_first and lane in (GOVERNED, ORDINARY, OPEN_LOCAL) and lane in self.enabled
                 and EXTERNAL in self.enabled and self.external_lane is not None):
             return self._direct(lane, task, text, context, payload["messages"], policy, stream)
         if lane == RESEARCH and lane in self.enabled and self.research_lane is not None:
@@ -217,7 +229,12 @@ class RouterBridge:
                                         "authority": "Deterministic calculation; no AI call."}, stream)
         if lane in self.enabled and lane == OPEN_LOCAL and self.open_lane is not None:
             try:
-                if escalation and setting == ASK_FIRST:
+                if setting == LOCAL_ONLY:
+                    answer, unsure = self.open_lane.answer_detail(text, context)
+                    if unsure:
+                        answer += LOCAL_ONLY_NOTE[why == "confidential-marker"]
+                    unknown = False
+                elif escalation and setting == ASK_FIRST:
                     answer, unknown = self.open_lane.answer_detail(text, context)
                 else:
                     answer, unknown = self.open_lane.answer(text, context), False
@@ -246,6 +263,17 @@ class RouterBridge:
             return self._reply(answer, {"status": "unchecked", "lane": lane,
                                         "authority": "Unchecked external draft (fake provider); grants no approval."}, stream)
         return self._blocked("LANE_NOT_ENABLED_" + lane, lane, stream)
+
+    def _approved_meeting(self, text):
+        """True only if the meeting command/phrase names a revision with an approved, reusable result. Read only."""
+        try:
+            found = meeting_text(text)
+            if not found:
+                return False
+            revision = found[2] if found[2] is not None else self.bridge.coordinator.latest_revision(self.principal, found[1])
+            return self.bridge.coordinator.approved_result(self.principal, found[1], revision) is True
+        except Exception:
+            return False
 
     def _direct(self, lane, task, text, context, messages, policy, stream):
         """Routing policy "external": the fake outside provider answers; no local model, calculator or meeting run."""

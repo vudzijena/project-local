@@ -110,6 +110,7 @@ class Base(unittest.TestCase):
         self.store = r.ResearchStore(self.root, clock=clock)
         self.coordinator = Mock()
         self.coordinator.latest_revision.return_value = 2
+        self.coordinator.approved_result.return_value = False
         self.coordinator.request.return_value = {"artifact": ARTIFACT, "id": "a" * 32, "status": "draft",
                                                  "artifact_sha256": hashlib.sha256(ARTIFACT.encode()).hexdigest(),
                                                  "mode": "local-ollama", "action_dispatches": 1, "measurement": "m",
@@ -303,6 +304,36 @@ class OtherRouteTests(Base):
         self.assertEqual((state["status"], state["reason"]), ("blocked", "SOURCE_NOT_REGISTERED"))
         self.assertTrue(content.startswith("Blocked: SOURCE_NOT_REGISTERED"))
 
+    def test_summary_external_reuses_an_approved_meeting_result_first(self):
+        self.coordinator.approved_result.return_value = True
+        self.coordinator.request.return_value = dict(self.coordinator.request.return_value, status="reused", action_dispatches=0)
+        text, state = self.send(policy(summary="external"), U("summarise meeting planning"))
+        self.assertEqual((text, state["status"]), (ARTIFACT, "reused"))
+        self.assertEqual((self.outside_calls(), self.coordinator.request.call_count), (0, 1))
+        self.coordinator.approved_result.assert_called_once_with("alice", "planning", 2)   # latest revision
+        self.assertEqual({k: self.decisions()[-1][k] for k in ("task", "setting", "why")},
+                         {"task": "summary", "setting": "external", "why": "approved-reuse"})
+
+    def test_summary_external_goes_outside_when_there_is_no_approved_result(self):
+        for checker in (Mock(return_value=False), Mock(side_effect=RuntimeError("store broken")), Mock(return_value="yes")):
+            self.coordinator.approved_result = checker
+            _, state = self.send(policy(summary="external"), U("meeting planning revision 2"))
+            self.assertEqual(state["lane"], EXTERNAL)
+        self.assertEqual((self.outside_calls(), self.coordinator.request.call_count), (3, 0))
+
+    def test_local_only_note_names_the_routing_policy(self):
+        self.local_reply = "I don't know."
+        text, _ = self.send(policy(general_question="local_only"), U("Who won the 2031 chess olympiad?"))
+        self.assertIn("The routing policy keeps this task local; nothing was offered or sent.", text)
+        self.assertNotIn("not enabled yet", text)
+        text, state = self.send({t: "external" for t in rp.TASKS}, U("What is the confidential budget?"))
+        self.assertIn("The confidential marker keeps this request local; nothing was offered or sent.", text)
+        self.assertNotIn("not enabled yet", text)
+        self.local_reply = "Paris."
+        text, _ = self.send(policy(general_question="local_only"), U("Capital of France?"))
+        self.assertNotIn("(Skarva:", text)                                    # no note when the model answered
+        self.assertEqual(self.outside_calls(), 0)
+
     def test_log_has_short_codes_only(self):
         self.send({t: "external" for t in rp.TASKS}, U("What is the zebra budget?"))
         raw = self.log.read_text(encoding="utf8")
@@ -313,3 +344,66 @@ class OtherRouteTests(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ApprovedMeetingReuseEndToEnd(unittest.TestCase):
+    """Real Coordinator (SIMULATED wire, Development fake-tests folder): summary external reuses an approved result
+    with no model call and no outside call; a draft or revoked result is not reused and the request goes outside."""
+
+    def setUp(self):
+        from tests.project_local import test_meeting_phrases as mp
+        self.mp = mp
+        parent = mp.c.DEVELOPMENT / "fake-tests"
+        parent.mkdir(parents=True, exist_ok=True)
+        tmp = TemporaryDirectory(prefix="SIMULATED-", dir=parent); self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        self.now = datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc)
+        self.wire = mp.FakeWire()
+        self.app = mp.c.Coordinator(self.root, exchange=self.wire, counter=mp.Counter(), clock=lambda: self.now)
+        self.app.register("alice", "planning", 1, lambda: mp.TEXT.encode("utf8"), mp.RUBRIC,
+                          synthetic_confirmation="Reviewed synthetic non-confidential input")
+        self.app.approve_workflow("alice", mp.c.WORKFLOW_SHA, (self.now + timedelta(hours=1)).isoformat(),
+                                  "I reviewed and approve this workflow")
+        self.provider = SpyProvider()
+        self.lane = ExternalLane(self.root / "ext", provider=self.provider, clock=lambda: self.now)
+        self.lane.grant(5, 10, (self.now + timedelta(hours=4)).isoformat())
+        self.identifier = mp.c.intent_identity("alice", "planning", 1)
+
+    def send(self, setting):
+        router = RouterBridge(self.app, principal="alice", response_mode="json",
+                              enabled={GOVERNED, ORDINARY, OPEN_LOCAL, EXTERNAL}, open_lane=Mock(),
+                              external_lane=self.lane, policy=policy(summary=setting))
+        wire = router.handle("POST", "/v1/chat/completions", json.dumps(
+            {"model": MODEL_ALIAS, "messages": [U("summarise meeting planning")], "stream": False}).encode())[2]
+        value = json.loads(wire)
+        return value["choices"][0]["message"]["content"], value["skarva"]
+
+    def test_draft_then_approved_then_revoked(self):
+        intent = self.app.intent_review("alice", "planning", 1)["request_id"]
+        self.app.authorize("alice", intent, "planning", 1, (self.now + timedelta(minutes=29)).isoformat(),
+                           self.mp.c.POLICY.get("authorize_confirmation", "Authorize one SIMULATED extraction"))
+        _, state = self.send("local_only")                                   # one local model call -> draft
+        self.assertEqual((state["status"], len(self.wire.requests)), ("draft", 1))
+        self.assertFalse(self.app.approved_result("alice", "planning", 1))
+        _, state = self.send("external")                                     # draft is not reused
+        self.assertEqual((state["lane"], self.lane.dispatched()), (EXTERNAL, 1))
+
+        review = self.app.review("alice", self.identifier)
+        self.app.approve("alice", self.identifier, source_sha=review["source_sha256"], artifact_sha=review["artifact_sha256"],
+                         context_sha=review["context_sha"], expires=(self.now + timedelta(minutes=45)).isoformat(),
+                         confirmation=self.mp.c.CONFIRM_RESULT)
+        self.assertTrue(self.app.approved_result("alice", "planning", 1))
+        text, state = self.send("external")                                  # approved: reused, nothing outside
+        self.assertEqual((state["status"], state["artifact_sha256"]), ("reused", review["artifact_sha256"]))
+        self.assertEqual((len(self.wire.requests), self.lane.dispatched()), (1, 1))
+
+        self.now += timedelta(hours=2)                                       # approvals expired: not reusable
+        self.assertFalse(self.app.approved_result("alice", "planning", 1))
+        self.now -= timedelta(hours=2)
+        self.app.revoke("alice", self.identifier)
+        self.assertFalse(self.app.approved_result("alice", "planning", 1))
+        _, state = self.send("external")
+        self.assertEqual((state["lane"], len(self.wire.requests), self.lane.dispatched()), (EXTERNAL, 1, 2))
+        self.assertEqual(self.provider.prompts, ["summarise meeting planning"] * 2)
+        with self.assertRaises(Blocked):
+            self.app.approved_result("bob", "planning", 1)                   # permission first
