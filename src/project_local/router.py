@@ -55,7 +55,7 @@ from .meeting_coordinator import permission, parse_json
 from .ordinary import calculate
 from .research import topic_key
 from .external import contains_marker
-from .confidentiality import Classifier
+from .confidentiality import Classifier, system_hashes
 from .routing_policy import LEGACY, LOCAL_ONLY, ASK_FIRST, EXTERNAL as POLICY_EXTERNAL, effective
 
 ARITHMETIC = re.compile(r"(?:calc\s+)?[0-9(.\-][0-9\s.+\-*/()%]*")
@@ -191,8 +191,12 @@ class RouterBridge:
         if reuse_first:
             why = "approved-reuse"
         extra = {"class": data_class, "rules": rules} if self.classes else {}  # codes only, never text
+        systems = system_hashes(payload["messages"])
+        if systems:
+            extra["system"] = systems   # 2 Dec (A2): sha256 + bytes of each system message, never its text
         self._log(lane, rule, text, task=task, setting=setting, why=why, **extra)
-        policy = dict({"task": task, "setting": setting, "why": why}, **extra)
+        policy = dict({"task": task, "setting": setting, "why": why},
+                      **{k: v for k, v in extra.items() if k != "system"})
         if lane in (EXTERNAL, RESEARCH) and code is not None and setting == LOCAL_ONLY:
             return self._reply("Blocked: ROUTING_POLICY_LOCAL_ONLY. The routing policy for " + str(task) +
                                " is local_only. Nothing sent; no automatic retry.",

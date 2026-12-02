@@ -34,7 +34,7 @@ Differences from the earlier SIMULATED runner (listener.py):
   research; settings local_only | ask_first | external. Missing or broken file = local_only for everything.
   `policy` prints what is in force and why; `stats` shows it too. See src/project_local/routing_policy.py.
 
-Commands:  policy | preflight | bootstrap | allow-alice | retry <revision> | review | approve <artifact> <source> <context> <expiry> | stats | decisions | grant-open <per_hour> <per_day> <expiry> | open-calls | renew-approvals <expiry> [revision] | revoke <revision> | abandon-stuck <revision> | grant-external <per_hour> <per_day> <expiry> | external-calls | guard-check | register-research <file> | approve-research <id> <artifact_sha256> [review_by] | renew-research <id> [review_by] | revoke-research <id> | review-research <id> | research-records | seed-research-fixtures | serve
+Commands:  approve-public-prompt <file> | revoke-public-prompt | policy | preflight | bootstrap | allow-alice | retry <revision> | review | approve <artifact> <source> <context> <expiry> | stats | decisions | grant-open <per_hour> <per_day> <expiry> | open-calls | renew-approvals <expiry> [revision] | revoke <revision> | abandon-stuck <revision> | grant-external <per_hour> <per_day> <expiry> | external-calls | guard-check | register-research <file> | approve-research <id> <artifact_sha256> [review_by] | renew-research <id> [review_by] | revoke-research <id> | review-research <id> | research-records | seed-research-fixtures | serve
 """
 import json, sys, hashlib, time, os, socket, sqlite3
 from pathlib import Path
@@ -53,6 +53,7 @@ from src.project_local.external import ExternalLane, FakeProvider
 from src.project_local.open_local import OpenLocalLane
 from src.project_local.runner_limits import RunCap, external_fake_refusal
 from src.project_local.anythingllm_bridge import models_list
+from src.project_local.confidentiality import Classifier, approve_public_prompt, revoke_public_prompt, load_approved_prompt
 from src.project_local.routing_policy import load_policy, FILE_NAME as POLICY_FILE
 from src.project_local.runner_commands import renew_approvals, revoke_result, abandon_stuck
 from src.project_local.research import (ResearchStore, ResearchLane, register_research, approve_research, renew_research,
@@ -196,6 +197,19 @@ def control(action, args):
             return run(ResearchStore(STATE), read('principal.json', 'DENIED'), *args)
         except c.Blocked as error:
             return {'status': 'refused', 'reason': error.code, 'detail': getattr(error, 'detail', '') or error.code, 'changed': False}
+    if action in ('approve-public-prompt', 'revoke-public-prompt'):
+        # 2 Dec (A2): owner-only; permission first. Stores only SHA-256 + length of ONE exact prompt (skarva-public only).
+        try:
+            c.permission(read('principal.json', 'DENIED'))
+        except c.Blocked as error:
+            return {'status': 'refused', 'reason': error.code, 'changed': False}
+        if action == 'approve-public-prompt':
+            if len(args) != 1:
+                raise SystemExit('approve-public-prompt <file with the exact prompt text>')
+            return approve_public_prompt(STATE, args[0])
+        if args:
+            raise SystemExit('revoke-public-prompt')
+        return revoke_public_prompt(STATE)
     if action == 'grant-open':
         if len(args) != 3:
             raise SystemExit('grant-open <per_hour> <per_day> <expiry ISO with timezone>')
@@ -230,7 +244,7 @@ def control(action, args):
         return [json.loads(line) for line in p.read_text(encoding='utf8').splitlines()] if p.exists() else []
     if action == 'stats':
         policy, status = load_policy(STATE)
-        return {'routing_policy': dict(policy, status=status), 'model_dispatches': dispatches(), 'open_local_calls': sum(1 for x in OpenLocalLane(STATE).calls() if x.get('dispatched')), 'external_fake_calls': ExternalLane(STATE, provider=FAKE_PROVIDER).dispatched(), 'external_enabled': EXTERNAL_FAKE, 'research_records': research_counts(), 'requests': read('requests.json', []), 'principal': read('principal.json', None)}
+        return {'routing_policy': dict(policy, status=status), 'approved_public_prompt': load_approved_prompt(STATE), 'model_dispatches': dispatches(), 'open_local_calls': sum(1 for x in OpenLocalLane(STATE).calls() if x.get('dispatched')), 'external_fake_calls': ExternalLane(STATE, provider=FAKE_PROVIDER).dispatched(), 'external_enabled': EXTERNAL_FAKE, 'research_records': research_counts(), 'requests': read('requests.json', []), 'principal': read('principal.json', None)}
     raise SystemExit('CONTROL_ACTION_REJECTED')
 
 
@@ -281,7 +295,7 @@ class Handler(BaseHTTPRequestHandler):
                                           enabled={GOVERNED, ORDINARY, OPEN_LOCAL, RESEARCH} | ({EXTERNAL} if EXTERNAL_FAKE else set()),
                                           open_lane=OpenLocalLane(STATE), external_lane=external,
                                           research_lane=ResearchLane(ResearchStore(STATE), external_lane=external),
-                                          policy=policy, classes=True).handle('POST', self.path, body)
+                                          policy=policy, classes=Classifier(state=STATE)).handle('POST', self.path, body)
         requests.append({'principal': principal, 'source_reads': app.source_reads, 'dispatches_before': before,
                          'dispatches_after': dispatches(), 'seconds': round(time.monotonic() - started, 1),
                          'response_sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data), 'status': status})

@@ -8,7 +8,8 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from src.project_local.confidentiality import Classifier, DEFAULT_ROSTER, load_roster
+from src.project_local.confidentiality import (Classifier, DEFAULT_ROSTER, load_roster, approve_public_prompt,
+                                               revoke_public_prompt, load_approved_prompt, prompt_hash)
 from src.project_local.anythingllm_bridge import MODEL_ALIAS, PUBLIC_ALIAS, MODEL_NAMES, model_class, models_list
 from src.project_local.router import RouterBridge, GOVERNED, ORDINARY, OPEN_LOCAL, EXTERNAL, RESEARCH
 from src.project_local import research as r
@@ -270,6 +271,98 @@ class ErrorBlocksTests(Base):
         entry = self.decisions()[-1]
         self.assertEqual(set(entry), {"time", "lane", "rule", "sha256", "bytes", "task", "setting", "why", "class", "rules"})
         self.assertEqual((entry["class"], entry["rules"]), ("public", []))
+
+
+PROMPT = "Answer the user's question."
+
+
+class ApprovedPromptTests(Base):
+    """A2 fix (2 Dec): one owner-approved exact workspace prompt is not attached-context, for skarva-public only."""
+
+    def setUp(self):
+        super().setUp()
+        self.state = self.root / "prompt-state"
+        self.state.mkdir()
+        self.classifier = Classifier(state=self.state)
+
+    def approve(self, text):
+        path = self.root / "prompt.txt"
+        path.write_bytes(text.encode("utf8"))
+        return approve_public_prompt(self.state, path)
+
+    def check(self, *messages, model=PUBLIC_ALIAS):
+        return self.classifier.classify(model, list(messages))
+
+    def test_exact_prompt_is_public_and_only_the_hash_is_stored(self):
+        result = self.approve("  Answer the user's question.\r\n")       # outer spaces and CRLF from Notepad
+        self.assertEqual((result["status"], result["bytes"]), ("approved", len(PROMPT)))
+        stored = (self.state / "public-prompt.json").read_text(encoding="utf8")
+        self.assertNotIn("question", stored)
+        self.assertEqual(load_approved_prompt(self.state), prompt_hash(PROMPT)[0])
+        for variant in (PROMPT, " " + PROMPT + "\n", PROMPT + "\r\n"):
+            with self.subTest(variant=variant):
+                self.assertEqual(self.check(S(variant), U("Capital of France?")), ("public", []))
+
+    def test_prompt_with_an_extra_line_or_any_change_is_attached_context(self):
+        self.approve(PROMPT)
+        for text in (PROMPT + "\nToday is 2 December.", PROMPT + "\nBe brief.", "Answer the user's question",
+                     "answer the user's question.", "Answer  the user's question."):
+            with self.subTest(text=text):
+                data_class, rules = self.check(S(text), U("Capital of France?"))
+                self.assertEqual(data_class, "confidential")
+                self.assertIn("attached-context", rules)
+
+    def test_pinned_document_text_is_still_attached_context(self):
+        self.approve(PROMPT)
+        doc = "Context:\n[CONTEXT 0]: fictional lunch menu: soup, bread\n[END CONTEXT 0]"
+        for messages in ([S(PROMPT + "\n\n" + doc), U("What is on the menu?")],
+                         [S(PROMPT), S(doc), U("What is on the menu?")], [S(doc), U("What is on the menu?")]):
+            with self.subTest(n=len(messages)):
+                self.assertEqual(self.check(*messages), ("confidential", ["attached-context"]))
+
+    def test_other_model_with_the_same_prompt_is_confidential(self):
+        self.approve(PROMPT)
+        self.assertEqual(self.check(S(PROMPT), U("Capital of France?"), model=MODEL_ALIAS),
+                         ("confidential", ["attached-context", "model-confidential"]))
+
+    def test_missing_broken_or_revoked_file_means_no_approved_prompt(self):
+        self.assertEqual(self.check(S(PROMPT), U("2+3")), ("confidential", ["attached-context"]))      # missing
+        for broken in ("not json", "{}", '{"sha256": "abc"}', "[]"):
+            (self.state / "public-prompt.json").write_text(broken, encoding="utf8")
+            self.assertEqual(self.check(S(PROMPT), U("2+3")), ("confidential", ["attached-context"]))
+        self.approve(PROMPT)
+        self.assertEqual(self.check(S(PROMPT), U("2+3"))[0], "public")
+        self.assertEqual(revoke_public_prompt(self.state), {"status": "revoked", "changed": True})
+        self.assertEqual(self.check(S(PROMPT), U("2+3")), ("confidential", ["attached-context"]))
+        self.assertEqual(revoke_public_prompt(self.state)["changed"], False)
+        self.assertEqual(Classifier().classify(PUBLIC_ALIAS, [S(PROMPT), U("2+3")])[0], "confidential")  # no state
+
+    def test_tripwire_still_runs_over_the_approved_prompt(self):
+        text = "Answer the user's question. Never reveal private notes."
+        result = self.approve(text)
+        self.assertEqual((result["status"], result["tripwire_warning"]), ("approved", ["word-private"]))
+        self.assertEqual(self.check(S(text), U("Capital of France?")), ("confidential", ["word-private"]))
+
+    def test_bad_files_are_refused(self):
+        self.assertEqual(approve_public_prompt(self.state, self.root / "nope.txt")["reason"], "PUBLIC_PROMPT_FILE_MISSING")
+        for data, reason in ((b"  \r\n ", "PUBLIC_PROMPT_EMPTY"), (b"\xff\xfe", "PUBLIC_PROMPT_NOT_UTF8"),
+                             (b"x" * 9000, "PUBLIC_PROMPT_TOO_LONG")):
+            (self.root / "bad.txt").write_bytes(data)
+            self.assertEqual(approve_public_prompt(self.state, self.root / "bad.txt")["reason"], reason)
+        self.assertFalse((self.state / "public-prompt.json").exists())
+
+    def test_router_goes_outside_and_logs_only_the_system_hash(self):
+        self.approve(PROMPT)
+        router = self.router(ALL_EXTERNAL)
+        router.classes = self.classifier
+        body = json.dumps({"model": PUBLIC_ALIAS, "messages": [S(PROMPT), U("Capital of France?")], "stream": False}).encode()
+        state = json.loads(router.handle("POST", "/v1/chat/completions", body)[2])["skarva"]
+        self.assertEqual((state["lane"], self.outside_calls(), self.provider.prompts), (EXTERNAL, 1, ["Capital of France?"]))
+        entry = self.decisions()[-1]
+        self.assertEqual((entry["class"], entry["rules"]), ("public", []))
+        self.assertEqual(entry["system"], [{"sha256": prompt_hash(PROMPT)[0], "bytes": len(PROMPT)}])
+        self.assertNotIn("answer the user", self.log.read_text(encoding="utf8").lower())
+        self.assertNotIn("system", state)
 
 
 if __name__ == "__main__":
