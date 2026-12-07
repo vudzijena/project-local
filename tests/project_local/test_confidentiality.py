@@ -213,7 +213,7 @@ class CodeRuleTests(Base):
         _, state = self.ask(PUBLIC_ALIAS, ALL_EXTERNAL, U("2+3"))           # math: calculator answers, no offer
         self.assertEqual((state["status"], self.real.calls), ("calculated", 0))
         text, state = self.ask(PUBLIC_ALIAS, ALL_EXTERNAL, U("research delta"))
-        self.assertEqual((state["status"], self.real.calls, self.store.records()), ("confirmation_required", 0, []))
+        self.assertEqual((state["status"], self.real.calls, self.store.records()), ("not_enabled", 0, []))  # 4 Dec: research fake-only
 
     def test_send_direct_refuses_a_real_provider(self):
         self.use_real_provider()

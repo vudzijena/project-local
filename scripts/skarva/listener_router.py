@@ -14,6 +14,12 @@
   With it, an open-local "I don't know" answer is followed by an escalation offer; `yes <code>` sends
   only the original question to the fake provider (`external:` stays as a test trigger).
 
+- real OpenAI (4 Dec, David): SKARVA_EXTERNAL=openai, Development/Testing only (start guard). OPENAI_API_KEY and optional
+  OPENAI_MODEL (default gpt-4o-mini) come from the .env file in this environment's folder; a missing key refuses to start.
+  At start: ONE GET /v1/models checks the model (the key is never printed). The outbound guard then also allows
+  api.openai.com:443, and only in this mode. Same gates as the fake provider; every send needs the owner code.
+  stats: external_real_calls and external_tokens (from the API usage field). Logs: hashes, lengths, token counts only.
+
 Original: Synthetic, non-confidential fixture only.
 
 Differences from the earlier SIMULATED runner (listener.py):
@@ -51,7 +57,8 @@ from src.project_local import meeting_local as ml
 from src.project_local.router import RouterBridge, GOVERNED, OPEN_LOCAL, ORDINARY, EXTERNAL, RESEARCH
 from src.project_local.external import ExternalLane, FakeProvider
 from src.project_local.open_local import OpenLocalLane
-from src.project_local.runner_limits import RunCap, external_fake_refusal
+from src.project_local.runner_limits import RunCap, external_refusal, openai_settings
+from src.project_local.openai_provider import OpenAIProvider, OpenAIError
 from src.project_local.anythingllm_bridge import models_list
 from src.project_local.confidentiality import Classifier, approve_public_prompt, revoke_public_prompt, load_approved_prompt
 from src.project_local.routing_policy import load_policy, FILE_NAME as POLICY_FILE
@@ -69,8 +76,10 @@ RESEARCH_COMMANDS = {
 }
 
 STATE = c.STATE
-EXTERNAL_FAKE = os.environ.get('SKARVA_EXTERNAL') == 'fake'   # Development only; off by default
+EXTERNAL_MODE = os.environ.get('SKARVA_EXTERNAL') or ''         # '', 'fake' or 'openai' (4 Dec); Development/Testing only
+EXTERNAL_FAKE = EXTERNAL_MODE == 'fake'                          # off by default
 FAKE_PROVIDER = FakeProvider()                                 # in-process; opens no socket
+PROVIDER = FAKE_PROVIDER                                       # serve() puts the OpenAI provider here in openai mode
 CONFIRM_AUTH = c.POLICY["authorize_confirmation"]
 TEXT = 'SYNTHETIC TEST DATA\nNora approved 240 units.\nIvo sends invitations by 18 November 2026.\nVenue is undecided.\nBooking owner is not specified.\nNext meeting 20 November 2026.\n'
 RUBRIC = [dict(key=k, question=q, allow_unknown=u) for k, q, u in [
@@ -102,6 +111,16 @@ def dispatches():
         return db.execute("select count(*) from events where kind='application_dispatch_boundary'").fetchone()[0]
     finally:
         db.close()
+
+
+def external_tokens():
+    """4 Dec: total tokens used by real (OpenAI) answers, summed from the external log's "answer" entries (numbers only)."""
+    total = {'prompt_tokens': 0, 'completion_tokens': 0, 'total_tokens': 0}
+    for entry in ExternalLane(STATE, provider=FAKE_PROVIDER).calls():
+        if entry.get('outcome') == 'ANSWERED':
+            for k in total:
+                total[k] += int((entry.get('tokens') or {}).get(k, 0))
+    return total
 
 
 def research_counts():
@@ -225,7 +244,11 @@ def control(action, args):
     if action == 'guard-check':
         restrict_outbound()
         results = {}
-        for host, port in (('127.0.0.1', 39271), ('127.0.0.1', 39273), ('127.0.0.1', 8080), ('10.0.0.1', 443), ('93.184.216.34', 80)):
+        checks = (('127.0.0.1', 39271), ('127.0.0.1', 39273), ('127.0.0.1', 8080), ('10.0.0.1', 443), ('93.184.216.34', 80),
+                  ('api.openai.com', 80), ('api.openai.com', 8443))
+        if EXTERNAL_MODE != 'openai':
+            checks += (OPENAI_ADDRESS,)   # forbidden unless this window is in openai mode (then it would really connect)
+        for host, port in checks:
             try:
                 socket.create_connection((host, port), timeout=2).close()
                 results['%s:%d' % (host, port)] = 'CONNECTED (GUARD FAILED)'
@@ -233,18 +256,18 @@ def control(action, args):
                 results['%s:%d' % (host, port)] = str(error)
             except OSError as error:
                 results['%s:%d' % (host, port)] = 'OSError (guard did not stop it): %s' % error
-        return {'allowed_only': '127.0.0.1:11434', 'checks': results}
+        return {'allowed_only': ', '.join('%s:%d' % a for a in allowed_outbound()), 'checks': results}
     if action == 'policy':
         policy, status = load_policy(STATE)
         return {'file': str(STATE / POLICY_FILE), 'status': status, 'in_force': policy,
-                'external_enabled_in_this_window': EXTERNAL_FAKE,
-                'note': 'Confidential marker keeps any request local. Without SKARVA_EXTERNAL=fake in the runner window, external acts as local_only.'}
+                'external_enabled_in_this_window': bool(EXTERNAL_MODE), 'external_mode_in_this_window': EXTERNAL_MODE or 'off',
+                'note': 'Confidential marker keeps any request local. Without SKARVA_EXTERNAL (fake or openai) in the runner window, external acts as local_only. With openai, external acts as ask_first (owner code).'}
     if action == 'decisions':
         p = STATE / 'router-decisions.jsonl'
         return [json.loads(line) for line in p.read_text(encoding='utf8').splitlines()] if p.exists() else []
     if action == 'stats':
         policy, status = load_policy(STATE)
-        return {'routing_policy': dict(policy, status=status), 'approved_public_prompt': load_approved_prompt(STATE), 'model_dispatches': dispatches(), 'open_local_calls': sum(1 for x in OpenLocalLane(STATE).calls() if x.get('dispatched')), 'external_fake_calls': ExternalLane(STATE, provider=FAKE_PROVIDER).dispatched(), 'external_enabled': EXTERNAL_FAKE, 'research_records': research_counts(), 'requests': read('requests.json', []), 'principal': read('principal.json', None)}
+        return {'routing_policy': dict(policy, status=status), 'approved_public_prompt': load_approved_prompt(STATE), 'model_dispatches': dispatches(), 'open_local_calls': sum(1 for x in OpenLocalLane(STATE).calls() if x.get('dispatched')), 'external_fake_calls': ExternalLane(STATE, provider=FAKE_PROVIDER).dispatched('fake'), 'external_real_calls': ExternalLane(STATE, provider=FAKE_PROVIDER).dispatched('openai'), 'external_tokens': external_tokens(), 'external_enabled': bool(EXTERNAL_MODE), 'external_mode_in_this_window': EXTERNAL_MODE or 'off', 'research_records': research_counts(), 'requests': read('requests.json', []), 'principal': read('principal.json', None)}
     raise SystemExit('CONTROL_ACTION_REJECTED')
 
 
@@ -289,10 +312,10 @@ class Handler(BaseHTTPRequestHandler):
             body = self.rfile.read(n)
         except c.Blocked:
             body = b''   # the bridge repeats the permission check first; no body or task read
-        external = ExternalLane(STATE, provider=FAKE_PROVIDER) if EXTERNAL_FAKE else None
+        external = ExternalLane(STATE, provider=PROVIDER) if EXTERNAL_MODE else None
         policy, _policy_status = load_policy(STATE)   # read on every request; missing/broken -> all local_only
         status, kind, data = RouterBridge(app, principal=principal, response_mode=self.response_mode, log_path=STATE / 'router-decisions.jsonl',
-                                          enabled={GOVERNED, ORDINARY, OPEN_LOCAL, RESEARCH} | ({EXTERNAL} if EXTERNAL_FAKE else set()),
+                                          enabled={GOVERNED, ORDINARY, OPEN_LOCAL, RESEARCH} | ({EXTERNAL} if EXTERNAL_MODE else set()),
                                           open_lane=OpenLocalLane(STATE), external_lane=external,
                                           research_lane=ResearchLane(ResearchStore(STATE), external_lane=external),
                                           policy=policy, classes=Classifier(state=STATE)).handle('POST', self.path, body)
@@ -304,31 +327,62 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Length', str(len(data))); self.send_header('Connection', 'close'); self.end_headers(); self.wfile.write(data)
 
 
-def restrict_outbound():
-    """Process-level guard (not an OS firewall): only 127.0.0.1:11434 may be connected to via create_connection."""
-    real = socket.create_connection
+OLLAMA_ADDRESS = ('127.0.0.1', 11434)
+OPENAI_ADDRESS = ('api.openai.com', 443)
 
-    def only_ollama(address, *a, **k):
-        if tuple(address) != ('127.0.0.1', 11434):
+
+def allowed_outbound(mode=None):
+    """Addresses the guard lets through. 4 Dec: api.openai.com:443 ONLY in openai mode; otherwise Ollama only."""
+    mode = EXTERNAL_MODE if mode is None else mode
+    return (OLLAMA_ADDRESS, OPENAI_ADDRESS) if mode == 'openai' else (OLLAMA_ADDRESS,)
+
+
+def restrict_outbound(mode=None):
+    """Process-level guard (not an OS firewall): only the allowed (host, port) pairs may be connected to via
+    create_connection. The host is compared as written (a name, not a looked-up address)."""
+    real = socket.create_connection
+    allowed = allowed_outbound(mode)
+
+    def only_allowed(address, *a, **k):
+        if tuple(address) not in allowed:
             raise RuntimeError('OUTBOUND_FORBIDDEN')
         return real(address, *a, **k)
-    socket.create_connection = only_ollama
+    socket.create_connection = only_allowed
 
 
 def serve():
-    refusal = external_fake_refusal(ROOT.name, os.environ.get('SKARVA_EXTERNAL'))
+    refusal = external_refusal(ROOT.name, os.environ.get('SKARVA_EXTERNAL'))
     if refusal:   # 2 Dec: before Ollama, listening or reading any state
         print(refusal, flush=True)
         sys.exit(2)
+    if EXTERNAL_MODE == 'openai':   # 4 Dec: key and model from this folder's .env; the key is never printed
+        api_key, model, stop = openai_settings(ROOT / '.env')
+        if stop:
+            print(stop, flush=True)
+            sys.exit(2)
+        print('External model (OpenAI): %s  (key read from .env; not shown)' % model, flush=True)
+        global PROVIDER
+        PROVIDER = OpenAIProvider(api_key, model)
+        del api_key
     port = int(os.environ.get('SKARVA_PORT', '39271'))
     print('Skarva starting: checking Ollama and the pinned Qwen model...', flush=True)
     ml.preflight()   # fail early, before listening, if Ollama / model / digest are not as pinned
     print('Model check OK.', flush=True)
     restrict_outbound()
+    if EXTERNAL_MODE == 'openai':   # 4 Dec: ONE GET /v1/models, through the outbound guard; no chat call
+        try:
+            PROVIDER.check_model()
+        except OpenAIError as error:
+            print('STOP: OPENAI_MODEL_CHECK_FAILED (%s) for model %s. Nothing started. Check OPENAI_MODEL and the key in .env, '
+                  'and the internet connection, then start again.' % (error.code, PROVIDER.model), flush=True)
+            sys.exit(2)
+        print('OpenAI model check OK: %s is available to this key (1 call to /v1/models; no chat call).' % PROVIDER.model, flush=True)
     Handler.cap = RunCap(len(read('requests.json', [])))
     server = HTTPServer(('127.0.0.1', port), Handler)
     print('LISTENING on 127.0.0.1:%d  (state: %s). Leave this window open; Ctrl+C stops Skarva.' % (port, STATE), flush=True)
-    print('External lane: %s' % ('ENABLED with in-process FAKE provider (Development)' if EXTERNAL_FAKE else 'off'), flush=True)
+    print('External lane: %s' % ({'fake': 'ENABLED with in-process FAKE provider (Development)',
+                                  'openai': 'ENABLED with REAL OpenAI provider (%s). Every send needs the owner code (yes <code>).'
+                                            % PROVIDER.model}.get(EXTERNAL_MODE, 'off')), flush=True)
     policy, status = load_policy(STATE)
     print('Routing policy: %s %s (read again on every request)' % (status, json.dumps(policy, sort_keys=True)), flush=True)
     try:

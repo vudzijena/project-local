@@ -280,8 +280,13 @@ class RouterBridge:
                 return self._reply(answer, {"status": "confirmation_required", "lane": lane,
                                             "authority": "Nothing sent. Confirmation code is single-use."}, stream)
             return self._reply(answer, {"status": "unchecked", "lane": lane,
-                                        "authority": "Unchecked external draft (fake provider); grants no approval."}, stream)
+                                        "authority": "Unchecked external draft (%s provider); grants no approval." % self._provider_word()}, stream)
         return self._blocked("LANE_NOT_ENABLED_" + lane, lane, stream)
+
+    def _provider_word(self):
+        """'fake' or 'real' (4 Dec): which external provider answered, for the reply's authority note."""
+        kind = getattr(self.external_lane, "provider_kind", "fake") if self.external_lane is not None else "fake"
+        return "fake" if kind == "fake" else "real"
 
     def _data_class(self, model, messages, context):
         """('public'|'confidential'|None, [rule codes]). None when classes are off (older tests)."""
@@ -317,7 +322,7 @@ class RouterBridge:
             return self._reply("Blocked: EXTERNAL_FAILURE. Nothing sent; no automatic retry.",
                                {"status": "blocked", "reason": "EXTERNAL_FAILURE", "lane": EXTERNAL, "policy": policy}, stream)
         return self._reply(answer, {"status": "unchecked", "lane": EXTERNAL, "policy": policy,
-                                    "authority": "Unchecked external draft (fake provider); grants no approval."}, stream)
+                                    "authority": "Unchecked external draft (%s provider); grants no approval." % self._provider_word()}, stream)
 
     @staticmethod
     def _bridge_state(wire):

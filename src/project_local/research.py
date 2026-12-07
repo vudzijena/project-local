@@ -467,6 +467,10 @@ def seed_fixtures(store, actor, folder):
 #   approving it later marks the old record superseded). A draft is never reused before owner approval.
 # ---------------------------------------------------------------------------------------------------------
 NOT_ENABLED = "Research lane not enabled. Nothing sent."
+# 4 Dec 2026 (owner decision): research offers stay FAKE-only. With a real provider (SKARVA_EXTERNAL=openai) the
+# research lane makes no offer and sends nothing: gpt-4o-mini has no web search, so it cannot produce sourced
+# research records. Approved reuse is unchanged. Revisit with David's "store external answers" idea.
+FAKE_ONLY = "Research offers use only the FAKE provider for now; the real external provider is not used for research. Nothing sent."
 DRAFT_LIMITS = "Unchecked answer from the FAKE external provider (Development). Owner review required before reuse."
 
 
@@ -491,6 +495,10 @@ class ResearchLane:
     def __init__(self, store, *, external_lane=None):
         self.store = store
         self.external = external_lane      # None = external lane off (Production)
+
+    def _real_provider(self):
+        """True when the external lane's provider is real (not the in-process fake): research is then not offered."""
+        return self.external is not None and getattr(self.external.provider, "simulated", False) is not True
 
     def reusable(self, record):
         if record is None or record["status"] != "approved" or record["policy_version"] != POLICY_VERSION:
@@ -540,6 +548,9 @@ class ResearchLane:
         if self.external is None:
             return header + "\n\n" + NOT_ENABLED, {"status": "not_enabled", "outcome": outcome,
                                                    "reason": "RESEARCH_LANE_NOT_ENABLED"}
+        if self._real_provider():                                     # 4 Dec owner decision: fake-only
+            return header + "\n\n" + FAKE_ONLY, {"status": "not_enabled", "outcome": outcome,
+                                                 "reason": "RESEARCH_EXTERNAL_FAKE_ONLY"}
         query = update_query(key, cutoff) if stale else new_query(key)
         try:
             code, hour, day = self.external.research_offer(query, mode=outcome, topic_sha256=sha(key),
@@ -576,6 +587,8 @@ class ResearchLane:
         from .router import research_topic
         if _contains_marker(messages, context):                        # before anything else, as in external.py
             fail("EXTERNAL_CONFIDENTIAL")
+        if self.external is None or self._real_provider():             # 4 Dec: an older fake code never reaches OpenAI
+            fail("RESEARCH_EXTERNAL_FAKE_ONLY")
         entry = self.external.research_entry(code)
         users = [m["content"] for m in messages[:-1] if isinstance(m, dict) and m.get("role") == "user"
                  and isinstance(m.get("content"), str)]

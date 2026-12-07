@@ -23,6 +23,13 @@ Order for every external request, fixed (expected-outcomes-item7.md):
    send_direct(): same order (marker in all messages and context first, then cap, then allowance), then ONE call
    with ONLY the typed request text. No code. Offers record the task they were made for (code_task), so the router
    can refuse a "yes <code>" if the owner has since set that task to local_only.
+6. Real provider (4 Dec, David; openai_provider.py, SKARVA_EXTERNAL=openai, Development/Testing only): the same lane and
+   the same gates. send_direct refuses it (EXTERNAL_DIRECT_FAKE_ONLY), so every send needs the owner's code. The label,
+   offer text and log name the provider. Each dispatched log entry records "provider" (fake|openai); after a real
+   answer one extra entry (step "answer", not dispatched) records the answer's SHA-256 and byte length and the token
+   counts from the API "usage" field. Never any text. Research offers and sends refuse a real provider
+   (RESEARCH_EXTERNAL_FAKE_ONLY, owner decision 4 Dec). Answers are capped at 500 output tokens (owner decision 4 Dec,
+   cost bound R11; openai_provider.MAX_OUTPUT_TOKENS).
 Contract values (proposed by Chat 5 on 23 Nov; MASTER/Chat 2 may change): marker "confidential",
 per-attempt cap 6000 bytes, code 6 characters, valid 10 minutes.
 """
@@ -65,6 +72,10 @@ class FakeProvider:
     """In-process stand-in for a paid provider. Opens no socket; counts its own calls."""
     simulated = True
 
+    kind = "fake"
+    label = LABEL
+    display = "FAKE in Development"
+
     def __init__(self):
         self.calls = 0
 
@@ -101,8 +112,30 @@ class ExternalLane:
             return []
         return [json.loads(line) for line in self.log_path.read_text(encoding="utf8").splitlines() if line]
 
-    def dispatched(self):
-        return sum(1 for c in self.calls() if c.get("dispatched"))
+    def dispatched(self, provider=None):
+        """Dispatched calls; provider "fake" or "openai" counts one kind (entries before 4 Dec have no field: fake)."""
+        return sum(1 for c in self.calls() if c.get("dispatched")
+                   and (provider is None or c.get("provider", "fake") == provider))
+
+    provider_kind = property(lambda self: getattr(self.provider, "kind", None)
+                             or ("fake" if getattr(self.provider, "simulated", False) is True else "real"))
+    label = property(lambda self: getattr(self.provider, "label", LABEL))
+    display = property(lambda self: getattr(self.provider, "display", "FAKE in Development"))
+
+    def _send(self, step, text):
+        """The ONE provider call of an admitted send. The unit is recorded as used before the call; no retry.
+        A real provider's answer adds a not-dispatched "answer" entry: hash, length and token counts only."""
+        self._record(step, "DISPATCH", text, dispatched=True)
+        try:
+            answer = self.provider(text)
+        except Exception:
+            self._record(step, "EXTERNAL_PROVIDER_FAILURE", text)
+            _fail("EXTERNAL_PROVIDER_FAILURE")
+        if self.provider_kind != "fake":
+            usage = getattr(self.provider, "last_usage", None) or {}
+            self._record(step, "ANSWERED", answer, model=getattr(self.provider, "model", None),
+                         tokens={k: v for k, v in usage.items() if isinstance(v, int)})
+        return answer
 
     def _write(self, path, value):
         self.state.mkdir(parents=True, exist_ok=True)
@@ -115,10 +148,12 @@ class ExternalLane:
     def _pending(self):
         return json.loads(self.pending_path.read_text(encoding="utf8")) if self.pending_path.exists() else {}
 
-    def _record(self, step, outcome, text="", dispatched=False):
+    def _record(self, step, outcome, text="", dispatched=False, **numbers):
         data = text.encode("utf8")
-        entry = {"time": self.clock().timestamp(), "step": step, "outcome": outcome, "dispatched": dispatched,
-                 "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
+        entry = dict(numbers, time=self.clock().timestamp(), step=step, outcome=outcome, dispatched=dispatched,
+                     sha256=hashlib.sha256(data).hexdigest(), bytes=len(data))
+        if dispatched:
+            entry["provider"] = self.provider_kind
         self.state.mkdir(parents=True, exist_ok=True)
         with open(self.log_path, "a", encoding="utf8") as log:
             log.write(json.dumps(entry, sort_keys=True) + "\n")
@@ -172,10 +207,10 @@ class ExternalLane:
         code = self._issue(question, size, "prefix")
         self._record("ask", "CONFIRMATION_REQUESTED", question)
         return ("ASK BEFORE SEND. Nothing has been sent.\n"
-                "Would send %d bytes (sha256 %s...) to the EXTERNAL provider (FAKE in Development).\n"
+                "Would send %d bytes (sha256 %s...) to the EXTERNAL provider (%s).\n"
                 "Allowance left: %d this hour, %d today.\n"
                 "To send it once, reply with exactly: confirm %s  (valid 10 minutes, single use)."
-                % (size, _sha(question)[:12], hour, day, code)), code
+                % (size, _sha(question)[:12], self.display, hour, day, code)), code
 
     def _issue(self, question, size, kind, **extra):
         code = "".join(secrets.choice(CODE_ALPHABET) for _ in range(6))
@@ -203,6 +238,8 @@ class ExternalLane:
     def research_offer(self, query, **extra):
         """Issue a one-time code bound to SHA-256 of the exact outgoing research text. No call.
         The caller has already checked the marker over the whole conversation; it is checked again here."""
+        if self.provider_kind != "fake":                                # 4 Dec owner decision: research is fake-only
+            self._refuse("research-offer", "RESEARCH_EXTERNAL_FAKE_ONLY", query)
         if MARKER in query.lower():
             self._refuse("research-offer", "EXTERNAL_CONFIDENTIAL", query)
         size = len(query.encode("utf8"))
@@ -226,6 +263,8 @@ class ExternalLane:
 
     def research_send(self, code, query):
         """Send the rebuilt research text once: same single-use, expiry, hash and allowance rules as _confirm."""
+        if self.provider_kind != "fake":                                # 4 Dec owner decision: research is fake-only
+            self._refuse("research-confirm", "RESEARCH_EXTERNAL_FAKE_ONLY", query)
         code = code.upper()
         pending = self._pending()
         entry = pending.get(code)
@@ -245,12 +284,7 @@ class ExternalLane:
             self._refuse("research-confirm", error.code, query)
         entry["used"] = True                                            # single use, before the call
         self._write(self.pending_path, pending)
-        self._record("research-confirm", "DISPATCH", query, dispatched=True)
-        try:
-            return self.provider(query)
-        except Exception:
-            self._record("research-confirm", "EXTERNAL_PROVIDER_FAILURE", query)
-            _fail("EXTERNAL_PROVIDER_FAILURE")
+        return self._send("research-confirm", query)
 
     def offer(self, messages, question, context="", task="general_question"):
         """Escalation offer, called by the router only after an "I don't know" local answer. No call."""
@@ -268,7 +302,7 @@ class ExternalLane:
             self._refuse("offer", error.code, question)
         code = self._issue(question, size, "offer", task=task)
         self._record("offer", "OFFER_MADE", question)
-        return ("Skarva can ask the EXTERNAL provider instead (FAKE in Development). Nothing has been sent.\n"
+        return ("Skarva can ask the EXTERNAL provider instead (%s). Nothing has been sent.\n"
                 "Marker check passed (fixture rule only, not a privacy guarantee).\n"
                 "Would send ONLY your question: %d bytes (sha256 %s...). Not sent: earlier messages, documents, "
                 "workspace prompt.\n"
@@ -278,7 +312,7 @@ class ExternalLane:
                 "yes %s\n"
                 "\n"
                 "Any other reply sends nothing."
-                % (size, _sha(question)[:12], hour, day, code)), code
+                % (self.display, size, _sha(question)[:12], hour, day, code)), code
 
     def send_direct(self, messages, question, context="", task="general_question"):
         """Routing policy "external" (1 Dec): send ONLY the typed request text once, no code. Same admission order
@@ -296,13 +330,7 @@ class ExternalLane:
             self._allowance_left()
         except Blocked as error:
             self._refuse("direct", error.code, question)
-        self._record("direct-" + task, "DISPATCH", question, dispatched=True)
-        try:
-            answer = self.provider(question)
-        except Exception:
-            self._record("direct-" + task, "EXTERNAL_PROVIDER_FAILURE", question)
-            _fail("EXTERNAL_PROVIDER_FAILURE")
-        return LABEL + answer
+        return self.label + self._send("direct-" + task, question)
 
     @staticmethod
     def _original_question(messages, kind):
@@ -332,10 +360,4 @@ class ExternalLane:
             self._refuse("confirm", error.code, question)
         entry["used"] = True                                           # single use, before the call
         self._write(self.pending_path, pending)
-        self._record("confirm", "DISPATCH", question, dispatched=True)  # unit used even if the call fails
-        try:
-            answer = self.provider(question)
-        except Exception:
-            self._record("confirm", "EXTERNAL_PROVIDER_FAILURE", question)
-            _fail("EXTERNAL_PROVIDER_FAILURE")
-        return LABEL + answer, None
+        return self.label + self._send("confirm", question), None       # unit used even if the call fails
