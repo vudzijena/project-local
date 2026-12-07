@@ -23,10 +23,14 @@ class RunCap:
 # 2 Dec 2026 (owner): the in-process FAKE external provider may run only in Development or Testing. Same idea as the
 # seed guard (SEED_DEVELOPMENT_OR_TESTING_ONLY): an allow-list of folder names, so Production (Project-Local) and any
 # other or renamed folder refuses. Checked before Ollama, before listening and before any state is read.
-# 4 Dec 2026 (David): SKARVA_EXTERNAL=openai (the real OpenAI provider) uses the SAME allow-list for now.
+# 4 Dec 2026 (David): SKARVA_EXTERNAL=openai (the real OpenAI provider) used the same allow-list.
+# 6 Dec 2026, 22:00 (owner decision, AnythingLLM demo): openai is ALSO allowed in Production (Project-Local).
+# fake stays Development/Testing only. Every other gate is unchanged (Public only, tripwire, approved prompt, owner code,
+# allowance, 6000-byte cap, 500-token cap, research fake-only).
 FAKE_ALLOWED_FOLDERS = ("Project-Local-dev", "Project-Local-test")
-EXTERNAL_ALLOWED_FOLDERS = FAKE_ALLOWED_FOLDERS
-EXTERNAL_MODES = ("fake", "openai")
+OPENAI_ALLOWED_FOLDERS = ("Project-Local-dev", "Project-Local-test", "Project-Local")
+ALLOWED_FOLDERS = {"fake": FAKE_ALLOWED_FOLDERS, "openai": OPENAI_ALLOWED_FOLDERS}
+EXTERNAL_MODES = tuple(ALLOWED_FOLDERS)
 
 
 def external_refusal(folder_name, env_value):
@@ -34,13 +38,16 @@ def external_refusal(folder_name, env_value):
     if env_value is None or env_value == "":
         return None
     if env_value not in EXTERNAL_MODES:
-        return ("STOP: EXTERNAL_SETTING_REJECTED. SKARVA_EXTERNAL must be unset (or 'fake' / 'openai' in "
-                "Development/Testing only). Nothing started. Close this window, open a new PowerShell window and start again.")
-    if folder_name not in EXTERNAL_ALLOWED_FOLDERS:
-        return ("STOP: EXTERNAL_%s_DEVELOPMENT_OR_TESTING_ONLY. SKARVA_EXTERNAL=%s is set in this window, but this "
-                "folder (%s) is not Development or Testing. Nothing started. Close this window, open a NEW PowerShell "
-                "window (the variable will not be set there) and start Skarva again."
-                % (env_value.upper(), env_value, folder_name))
+        return ("STOP: EXTERNAL_SETTING_REJECTED. SKARVA_EXTERNAL must be unset, 'fake' (Development/Testing only) or "
+                "'openai' (Development/Testing/Production). Nothing started. Close this window, open a new PowerShell "
+                "window and start again.")
+    if folder_name not in ALLOWED_FOLDERS[env_value]:
+        where = ("Development or Testing" if env_value == "fake" else "Development, Testing or Production")
+        code = ("EXTERNAL_FAKE_DEVELOPMENT_OR_TESTING_ONLY" if env_value == "fake"
+                else "EXTERNAL_OPENAI_FOLDER_NOT_ALLOWED")
+        return ("STOP: %s. SKARVA_EXTERNAL=%s is set in this window, but this folder (%s) is not %s. Nothing "
+                "started. Close this window, open a NEW PowerShell window (the variable will not be set there) and "
+                "start Skarva again." % (code, env_value, folder_name, where))
     return None
 
 

@@ -192,3 +192,84 @@ class FakeProviderUnchanged(Base):
             log.write(json.dumps({"time": NOW.timestamp(), "step": "confirm", "outcome": "DISPATCH", "dispatched": True,
                                   "sha256": "0" * 64, "bytes": 3}) + "\n")
         self.assertEqual((self.lane.dispatched("fake"), self.lane.dispatched("openai"), self.lane.dispatched()), (1, 0, 1))
+
+
+class AnythingLLMHistoryTests(Base):
+    """6 Dec (owner): AnythingLLM sends the WHOLE chat on every turn. The "yes <code>" request therefore also holds the
+    approved workspace prompt, the question, and Skarva's own reply (Qwen's answer + the offer). The tripwire must not
+    fire on Skarva's own offer text, and the code must still match the original question."""
+
+    local_reply = "I don't know."
+    code_of = OpenAIGateTests.code_of
+
+    def setUp(self):
+        super().setUp()
+        self.http, self.replies = [], []
+        self.real = OpenAIProvider(KEY, "gpt-4o-mini", connect=lambda: FakeConnection(self.replies, self.http))
+        self.lane.provider = self.real
+        from src.project_local.confidentiality import Classifier, approve_public_prompt
+        from tests.project_local.test_confidentiality import PROMPT
+        self.prompt = PROMPT
+        state = self.root / "prompt-state"; state.mkdir()
+        path = self.root / "prompt.txt"; path.write_bytes(PROMPT.encode("utf8"))
+        self.assertEqual(approve_public_prompt(state, path)["status"], "approved")
+        self.classifier = Classifier(state=state)
+
+    def router(self, policy_=None, external=True):
+        bridge = super().router(policy_, external)
+        bridge.classes = self.classifier                                    # runner: Classifier(state=STATE)
+        return bridge
+
+    def anythingllm_round_trip(self, question):
+        offer, state = self.ask(PUBLIC_ALIAS, CURRENT, S(self.prompt), U(question))
+        self.assertEqual((state["status"], state["escalation"]), ("confirmation_required", "offered"))
+        self.assertEqual((self.decisions()[0]["class"], self.decisions()[0]["rules"]), ("public", []))
+        self.replies.append((200, chat_reply(ANSWER)))
+        history = (S(self.prompt), U(question), A(offer), U("yes " + self.code_of(offer)))   # exactly what AnythingLLM sends
+        text, state = self.ask(PUBLIC_ALIAS, CURRENT, *history)
+        last = self.decisions()[-1]
+        return text, state, last
+
+    def test_yes_with_the_full_anythingllm_history_makes_exactly_one_call(self):
+        text, state, last = self.anythingllm_round_trip(QUESTION)
+        self.assertEqual((last["class"], last["rules"], last["setting"]), ("public", [], "ask_first"))
+        self.assertEqual(text, "UNCHECKED EXTERNAL ANSWER (OpenAI gpt-4o-mini):\n\n" + ANSWER)
+        self.assertEqual(len(self.http), 1)
+        self.assertEqual(self.http[0]["body"]["messages"], [{"role": "user", "content": QUESTION}])  # not the history
+
+    def test_offer_hash_that_looked_like_a_phone_number_no_longer_blocks(self):
+        """Before 7 Dec the offer showed 'sha256 <12 hex>'; about 2% of prefixes look like a phone or health-card number
+        (this question's was 2302120079c6), so the yes reply became Confidential. The offer no longer shows it."""
+        question = "Who won the 2031 chess olympiad, game 15?"
+        text, state, last = self.anythingllm_round_trip(question)
+        self.assertEqual((last["class"], last["rules"]), ("public", []))
+        self.assertEqual(len(self.http), 1)
+        self.assertEqual(self.http[0]["body"]["messages"], [{"role": "user", "content": question}])
+
+    def test_skarva_offer_text_never_trips_the_tripwire(self):
+        from src.project_local.confidentiality import tripwire, load_roster
+        roster = load_roster()
+        self.lane.grant(60, 200, (NOW + timedelta(hours=1)).isoformat())
+        local = "UNCHECKED LOCAL ANSWER (local Qwen 2.5 3B; not verified, may be wrong):\n\nI don't know.\n\n"
+        for i in range(300):
+            question = "Who won the 2031 chess olympiad, game %d?" % i
+            offer, _ = self.lane.offer([U(question)], question)
+            self.assertEqual(tripwire([local + offer], roster), [], offer)
+        self.assertNotIn("sha256", offer)
+        self.assertIn("privacy", offer)                                     # 'privacy' is not the word 'private'
+
+    def test_a_tripwire_hit_in_the_local_answer_still_blocks_the_yes(self):
+        """Fail closed: the whole history is still checked, so a risky word in Qwen's answer keeps the yes local."""
+        offer, _ = self.ask(PUBLIC_ALIAS, CURRENT, S(self.prompt), U(QUESTION))
+        risky = offer.replace("I don't know.", "I don't know; that is private.")
+        _, state = self.ask(PUBLIC_ALIAS, CURRENT, S(self.prompt), U(QUESTION), A(risky), U("yes " + self.code_of(offer)))
+        self.assertEqual(state["status"], "blocked")
+        self.assertEqual(self.decisions()[-1]["rules"], ["word-private"])
+        self.assertEqual(self.http, [])
+
+    def test_code_still_bound_to_the_original_question(self):
+        offer, _ = self.ask(PUBLIC_ALIAS, CURRENT, S(self.prompt), U(QUESTION))
+        _, state = self.ask(PUBLIC_ALIAS, CURRENT, S(self.prompt), U("Who won the 2032 chess olympiad?"), A(offer),
+                            U("yes " + self.code_of(offer)))
+        self.assertEqual(state["reason"], "EXTERNAL_CODE_REQUEST_MISMATCH")
+        self.assertEqual(self.http, [])

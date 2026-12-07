@@ -30,6 +30,9 @@ Order for every external request, fixed (expected-outcomes-item7.md):
    counts from the API "usage" field. Never any text. Research offers and sends refuse a real provider
    (RESEARCH_EXTERNAL_FAKE_ONLY, owner decision 4 Dec). Answers are capped at 500 output tokens (owner decision 4 Dec,
    cost bound R11; openai_provider.MAX_OUTPUT_TOKENS).
+7. AnythingLLM history (7 Dec, owner): AnythingLLM sends the whole chat, so the "yes <code>" request also carries this
+   lane's own offer text, and the tripwire runs over it. The offer and ask texts therefore show NO hash: about 2% of
+   12-hex prefixes look like a phone or health-card number and made the yes reply Confidential. The log keeps the hash.
 Contract values (proposed by Chat 5 on 23 Nov; MASTER/Chat 2 may change): marker "confidential",
 per-attempt cap 6000 bytes, code 6 characters, valid 10 minutes.
 """
@@ -207,10 +210,10 @@ class ExternalLane:
         code = self._issue(question, size, "prefix")
         self._record("ask", "CONFIRMATION_REQUESTED", question)
         return ("ASK BEFORE SEND. Nothing has been sent.\n"
-                "Would send %d bytes (sha256 %s...) to the EXTERNAL provider (%s).\n"
+                "Would send %d bytes to the EXTERNAL provider (%s).\n"
                 "Allowance left: %d this hour, %d today.\n"
                 "To send it once, reply with exactly: confirm %s  (valid 10 minutes, single use)."
-                % (size, _sha(question)[:12], self.display, hour, day, code)), code
+                % (size, self.display, hour, day, code)), code
 
     def _issue(self, question, size, kind, **extra):
         code = "".join(secrets.choice(CODE_ALPHABET) for _ in range(6))
@@ -304,7 +307,7 @@ class ExternalLane:
         self._record("offer", "OFFER_MADE", question)
         return ("Skarva can ask the EXTERNAL provider instead (%s). Nothing has been sent.\n"
                 "Marker check passed (fixture rule only, not a privacy guarantee).\n"
-                "Would send ONLY your question: %d bytes (sha256 %s...). Not sent: earlier messages, documents, "
+                "Would send ONLY your question: %d bytes. Not sent: earlier messages, documents, "
                 "workspace prompt.\n"
                 "Allowance left: %d this hour, %d today.\n"
                 "To send it once (valid 10 minutes, single use), reply with exactly this line:\n"
@@ -312,7 +315,7 @@ class ExternalLane:
                 "yes %s\n"
                 "\n"
                 "Any other reply sends nothing."
-                % (self.display, size, _sha(question)[:12], hour, day, code)), code
+                % (self.display, size, hour, day, code)), code
 
     def send_direct(self, messages, question, context="", task="general_question"):
         """Routing policy "external" (1 Dec): send ONLY the typed request text once, no code. Same admission order

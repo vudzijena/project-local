@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from src.project_local.runner_limits import (external_fake_refusal, external_refusal, FAKE_ALLOWED_FOLDERS,
+                                             OPENAI_ALLOWED_FOLDERS,
                                              read_env_file, openai_settings, DEFAULT_OPENAI_MODEL)
 
 REPO = Path(__file__).resolve().parents[2]
@@ -39,15 +40,20 @@ class GuardFunctionTests(unittest.TestCase):
 
 
 class OpenAIModeGuardTests(unittest.TestCase):
-    """4 Dec (David): SKARVA_EXTERNAL=openai is allowed only in Development and Testing, like fake."""
-    def test_openai_is_allowed_only_in_development_and_testing(self):
-        for folder in FAKE_ALLOWED_FOLDERS:
+    """4 Dec (David): openai in Development and Testing. 6 Dec 22:00 (owner): also Production (Project-Local).
+    fake stays Development/Testing only."""
+    def test_openai_is_allowed_in_development_testing_and_production(self):
+        self.assertEqual(OPENAI_ALLOWED_FOLDERS, ("Project-Local-dev", "Project-Local-test", "Project-Local"))
+        for folder in OPENAI_ALLOWED_FOLDERS:
             self.assertIsNone(external_refusal(folder, "openai"))
-        for folder in ("Project-Local", "project-local-test", "Skarva", ""):
+        for folder in ("project-local", "Project-Local-copy", "Project-Local ", "Skarva", ""):
             with self.subTest(folder=folder):
                 message = external_refusal(folder, "openai")
-                self.assertTrue(message.startswith("STOP: EXTERNAL_OPENAI_DEVELOPMENT_OR_TESTING_ONLY."))
+                self.assertTrue(message.startswith("STOP: EXTERNAL_OPENAI_FOLDER_NOT_ALLOWED."))
                 self.assertIn("Nothing started", message)
+
+    def test_fake_is_still_refused_in_production(self):
+        self.assertTrue(external_refusal("Project-Local", "fake").startswith("STOP: EXTERNAL_FAKE_DEVELOPMENT_OR_TESTING_ONLY."))
 
 
 class EnvFileTests(unittest.TestCase):
@@ -105,12 +111,13 @@ class RunnerRefusesInProductionFolder(unittest.TestCase):
         self.assertNotIn("LISTENING", done.stdout)
         self.assertFalse((self.copy / ".local").exists())                  # no state folder created or read
 
-    def test_openai_in_production_folder_exits_before_reading_env_or_ollama(self):
-        (self.copy / ".env").write_text("OPENAI_API_KEY=sk-test-NEVER-PRINT-0123456789\n", encoding="utf8")
+    def test_openai_in_production_folder_passes_the_guard_and_still_needs_the_key(self):
+        """6 Dec: Production may start in openai mode; without a key in ITS OWN .env it still stops before Ollama."""
         done = self.run_serve("openai")
         self.assertEqual(done.returncode, 2)
-        self.assertIn("STOP: EXTERNAL_OPENAI_DEVELOPMENT_OR_TESTING_ONLY.", done.stdout)
-        self.assertNotIn("sk-test", done.stdout + done.stderr)
+        self.assertNotIn("EXTERNAL_OPENAI_FOLDER_NOT_ALLOWED", done.stdout)
+        self.assertIn("STOP: OPENAI_API_KEY_MISSING.", done.stdout)
+        self.assertIn(str(self.copy / ".env"), done.stdout)                 # Production reads its own .env only
         self.assertNotIn("checking Ollama", done.stdout)
         self.assertFalse((self.copy / ".local").exists())
 
@@ -130,7 +137,7 @@ class RunnerRefusesOpenAIWithoutKey(RunnerRefusesInProductionFolder):
     def test_fake_in_production_folder_exits_before_ollama_or_listening(self):
         pass                                                                # not this folder
 
-    def test_openai_in_production_folder_exits_before_reading_env_or_ollama(self):
+    def test_openai_in_production_folder_passes_the_guard_and_still_needs_the_key(self):
         pass                                                                # not this folder
 
     def test_missing_key_exits_before_ollama_or_listening(self):

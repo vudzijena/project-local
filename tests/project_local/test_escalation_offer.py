@@ -134,10 +134,11 @@ class OfferLayoutTests(Base):
         self.grant(hour=5, day=10)
         text, _ = self.offer()
         for part in ("Nothing has been sent.", "Marker check passed", "Would send ONLY your question: ",
-                     " bytes (sha256 ", "Not sent: earlier messages, documents, workspace prompt.",
+                     " bytes. Not sent: earlier messages, documents, workspace prompt.",
                      "Allowance left: 5 this hour, 10 today.", "valid 10 minutes, single use",
                      "reply with exactly this line:", "Any other reply sends nothing."):
             self.assertIn(part, text)
+        self.assertNotIn("sha256", text)           # 7 Dec: no hash in the offer (AnythingLLM sends it back; tripwire)
         self.assertTrue(text.endswith("\n\nAny other reply sends nothing."))
 
     def test_copying_the_line_as_the_next_message_sends_once(self):

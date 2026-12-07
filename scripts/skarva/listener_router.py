@@ -14,7 +14,8 @@
   With it, an open-local "I don't know" answer is followed by an escalation offer; `yes <code>` sends
   only the original question to the fake provider (`external:` stays as a test trigger).
 
-- real OpenAI (4 Dec, David): SKARVA_EXTERNAL=openai, Development/Testing only (start guard). OPENAI_API_KEY and optional
+- real OpenAI (4 Dec, David): SKARVA_EXTERNAL=openai, Development/Testing, and Production from 6 Dec 22:00 (owner
+  decision, AnythingLLM demo); fake stays Development/Testing only (start guard). OPENAI_API_KEY and optional
   OPENAI_MODEL (default gpt-4o-mini) come from the .env file in this environment's folder; a missing key refuses to start.
   At start: ONE GET /v1/models checks the model (the key is never printed). The outbound guard then also allows
   api.openai.com:443, and only in this mode. Same gates as the fake provider; every send needs the owner code.
@@ -76,7 +77,7 @@ RESEARCH_COMMANDS = {
 }
 
 STATE = c.STATE
-EXTERNAL_MODE = os.environ.get('SKARVA_EXTERNAL') or ''         # '', 'fake' or 'openai' (4 Dec); Development/Testing only
+EXTERNAL_MODE = os.environ.get('SKARVA_EXTERNAL') or ''         # '', 'fake' (Dev/Test) or 'openai' (Dev/Test/Production)
 EXTERNAL_FAKE = EXTERNAL_MODE == 'fake'                          # off by default
 FAKE_PROVIDER = FakeProvider()                                 # in-process; opens no socket
 PROVIDER = FAKE_PROVIDER                                       # serve() puts the OpenAI provider here in openai mode
